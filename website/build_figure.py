@@ -1,6 +1,7 @@
 """Build the offline overview figure without changing research inputs.
 
-Run from the repository root with .venv/bin/python website/build_figure.py.
+Run with the research Python environment, e.g.
+../vegbench_test/.venv/bin/python website/build_figure.py --research-root ../vegbench_test.
 Requires numpy, pandas, rasterio and Pillow from the project environment.
 The exit status is 2 if complete imagery coverage is not ready for publication.
 """
@@ -21,12 +22,10 @@ import pandas as pd
 from PIL import Image
 import rasterio
 
-ROOT = Path(__file__).resolve().parents[1]
+WEBSITE = Path(__file__).resolve().parent
+REPOSITORY = WEBSITE.parent
 COLUMNS = ['Formation_Class', 'Formation_Subclass', 'Formation', 'Division', 'Macrogroup', 'Group', 'Alliance']
 RANKS = ['Formation class', 'Formation subclass', 'Formation', 'Division', 'Macrogroup', 'Group', 'Alliance']
-BENCHMARK = ROOT / 'reproducability/a_make_benchmark/ii_split/benchmark.csv'
-FIGURES = ROOT / 'make_figures/data_figures'
-IMAGERY = ROOT / 'reproducability/b_generate_inputs/i_download_imagery/imagery'
 NS = {'s': 'http://www.w3.org/2000/svg'}
 ET.register_namespace('', NS['s'])
 ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
@@ -65,9 +64,9 @@ def read_rgb(path, source, bands):
     return rgb, valid, bounds, crs
 
 
-def build_map(frame, output):
+def build_map(frame, output, figures, research_root):
     """Recover exact hexagon centers and order from the paper's SVG paths."""
-    tree = ET.parse(FIGURES / 'california.svg')
+    tree = ET.parse(figures / 'california.svg')
     original = tree.getroot()
     axes = original.find(".//s:g[@id='axes_1']", NS)
     rect = original.find('.//s:clipPath/s:rect', NS)
@@ -88,7 +87,7 @@ def build_map(frame, output):
     groups = list(counts.sort_values(ascending=False).index)
     if len(groups) != len(patches):
         raise ValueError('SVG group count differs from benchmark; regenerate the paper SVG first')
-    boundary_geometry = json.loads((ROOT / 'make_figures/california.geojson').read_text())
+    boundary_geometry = json.loads((research_root / 'make_figures/california.geojson').read_text())
     coordinates = []
     def collect(value):
         if isinstance(value[0], (float, int)):
@@ -130,13 +129,21 @@ def build_map(frame, output):
     return {'width': viewbox[2], 'height': viewbox[3], 'points': points, 'radius': .837, 'maximum_position_error': maximum_error}, len(frame) - len(mapped)
 
 
-def build(output):
+def build(output, research_root):
+    benchmark = research_root / 'reproducability/a_make_benchmark/ii_split/benchmark.csv'
+    figures = research_root / 'make_figures/data_figures'
+    imagery = research_root / 'reproducability/b_generate_inputs/i_download_imagery/imagery'
+    required = [benchmark, figures/'california.svg', figures/'tables/survey_formation_hierarchy_palette.json',
+                research_root/'make_figures/california.geojson', imagery/'manifest.csv']
+    missing_inputs = [str(path) for path in required if not path.is_file()]
+    if missing_inputs:
+        raise ValueError('Research inputs not found; set --research-root to the research checkout: '+', '.join(missing_inputs))
     output.mkdir(parents=True, exist_ok=True)
     image_dir = output / 'imagery'
     image_dir.mkdir(exist_ok=True)
-    frame = pd.read_csv(BENCHMARK, dtype=str, keep_default_na=False)
+    frame = pd.read_csv(benchmark, dtype=str, keep_default_na=False)
     frame = frame.loc[frame.Alliance.str.strip().ne('')].copy()
-    colors = json.loads((FIGURES / 'tables/survey_formation_hierarchy_palette.json').read_text())
+    colors = json.loads((figures / 'tables/survey_formation_hierarchy_palette.json').read_text())
     palette = {tuple(n['path']): n['color'] for n in colors['nodes']}
     paths = []
     for row in frame[COLUMNS].itertuples(index=False, name=None):
@@ -152,13 +159,13 @@ def build(output):
         color = palette.get(path, '#9a9a9a')
         nodes.append(dict(id=path_key(path), parent=path_key(path[:-1]) if len(path)>1 else None,
                           name=path[-1], depth=len(path)-1, path=list(path), count=count, color=color))
-    map_data, excluded = build_map(frame, output)
+    map_data, excluded = build_map(frame, output, figures, research_root)
     print(f'Hierarchy: {len(frame):,} surveys, {frame.Alliance.nunique()} alliances; map: {len(map_data["points"]):,} points', flush=True)
     # Manifest is append-only and includes retries. Keep successful candidates,
     # deduplicate equivalent tiles, and never let a later error hide a success.
     records = defaultdict(dict)
     survey_keys = {(str(r.SurveyID), date_key(r.SurveyDate)) for r in frame.itertuples()}
-    with (IMAGERY / 'manifest.csv').open() as stream:
+    with (imagery / 'manifest.csv').open() as stream:
         for row in csv.DictReader(stream):
             key = (row['SurveyID'], date_key(row['SurveyDate']))
             if key in survey_keys and row['source'] in ('naip', 'sentinel') and row['status'] == 'ok':
@@ -192,8 +199,8 @@ def build(output):
                 continue
             seen.add((nkey, skey))
             try:
-                ndata = read_rgb(IMAGERY / n['path'], 'naip', json.loads(n['bands']))
-                sdata = read_rgb(IMAGERY / s['path'], 'sentinel', json.loads(s['bands']))
+                ndata = read_rgb(imagery / n['path'], 'naip', json.loads(n['bands']))
+                sdata = read_rgb(imagery / s['path'], 'sentinel', json.loads(s['bands']))
                 # Confirm the two actual rasters share a projected center.
                 center = lambda d: ((d[2][0]+d[2][2])/2, (d[2][1]+d[2][3])/2)
                 if ndata[3] != sdata[3] or not np.allclose(center(ndata), center(sdata), atol=.01, rtol=0):
@@ -208,7 +215,7 @@ def build(output):
                 if quality == 1:
                     break
             except (OSError, ValueError, rasterio.errors.RasterioError) as error:
-                failures.append({'alliance': alliance, 'reason': str(error).replace(str(ROOT), '<repository>')})
+                failures.append({'alliance': alliance, 'reason': str(error).replace(str(research_root), '<repository>')})
         if best is None:
             missing.append(alliance)
             continue
@@ -225,7 +232,7 @@ def build(output):
                                'dates': json.loads(record['acquisition_dates']),
                                'footprint_m': round(bounds[2]-bounds[0], 1),
                                'valid_fraction': float(valid.mean())}
-            selection['tiles'][source] = {'tile_key': record['tile_key'], 'sha256': digest(IMAGERY / record['path']), 'preview_sha256': digest(destination)}
+            selection['tiles'][source] = {'tile_key': record['tile_key'], 'sha256': digest(imagery / record['path']), 'preview_sha256': digest(destination)}
         examples[alliance] = example
         private_selections[alliance] = selection
         if (index+1) % 25 == 0:
@@ -238,8 +245,8 @@ def build(output):
                   nodes=nodes, map=map_data, examples=examples,
                   coverage={'ready': not missing, 'available': len(examples), 'required': len(candidates), 'missing': missing})
     (output / 'figure.json').write_text(json.dumps(bundle, separators=(',', ':'), ensure_ascii=False)+'\n')
-    inputs = {'benchmark': BENCHMARK, 'paper_map': FIGURES/'california.svg',
-              'palette': FIGURES/'tables/survey_formation_hierarchy_palette.json', 'imagery_manifest': IMAGERY/'manifest.csv', 'boundary': ROOT/'make_figures/california.geojson', 'builder': Path(__file__)}
+    inputs = {'benchmark': benchmark, 'paper_map': figures/'california.svg',
+              'palette': figures/'tables/survey_formation_hierarchy_palette.json', 'imagery_manifest': imagery/'manifest.csv', 'boundary': research_root/'make_figures/california.geojson', 'builder': Path(__file__)}
     report = {'schema_version': 1, 'ready': not missing, 'coverage': bundle['coverage'],
               'survey_count': len(frame), 'mapped_surveys': len(map_data['points']), 'excluded_from_map': excluded, 'maximum_map_position_error': map_data['maximum_position_error'],
               'inputs_sha256': {key: digest(path) for key, path in inputs.items()},
@@ -250,15 +257,19 @@ def build(output):
               'selected_preview_sha256': {name: {source: details['preview_sha256'] for source, details in value['tiles'].items()} for name,value in private_selections.items()}}
     (output / 'verification.json').write_text(json.dumps(report, indent=2)+'\n')
     # Private, reproducible selections stay outside dist (the deployed directory).
-    (ROOT / 'website/figure-selections.local.json').write_text(json.dumps(private_selections, indent=2)+'\n')
+    (WEBSITE / 'figure-selections.local.json').write_text(json.dumps(private_selections, indent=2)+'\n')
     print(f'Coverage {len(examples)}/{len(candidates)}; missing: {", ".join(missing) or "none"}', flush=True)
     return 2 if missing else 0
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT/'website/dist/data/figure', help='Generated asset directory (must be inside website/)')
+    parser.add_argument('--output', type=Path, default=WEBSITE/'dist/data/figure', help='Generated asset directory (must be inside website/)')
+    parser.add_argument('--research-root', type=Path, default=REPOSITORY.parent/'vegbench_test', help='Research checkout containing reproducability/ and make_figures/; defaults to sibling vegbench_test')
     args = parser.parse_args()
-    if not args.output.resolve().is_relative_to(ROOT/'website'):
+    if not args.output.resolve().is_relative_to(WEBSITE):
         parser.error('--output must remain inside website/')
-    raise SystemExit(build(args.output))
+    try:
+        raise SystemExit(build(args.output.resolve(), args.research_root.resolve()))
+    except (OSError, ValueError) as error:
+        parser.exit(1, f'Figure build failed: {error}\n')

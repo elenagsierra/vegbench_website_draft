@@ -1,25 +1,23 @@
 {
   "schema_version": 1,
-  "ready": false,
+  "ready": true,
   "coverage": {
-    "ready": false,
-    "available": 358,
+    "ready": true,
+    "available": 359,
     "required": 359,
-    "missing": [
-      "Cassiope mertensiana"
-    ]
+    "missing": []
   },
   "survey_count": 43227,
-  "mapped_surveys": 43076,
-  "excluded_from_map": 151,
+  "mapped_surveys": 43075,
+  "excluded_from_map": 152,
   "maximum_map_position_error": 7.22852632861759e-07,
   "inputs_sha256": {
-    "benchmark": "50c4c8c4b19184f61780827f926769843cbb15f5f0b7f2fc5d20b8a2b941f814",
-    "paper_map": "4dff38be2a60bcce4ec4de7755f26a54852c4d2d77189798f92356d535cad840",
-    "palette": "86b613016e83b07d1ddfb70e1e3d9ea675ceb3174f23ad858a36824506c42ffc",
-    "imagery_manifest": "0050b31ee70bc44cde5d4f6da0be3aa49d90e7e6cd9753f5a04feabebf60b2a4",
+    "benchmark": "48a7d8e22a0253a0dea71cf2dc06aeffa1b7d545e332770ae0c33b057ee2b487",
+    "paper_map": "b9fbb2d45c646e808ecd707eb14295920304ef095d8935a2a5cd52491385af5b",
+    "palette": "287e28b607787053a3a492f951f6f9e06dce006a13aba8958410a589da5587c4",
+    "imagery_manifest": "4157d5bc879f6d4e475b4811d6bc61321376e94b851fabac8daa02a28051d6b3",
     "boundary": "e08ac092771c82fc4f4b8c8648ee00c69be456c19dd5b9d1323bc34fc24bcbaf",
-    "builder": "5fc208ac44dd2741dfe45b14c4d9760d0bf49af215416dc94fed3c837946bb69"
+    "builder": "9f109544fa7c812effeacad6324307f72696c96c317bbea8bd965c0ddf790885"
   },
   "settings": {
     "naip_rgb": [
@@ -50,12 +48,12 @@
       "sentinel": "61a6b057296ac7c0e055c0f27397dc6e19da13abba7f7a9222b248a8c13089ba"
     },
     "Abies concolor - Pinus lambertiana": {
-      "naip": "0813be8515ab38416e4efef28b06fbff63d345c472904935dcbd71d6cce58095",
-      "sentinel": "c95dbd2332010ae43aa148a70e527f078cbdbe14e4ea3647641cb22569cb53ee"
+      "naip": "8243e922b5f2d50e378520999c1bf65f3e08a27560712daf9277da0782535e93",
+      "sentinel": "a5839db70977e54f8dad53d8c55b37365fcd120fce068dab1995cdbdf6204287"
     },
     "Abies concolor - Pseudotsuga menziesii": {
-      "naip": "77d86b85d9d813d983743d88aaf5d3a75bffcd0bf97b5a1bc0063ae88ee9406a",
-      "sentinel": "6fe8cdb39d95b1ed96874a80770c4a8c55b2f5f144fe4360154d90c51fb94981"
+      "naip": "15c27a5e914fd51ffd095e332088e91e1ebcc2d07a89472871344af8198c5a4f",
+      "sentinel": "22bae0c1f01b1b2514622ff46b143a411e777dac41d9ca8913c72ae82a3894b9"
     },
     "Abies concolor Dry": {
       "naip": "747c9fced4b88348171c0d17614d900e55f2560f27642049fe51f3671a064309",
@@ -425,6 +423,10 @@
       "naip": "c4aec9d00f2ffdd75fb9653ac0ecb7cc4bd7f4150159e365964c642175f3815d",
       "sentinel": "35e5ec0a7806aa73a523bfc85a38dd944e09ff7dfe027631068c4fa402377dd1"
     },
+    "Cassiope mertensiana": {
+      "naip": "d2d5ed086ac764dbf2b5846580bc5b603124598f7109fede84d118ba21faeaf8",
+      "sentinel": "1a6aed44833617cb9fb306cd3a3e1b0ccf6cd532158dec9d6f97abbc83cecdb2"
+    },
     "Ceanothus (oliganthus, tomentosus)": {
       "naip": "6537ae456fd2ed2a08821d07f57f9b99e852c5c02ab9d1ad0562db30bb38ae53",
       "sentinel": "f2e0fb19070e1bbe71412a9360dbe9225efcde3bd95870bcf1a598a6c208c3cb"
@@ -534,8 +536,8 @@
       "sentinel": "39264bc281549f93401f1c043d15f2f6c9c68defdfc0c71e8288f5391c84f771"
     },
     "Cornus sericea - Rosa woodsii - Ribes spp.": {
-      "naip": "ff50b7a05fe54b008c3bcb9696060a6140357426ebd7f33a7dbdef5bff32db66",
-      "sentinel": "25ed661d6c64222cfe841f1bbc070f44ae65eac1cb227ac56aa7c5e99caf700d"
+      "naip": "24ac0d0e2da4da2132f56d26edd62191f0aeb235fdfc3e1c83c4a789124f3291",
+      "sentinel": "a595f85e813c7962fcb0f2ca0afdf064d9b5ac143e35aeb7cc540ff42b132e25"
     },
     "Cortaderia (jubata, selloana)": {
       "naip": "b7e0e7114229d47ac45c8b632796b368e687078062a4b5b3ea98c002e215a675",
@@ -1034,8 +1036,8 @@
       "sentinel": "1da2179b6783406e0c26cc221b1fa451586d3ebc8cc11d6a83a00ac99c5c318a"
     },
     "Pinus jeffreyi": {
-      "naip": "c5dee2c17b155fa0c3f8fe3c168021379944f66de139cdddae25b3eba32571d3",
-      "sentinel": "878b70c8f91a4b4304ba474f9fdc3ec6c21eda3191a4f165d6dfb7646e303fe1"
+      "naip": "7abb54f853448a0a9ddb4252300692f6bcdf0d7e2532b7f26d5e9275041e4015",
+      "sentinel": "e3c56172424236592f4ab85a424d87ad84205165ec11308ca32877feb1cc8e59"
     },
     "Pinus lambertiana": {
       "naip": "9d31048229fd24f3ba9891ad6e2696b1b46f6bd23bcc1096d9f2003efc45f91e",
@@ -1050,8 +1052,8 @@
       "sentinel": "f50f302142333db3e1a897a95db60809ba7dd05f374e167d1f325d62dcad16d6"
     },
     "Pinus monticola": {
-      "naip": "e17dba63aa1017f5803e9b4c7889ab35d39c2fd76f66e9517161679672b70867",
-      "sentinel": "4e1079efdd23e673f9fad0a3645de6cf0e0fa34b7dd646c6ba2dfd700bd15b5e"
+      "naip": "0e36f04e6e1d5e4dabf132d1722bc92bf28bb2e551bd1f8b6d518eff9c3fa69e",
+      "sentinel": "9dc22523c07d51048686c68a9595995183e71ce9b1b46fd1902390d7a6cc0c4e"
     },
     "Pinus muricata - Pinus radiata": {
       "naip": "4982850aea09fdf7cd084fbed2ff7c7f2c3184d401ed42da8608e2bd75ecdbd5",
@@ -1242,8 +1244,8 @@
       "sentinel": "98bec43893616b159e90b3feadb89d3450c4952106abcc1313199184c68a761e"
     },
     "Quercus vacciniifolia - Chrysolepis sempervirens": {
-      "naip": "8b26f34e81f6cea76d37e7bd014d18a4c55ea75e22dc9bc57cd52c31f619e844",
-      "sentinel": "4ea028df92ef9895bcb8453ad7568e8fe5fda86b1542046559c8300df0f1eb25"
+      "naip": "8ba5c77f1ba394ce62c837a391b9fac1ccb23f36f2adf76d3597c2942edad785",
+      "sentinel": "799900350c4aa5b5a8c598cf64eb5c7ba729d4b5311dc307042c733013147978"
     },
     "Quercus wislizeni - Quercus chrysolepis (shrub)": {
       "naip": "ca4c62610205e2c4527f8fa52f333f4ee59bfb2d08ca36c9d725de6a99addc66",
@@ -1430,8 +1432,8 @@
       "sentinel": "4b6b862ad610fb9c8b55208cea22d1742149881daf767733377a3fd347641f3e"
     },
     "Trifolium longipes - Muhlenbergia filiformis": {
-      "naip": "0fa631603d188e3cd57e09953293156cc8acfb82eb63920ea52bd30af2ee0226",
-      "sentinel": "66130b9656b1a6f5d2fc110251123838f9e143f376cf51e98364bec2b7378bd6"
+      "naip": "bdfe619c4448414cde566a0bb642f5377566760379d01988d51618b5eb8bfdef",
+      "sentinel": "835594f8f7e1c7c8fa61424190a5bb19f10bd55030af2009b5d9a517043bad0d"
     },
     "Trifolium variegatum": {
       "naip": "f38e5c78f1720739f3ea07a58e6c405ef147097395a3efcbd5fd57d850da969b",

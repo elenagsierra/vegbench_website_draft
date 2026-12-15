@@ -4,6 +4,7 @@ Run: python3 website/check_figure.py
 Exit 0: ready, 1: inconsistent/corrupt assets, 2: incomplete imagery coverage.
 Uses only Python's standard library; source imagery is not required.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-def check():
+def check(require_complete=True):
     dist = Path(__file__).resolve().parent / 'dist'
     folder = dist / 'data/figure'
     data = json.loads((folder / 'figure.json').read_text())
@@ -52,14 +53,17 @@ def check():
     print(f'Figure assets validated: {data["survey_count"]:,} surveys, {report["mapped_surveys"]:,} map points, {len(expected_assets)} previews.')
     if not report['ready']:
         print('PUBLICATION BLOCKED: missing usable NAIP/Sentinel pair(s): '+', '.join(data['coverage']['missing']))
-        return 2
+        return 2 if require_complete else 0
     print('Complete paired imagery coverage: ready for publication.')
     return 0
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--assets-only', action='store_true', help='Validate assets without claiming publication readiness; deployment must use the default strict check')
+    args = parser.parse_args()
     try:
-        raise SystemExit(check())
+        raise SystemExit(check(require_complete=not args.assets_only))
     except (OSError, ValueError, KeyError, AssertionError, ET.ParseError) as error:
         print(f'Figure validation failed: {error}', file=sys.stderr)
         raise SystemExit(1)

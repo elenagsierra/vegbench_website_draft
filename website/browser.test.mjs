@@ -16,7 +16,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.js
 test('linked figure works with pointer, keyboard, touch, mobile and repository paths',{skip:!chromium&&'Install Playwright or set VEG_BENCH_PLAYWRIGHT'},async()=>{
   const server=createServer(async(req,res)=>{
     try{
-      const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/VegBench\//,'/');
+      const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/vegbench_website_draft\//,'/');
       let path=resolve(dist,'.'+pathname);if(path!==dist&&!path.startsWith(dist+'/'))throw new Error('Outside dist');
       if((await stat(path)).isDirectory())path=resolve(path,'index.html');
       res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream');res.end(await readFile(path));
@@ -25,18 +25,18 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   try{
-    for(const subpath of ['/','/VegBench/']){
+    for(const subpath of ['/','/vegbench_website_draft/']){
       const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       page.on('response',response=>{if(response.status()>=400&&/figure|imagery|california/.test(response.url()))errors.push(`${response.status()} ${response.url()}`);});
       await page.goto(`http://127.0.0.1:${server.address().port}${subpath}`);
       await page.locator('.alliance-card').first().waitFor({timeout:10000}).catch(async error=>{console.log('Browser errors:',errors);console.log(await page.locator('body').innerText());throw error;});
       assert.equal(await page.locator('.alliance-card').count(),10);
-      assert.match(await page.locator('.gallery-overflow').innerText(),/349 more alliances/);
-      assert.match(await page.locator('.figure-blocked').innerText(),/358 of 359.*Cassiope mertensiana/);
-      assert.equal(await page.locator('.hierarchy-donut path').count(),547);
-      assert.equal(await page.locator('#results-body tr').count(),32);
       const data=await page.evaluate(async()=>await(await fetch('./data/figure/figure.json')).json());
+      assert.match(await page.locator('.gallery-overflow').innerText(),new RegExp(`${data.alliance_count-10} more alliances`));
+      if(!data.coverage.ready)assert.match(await page.locator('.figure-blocked').innerText(),new RegExp(`${data.coverage.available} of ${data.coverage.required}`));
+      assert.equal(await page.locator('.hierarchy-donut path').count(),data.nodes.length);
+      assert.equal(await page.locator('#results-body tr').count(),32);
       const leaf=data.nodes.find(node=>node.depth===6&&node.name==='Abies concolor');
       const root=data.nodes.find(node=>node.depth===0&&leaf.path[0]===node.name);
       await page.locator('.hierarchy-donut').scrollIntoViewIfNeeded();
@@ -61,9 +61,11 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.notEqual(await page.locator('#figure-node').inputValue(),root.id);
       await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#figure-node').inputValue(),root.id);
       await page.keyboard.press('Escape');assert.equal(await page.locator('#figure-node').inputValue(),'');
-      const missing=data.nodes.find(node=>node.depth===6&&node.name==='Cassiope mertensiana');
-      await page.locator('#figure-node').selectOption(missing.id);await page.locator('.image-unavailable').first().waitFor();
-      assert.equal(await page.locator('.image-unavailable').count(),2);
+      if(data.coverage.missing.length){
+        const missing=data.nodes.find(node=>node.depth===6&&node.name===data.coverage.missing[0]);
+        await page.locator('#figure-node').selectOption(missing.id);await page.locator('.image-unavailable').first().waitFor();
+        assert.equal(await page.locator('.image-unavailable').count(),2);
+      }
       await page.locator('.figure-reset').click();await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===10);
       await page.locator('.figure-panels').screenshot({path:'/tmp/vegbench-desktop-figure.png'});
       await page.setViewportSize({width:390,height:844});
@@ -72,7 +74,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.deepEqual(errors,[]);await page.close();
     }
     const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-    const page=await context.newPage();await page.goto(`http://127.0.0.1:${server.address().port}/VegBench/`);
+    const page=await context.newPage();await page.goto(`http://127.0.0.1:${server.address().port}/vegbench_website_draft/`);
     const segment=page.locator('.hierarchy-donut path').first();await segment.waitFor();await segment.scrollIntoViewIfNeeded();
     const touchData=await page.evaluate(async()=>await(await fetch('./data/figure/figure.json')).json());
     const touchArc=layoutSegments(touchData.nodes)[0];

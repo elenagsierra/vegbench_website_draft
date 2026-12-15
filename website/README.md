@@ -1,6 +1,6 @@
 # VegBench explorer
 
-[Open the dataset and leaderboard](https://elenagsierra.github.io/VegBench_release/)
+[Open the dataset and leaderboard](https://elenagsierra.github.io/vegbench_website_draft/)
 
 The static site lives in `dist/`. It needs no backend, external fonts, or npm
 installation. All browser asset paths are relative and support repository subpaths.
@@ -16,13 +16,14 @@ The results figure and narrative placeholders remain available for paper content
 ## Figure data and imagery
 
 The overview uses the current paper cohort: **43,227 surveys, 359 alliances**, with
-**43,076 mapped surveys**. Surveys without group labels or valid coordinates remain
+**43,075 mapped surveys**. Surveys without group labels or valid coordinates remain
 in the donut, but have no map point. An explicit unclassified hierarchy preserves
-missing labels. Full paths identify nodes, including an alliance recorded under
-two different paths. The leaderboard retains its older aggregate data and controls.
+missing labels. The corrected hierarchy has exactly one path for each of the
+359 alliances. The leaderboard retains its older aggregate data and controls.
 
-The builder reads the local benchmark, paper map SVG, palette, boundary, and imagery
-manifest. It recovers each hexagon's exact center from the paper map and checks its
+This standalone repository contains only the website and deployment workflows.
+Research data remain in the sibling `../vegbench_test/` checkout. The builder reads
+its benchmark, paper map SVG, palette, boundary, and imagery manifest. It recovers each hexagon's exact center from the paper map and checks its
 survey assignment against an independent projected coordinate calculation. Source
 files are never modified, and zero-shot data is excluded.
 
@@ -30,8 +31,7 @@ Each alliance has one NAIP/Sentinel-2 example pair from the same survey center a
 target date. Among existing successful manifest entries, choose the pair maximizing
 the minimum RGB valid-pixel fraction; ties use survey ID/date, target date, and tile
 keys. A fully valid pair is optimal, so later candidates need no raster reads.
-The hierarchy above each pair describes its pictured survey; when an alliance has
-multiple hierarchy paths, a note explains any difference from the selected branch.
+The hierarchy above each pair describes its pictured survey.
 
 Previews are native 224 × 224 WebP: NAIP R/G/B in the byte range, Sentinel B4/B3/B2
 with a fixed 0–0.3 reflectance stretch. Raster masks, declared nodata, `-9999`,
@@ -49,27 +49,59 @@ leaderboard bundle still contains only coarse geographic aggregates.
 
 ## Build and validate
 
-From the repository root, using the project Python environment:
+From the `vegbench_website_draft/` repository root, validate the committed site
+without research inputs, raster packages, or an npm installation:
 
 ```bash
-.venv/bin/python website/build_figure.py
-.venv/bin/python -m unittest discover -s website -p 'test_*.py' -v
-node website/explorer.test.mjs
-node website/figure.test.mjs
+python3 website/check_site.py
+node --test website/explorer.test.mjs website/figure.test.mjs
 python3 website/check_figure.py
 ```
 
-The asset builder and publication check exit **2** for incomplete imagery coverage;
-exit **1** indicates a build or asset-validation error. The publication check uses
-only Python's standard library and requires no research inputs. Run it before
-publishing `website/dist/`; a nonzero result blocks readiness. No deployment
-configuration outside `website/` is changed by this work.
+`check_site.py` checks local HTML and module paths, asset integrity, and bundled
+data. `check_figure.py` additionally requires complete paired imagery coverage;
+exit **2** blocks publication when any alliance lacks a usable pair. Its
+`--assets-only` option checks integrity without claiming publication readiness.
+Both use Python's standard library. Current coverage is **359/359 alliances**,
+with **718 RGB previews**, including `Cassiope mertensiana`.
 
-**Current publication blocker:** paired previews exist for **358/359 alliances**.
-`Cassiope mertensiana` has no successful NAIP or Sentinel download in the supplied
-manifest; both attempts failed with an invalid TLS CA certificate path. No new
-imagery is downloaded by this builder. Once the source pair is supplied, rerun the
-builder and checks; do not omit the alliance or substitute another alliance's image.
+To refresh the imagery and hierarchy locally, use the research environment and
+source checkout explicitly (the default source is the sibling `vegbench_test`):
+
+```bash
+../vegbench_test/.venv/bin/python website/build_figure.py --research-root ../vegbench_test
+../vegbench_test/.venv/bin/python -m unittest discover -s website -p 'test_*.py' -v
+python3 website/check_site.py
+python3 website/check_figure.py
+```
+
+`--research-root /path/to/research-checkout` supports other layouts. The builder
+validates the required inputs before generating files; all output stays under
+`website/`. It never downloads imagery or modifies the research checkout. Commit
+the refreshed files under `website/dist/`; Actions validates and publishes these
+bundled assets without running the research pipeline.
+
+## GitHub Pages
+
+In this repository's **Settings → Pages → Build and deployment**, set **Source**
+to **GitHub Actions**. The workflow uploads `website/dist/` as the site root;
+branch-based publishing cannot select that nested directory.
+See [GitHub's publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+- `.github/workflows/pages.yml` validates the static bundle and JS tests, then
+  uploads it. Pushes to `main` and manual runs can deploy; pull requests only build.
+  A strict complete-imagery check runs before configuring or deploying Pages.
+- `.github/workflows/tests.yml` runs static validation, JS tests, and Chromium
+  interaction tests at both `/` and `/vegbench_website_draft/`.
+- Changes here replace the copied Python package workflows, which referenced
+  `scripts/build_site.py`, a package manifest, and tests absent from this repository.
+
+After committing and pushing, inspect the **GitHub Pages website** run in Actions.
+The expected URL is `https://elenagsierra.github.io/vegbench_website_draft/`.
+A green local build verifies assets and interactions; remote deployment also
+requires the Pages source and `github-pages` environment permissions on GitHub.
+
+## Browser checks and local preview
 
 Optional browser checks use Playwright installed separately (no dependency is
 added to the published site):
@@ -80,7 +112,7 @@ PLAYWRIGHT_BROWSERS_PATH=/tmp/vegbench-browser/browsers /tmp/vegbench-browser/no
 VEG_BENCH_PLAYWRIGHT=/tmp/vegbench-browser/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/tmp/vegbench-browser/browsers node website/browser.test.mjs
 ```
 
-They serve temporary loopback-only URLs at `/` and `/VegBench/`, verify pointer,
+They serve temporary loopback-only URLs at `/` and `/vegbench_website_draft/`, verify pointer,
 keyboard, touch, image loading, and mobile width, and save screenshots in `/tmp/`.
 
 Preview locally with `python3 -m http.server 8000 --directory website/dist`, then

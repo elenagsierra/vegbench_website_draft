@@ -4,6 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath} from './dist/figure-model.mjs';
 const data=JSON.parse(readFileSync(new URL('./dist/data/figure/figure.json',import.meta.url),'utf8'));
 const {byId,children}=hierarchyIndex(data.nodes);
+const report=JSON.parse(readFileSync(new URL('./dist/data/figure/verification.json',import.meta.url),'utf8'));
 
 test('figure uses the current paper cohort and exactly seven conserved rings',()=>{
   assert.equal(data.survey_count,43227);assert.equal(data.alliance_count,359);assert.equal(data.ranks.length,7);
@@ -27,7 +28,8 @@ test('all donut segments cover their parent angle without overlap or missing wei
   assert.equal((arcPath(0,Math.PI*2,40,60).match(/ A/g)||[]).length,4);
 });
 test('map points are individually linked to leaf paths and preserve the paper cohort',()=>{
-  assert.equal(data.map.points.length,43076);assert.equal(data.survey_count-data.map.points.length,151);
+  assert.equal(data.map.points.length,report.mapped_surveys);assert.equal(data.survey_count-data.map.points.length,report.excluded_from_map);
+  assert.equal(report.mapped_surveys,43075);assert.equal(report.excluded_from_map,152);
   assert.ok(data.map.maximum_position_error<.002);
   const counts=new Map();
   for(const [x,y,id] of data.map.points){assert.ok(Number.isFinite(x)&&Number.isFinite(y));assert.equal(byId.get(id).depth,6);counts.set(id,(counts.get(id)||0)+1);}
@@ -47,12 +49,20 @@ test('top ten uses survey counts, deduplicates alliances, and reports exact over
     if(node.depth===6){assert.equal(result.total,1);assert.equal(result.items[0].name,node.name);}
   }
 });
-test('same-named leaves on different paths stay distinct for selection',()=>{
+test('corrected alliance has one consistent hierarchy and all four surveys',()=>{
   const leaves=data.nodes.filter(node=>node.name==='Deschampsia cespitosa - Festuca rubra Brackish Salt Marsh'&&node.depth===6);
-  assert.equal(leaves.length,2);assert.notEqual(leaves[0].id,leaves[1].id);
+  assert.equal(leaves.length,1);assert.equal(leaves[0].count,4);
   for(const leaf of leaves)assert.deepEqual(descendantLeaves(data.nodes,leaf.id).map(node=>node.id),[leaf.id]);
   const example=gallerySelection(data.nodes,null,1000).items.find(node=>node.name===leaves[0].name);
   assert.equal(example.count,4);
+});
+test('selection still distinguishes identical names under different paths',()=>{
+  const nodes=[{id:'a',name:'Same name',depth:6,path:['Branch A','Same name'],count:2},
+    {id:'b',name:'Same name',depth:6,path:['Branch B','Same name'],count:3}];
+  assert.deepEqual(descendantLeaves(nodes,'a').map(node=>node.id),['a']);
+  assert.deepEqual(descendantLeaves(nodes,'b').map(node=>node.id),['b']);
+  assert.equal(gallerySelection(nodes).items.length,1);
+  assert.equal(gallerySelection(nodes).items[0].count,5);
 });
 test('previews and coverage agree; missing imagery remains an explicit blocker',()=>{
   const missing=[...new Set(descendantLeaves(data.nodes).map(node=>node.name))].filter(name=>!data.examples[name]).sort();

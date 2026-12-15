@@ -1,3 +1,6 @@
 # Private provenance; only dist/ is published.
 figure-selections.local.json
 __pycache__/
+
+# Temporary rebuild and verification artifacts.
+.figure-rebuild/
