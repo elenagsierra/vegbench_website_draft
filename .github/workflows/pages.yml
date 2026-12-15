@@ -1,0 +1,51 @@
+name: GitHub Pages benchmark explorer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['website/**', 'paper_results/**', 'reproduction/**', 'scripts/build_site.py', 'scripts/check_site.py', 'scripts/preview_site.py', 'tests/test_site_pages.py', 'vegbench/**', 'cleanish_release_code/benchmark_splits/**', '.github/workflows/pages.yml']
+  pull_request:
+    paths: ['website/**', 'paper_results/**', 'reproduction/**', 'scripts/build_site.py', 'scripts/check_site.py', 'scripts/preview_site.py', 'tests/test_site_pages.py', 'vegbench/**', 'cleanish_release_code/benchmark_splits/**', '.github/workflows/pages.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python scripts/build_site.py
+      - run: python scripts/check_site.py
+      - run: python -m unittest discover -s tests -p test_site_pages.py -v
+      - run: node website/explorer.test.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

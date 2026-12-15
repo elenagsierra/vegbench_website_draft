@@ -1,0 +1,89 @@
+// Optional real-browser checks. Playwright may be installed outside this static site.
+// VEG_BENCH_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs node website/browser.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve,extname} from 'node:path';
+import {layoutSegments} from './dist/figure-model.mjs';
+const moduleName=process.env.VEG_BENCH_PLAYWRIGHT;
+let chromium;
+try{({chromium}=await import(moduleName?pathToFileURL(moduleName).href:'playwright'));}catch{}
+const dist=resolve(fileURLToPath(new URL('./dist/',import.meta.url)));
+const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.pdf':'application/pdf'};
+
+test('linked figure works with pointer, keyboard, touch, mobile and repository paths',{skip:!chromium&&'Install Playwright or set VEG_BENCH_PLAYWRIGHT'},async()=>{
+  const server=createServer(async(req,res)=>{
+    try{
+      const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/VegBench\//,'/');
+      let path=resolve(dist,'.'+pathname);if(path!==dist&&!path.startsWith(dist+'/'))throw new Error('Outside dist');
+      if((await stat(path)).isDirectory())path=resolve(path,'index.html');
+      res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream');res.end(await readFile(path));
+    }catch{res.writeHead(404);res.end('Not found');}
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  try{
+    for(const subpath of ['/','/VegBench/']){
+      const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      page.on('response',response=>{if(response.status()>=400&&/figure|imagery|california/.test(response.url()))errors.push(`${response.status()} ${response.url()}`);});
+      await page.goto(`http://127.0.0.1:${server.address().port}${subpath}`);
+      await page.locator('.alliance-card').first().waitFor({timeout:10000}).catch(async error=>{console.log('Browser errors:',errors);console.log(await page.locator('body').innerText());throw error;});
+      assert.equal(await page.locator('.alliance-card').count(),10);
+      assert.match(await page.locator('.gallery-overflow').innerText(),/349 more alliances/);
+      assert.match(await page.locator('.figure-blocked').innerText(),/358 of 359.*Cassiope mertensiana/);
+      assert.equal(await page.locator('.hierarchy-donut path').count(),547);
+      assert.equal(await page.locator('#results-body tr').count(),32);
+      const data=await page.evaluate(async()=>await(await fetch('./data/figure/figure.json')).json());
+      const leaf=data.nodes.find(node=>node.depth===6&&node.name==='Abies concolor');
+      const root=data.nodes.find(node=>node.depth===0&&leaf.path[0]===node.name);
+      await page.locator('.hierarchy-donut').scrollIntoViewIfNeeded();
+      const arc=layoutSegments(data.nodes).find(node=>node.id===leaf.id);
+      const hit=await page.locator(`[data-node="${leaf.id}"]`).evaluate((path,arc)=>{
+        const angle=(arc.start+arc.end)/2,radius=75.5+arc.depth*24;
+        const p=new DOMPoint(Math.cos(angle)*radius,Math.sin(angle)*radius).matrixTransform(path.getScreenCTM());
+        return{x:p.x,y:p.y};
+      },arc);
+      assert.ok(hit);await page.mouse.move(hit.x,hit.y);
+      await page.waitForFunction(id=>document.querySelector('#figure-node').value===id,leaf.id);
+      await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===1);
+      const mapped=data.map.points.filter(point=>point[2]===leaf.id).length;
+      await page.waitForFunction(count=>document.querySelector('.map-status').textContent.startsWith(`${count} matching`),mapped);
+      assert.equal(await page.locator('.image-hierarchy li').count(),7);
+      await page.mouse.move(0,0);assert.equal(await page.locator('#figure-node').inputValue(),leaf.id);
+      const image=page.locator('.image-pair img').first();await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());assert.equal(await image.evaluate(img=>img.naturalWidth),224);
+      await page.locator('#figure-node').selectOption(root.id);
+      await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===10);
+      const rootSegment=page.locator(`[data-node="${root.id}"]`);await rootSegment.focus();await page.keyboard.press('ArrowDown');
+      assert.notEqual(await page.locator('#figure-node').inputValue(),root.id);
+      await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#figure-node').inputValue(),root.id);
+      await page.keyboard.press('Escape');assert.equal(await page.locator('#figure-node').inputValue(),'');
+      const missing=data.nodes.find(node=>node.depth===6&&node.name==='Cassiope mertensiana');
+      await page.locator('#figure-node').selectOption(missing.id);await page.locator('.image-unavailable').first().waitFor();
+      assert.equal(await page.locator('.image-unavailable').count(),2);
+      await page.locator('.figure-reset').click();await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===10);
+      await page.locator('.figure-panels').screenshot({path:'/tmp/vegbench-desktop-figure.png'});
+      await page.setViewportSize({width:390,height:844});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+      await page.screenshot({path:'/tmp/vegbench-desktop.png',fullPage:true});
+      assert.deepEqual(errors,[]);await page.close();
+    }
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page=await context.newPage();await page.goto(`http://127.0.0.1:${server.address().port}/VegBench/`);
+    const segment=page.locator('.hierarchy-donut path').first();await segment.waitFor();await segment.scrollIntoViewIfNeeded();
+    const touchData=await page.evaluate(async()=>await(await fetch('./data/figure/figure.json')).json());
+    const touchArc=layoutSegments(touchData.nodes)[0];
+    const touch=await segment.evaluate((path,arc)=>{
+      const angle=(arc.start+arc.end)/2,radius=75.5;
+      const p=new DOMPoint(Math.cos(angle)*radius,Math.sin(angle)*radius).matrixTransform(path.getScreenCTM());
+      return{x:p.x,y:p.y};
+    },touchArc);
+    await page.touchscreen.tap(touch.x,touch.y);
+    assert.notEqual(await page.locator('#figure-node').inputValue(),'');
+    await page.screenshot({path:'/tmp/vegbench-mobile.png',fullPage:true});
+    await context.close();
+  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});

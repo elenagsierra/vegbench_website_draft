@@ -1,0 +1,3 @@
+# Private provenance; only dist/ is published.
+figure-selections.local.json
+__pycache__/

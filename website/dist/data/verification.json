@@ -1,0 +1,21 @@
+{
+  "benchmark_hash_matches_recorded": false,
+  "benchmark_sha256_actual": "4193acb04b1e4bf532b6cbdb824107b0fd3a316a9425dcb25b632416732bdc8d",
+  "benchmark_sha256_recorded": "5ef117164e8c4fc14fe686beb066db78ad5279cc7589473f9c31799b39f8bfdb",
+  "limits": [
+    "Exported means and point correctness verified; models were not retrained.",
+    "Recorded provenance benchmark hashes differ from bundled paper benchmark bytes.",
+    "Original figure-preparation scripts and raw seed predictions are absent.",
+    "Hierarchical scores are supplied run means; only exact accuracy and balanced accuracy have independent point checks."
+  ],
+  "model_source_combinations": 32,
+  "point_accuracy_checks": 128,
+  "point_eligible_ids": 14845,
+  "point_max_absolute_difference": 1.3877787807814457e-16,
+  "shared_evaluator_majority_checks": 16,
+  "source_scripts_available": false,
+  "status": "validated_export_snapshot",
+  "suite_identity_benchmark_sha256": "240250ec8d9b8998e963b0931db7818394f847e04744c8a3cb11b6d1a0f1a07c",
+  "summary_conditions_verified": 320,
+  "summary_max_absolute_difference": 1.1102230246251565e-16
+}
