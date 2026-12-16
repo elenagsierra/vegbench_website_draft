@@ -13,7 +13,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="#overview"><img src="./VegBenchLogo.svg" alt="" width="28" height="31"><span>VegBench</span></a>
+    <a class="wordmark" href="#overview"><img src="./VegBenchLogo.svg" alt="" width="28" height="31"><span>VEGBENCH</span></a>
     <nav aria-label="Main navigation">
       <a href="#overview">Overview</a>
       <a href="#quickstart">Run your model</a>
@@ -83,6 +83,10 @@ vegbench embeddings --dataset research-v1 \
       <h2 id="results-title">Paper Results</h2>
       <!-- EDIT: paper result summary. -->
       <p class="placeholder">(your text here)</p>
+      <figure class="paper-figure" data-paper-figure="results">
+        <div class="figure-placeholder" role="img" aria-label="Placeholder for a results figure from the paper"><span class="figure-label">Paper figure placeholder</span><span>Model results</span></div>
+        <figcaption class="placeholder">(your text here)</figcaption>
+      </figure>
       <div id="load-error" class="load-error" role="alert" hidden></div>
       <div class="cohort-tabs" role="group" aria-label="Test cohort">
         <button type="button" data-cohort="acc" class="active" aria-pressed="true">Accuracy assessment (AA)</button>
@@ -117,10 +121,6 @@ vegbench embeddings --dataset research-v1 \
       </div>
       <div id="no-results" class="empty-state" hidden><p>No matching results.</p><button id="reset-results" type="button" class="text-button">Reset filters</button></div>
       <div class="table-foot"><span id="result-count"></span><span>Mean ± SD · 3 seeds · scores in %</span></div>
-      <figure class="paper-figure" data-paper-figure="results">
-        <div class="figure-placeholder" role="img" aria-label="Placeholder for a results figure from the paper"><span class="figure-label">Paper figure placeholder</span><span>Model results</span></div>
-        <figcaption class="placeholder">(your text here)</figcaption>
-      </figure>
     </section>
 
     <section id="data-citation" aria-labelledby="data-title">
@@ -128,15 +128,14 @@ vegbench embeddings --dataset research-v1 \
       <!-- EDIT: dataset access, attribution and citation information. -->
       <p class="placeholder">(your text here)</p>
       <dl class="data-links">
-        <div><dt>Survey metadata</dt><dd><a href="https://raw.githubusercontent.com/elenagsierra/VegBench_release/cf51aee75a6051a172c4cbf1240b0198c8c50a05/cleanish_release_code/benchmark_splits/VegBench/VegBench.csv">research-v1 CSV ↗</a></dd></div>
-        <div><dt>Paper results</dt><dd><a href="./data/benchmark.json" download>Aggregate results ↓</a> · <a href="./data/verification.json" download>Verification record ↓</a></dd></div>
-        <div><dt>Licenses</dt><dd><a href="https://github.com/elenagsierra/VegBench_release/blob/main/LICENSE">Code: MIT ↗</a> · <a href="https://github.com/elenagsierra/VegBench_release/blob/main/DATA_LICENSE.md">Data: CC BY-NC 4.0 ↗</a></dd></div>
+        <div><dt>Survey metadata</dt><dd><a href="">research-v1 CSV ↗</a></dd></div>
+        <div><dt>Licenses</dt><dd><a href="">Code: MIT ↗</a> · <a href="">Data: CC BY-NC 4.0 ↗</a></dd></div>
       </dl>
       <h3>Citation</h3>
       <pre class="citation-placeholder"><code>(your text here)</code></pre>
     </section>
   </main>
-  <footer><a href="#overview">VegBench</a> · <a href="https://github.com/elenagsierra/VegBench_release">GitHub ↗</a></footer>
+  <footer><a href="#overview">VegBench</a> · <a href="">GitHub ↗</a></footer>
   <noscript><p class="page">JavaScript is required for the interactive vegetation figure and results filtering. The code examples and data links work without it.</p></noscript>
 </body>
 </html>
