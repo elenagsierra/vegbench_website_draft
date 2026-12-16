@@ -1,6 +1,6 @@
 # VegBench explorer
 
-[Open the dataset and leaderboard](https://elenagsierra.github.io/vegbench_website_draft/)
+[Open the dataset and results](https://elenagsierra.github.io/vegbench_website_draft/)
 
 The static site lives in `dist/`. It needs no backend, external fonts, or npm
 installation. All browser asset paths are relative and support repository subpaths.
@@ -29,7 +29,7 @@ points dim to 4% opacity. The selected hierarchy is displayed in larger, bold te
 includes the 152 surveys without group labels, projected into the original paper
 map frame. Only surveys without valid coordinates would lack map points. An explicit unclassified hierarchy preserves
 missing labels. The corrected hierarchy has exactly one path for each of the
-359 alliances. The leaderboard retains its older aggregate data and controls.
+359 alliances. The results retains its older aggregate data and controls.
 
 This standalone repository contains only the website and deployment workflows.
 Research data remain in the sibling `../vegbench_test/` checkout. The builder reads
@@ -61,7 +61,7 @@ The map stores SVG display positions, without survey IDs or raw coordinate field
 rendering settings. Private reproducibility details (selected survey IDs and tile
 checksums) go to ignored `figure-selections.local.json`, outside published `dist/`.
 The overview publishes individual survey locations as requested; the older
-leaderboard bundle still contains only coarse geographic aggregates.
+results bundle still contains only coarse geographic aggregates.
 
 ## Build and validate
 

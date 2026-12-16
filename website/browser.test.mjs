@@ -43,7 +43,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       for(const width of [1280,1920]){
         await page.setViewportSize({width,height:1000});
         const figureBox=await page.locator('[data-paper-figure="overview"]').boundingBox();
-        for(const section of ['#overview','#quickstart','#leaderboard','#data-citation']){
+        for(const section of ['#overview','#quickstart','#results','#data-citation']){
           const box=await page.locator(section).boundingBox();
           assert.ok(Math.abs(box.x-28)<1&&Math.abs(box.width-(width-56))<1);
           assert.ok(Math.abs(box.x-figureBox.x)<1&&Math.abs(box.width-figureBox.width)<1);

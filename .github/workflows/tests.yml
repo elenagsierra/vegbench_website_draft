@@ -22,7 +22,7 @@ jobs:
           node-version: '20'
       - name: Validate bundled website
         run: python website/check_site.py
-      - name: Test leaderboard and figure
+      - name: Test results and figure
         run: node --test website/explorer.test.mjs website/figure.test.mjs
       - name: Install browser test tools
         run: |

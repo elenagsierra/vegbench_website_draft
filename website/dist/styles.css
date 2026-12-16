@@ -52,12 +52,12 @@ pre { margin: 0; white-space: pre; overflow-x: auto; padding: 18px; font: 12px/1
 .cohort-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin: 25px 0 20px; }
 .cohort-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 8px 13px; font-size: 12px; color: var(--muted); }
 .cohort-tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.leaderboard-controls { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; }
+.results-controls { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; }
 label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted); }
 select, input[type=search] { width: 100%; min-width: 0; border: 1px solid #d7dce1; border-radius: 4px; padding: 8px; background: #fff; color: var(--ink); font-size: 12px; }
 .additional-filters { margin: 15px 0; }
 summary { cursor: pointer; font-size: 12px; color: var(--muted); }
-.additional-filters .leaderboard-controls { margin-top: 12px; }
+.additional-filters .results-controls { margin-top: 12px; }
 .table-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 20px 0 9px; font-size: 11px; color: var(--muted); }
 .text-button { padding: 3px 0; border: 0; background: transparent; color: var(--link); font-size: 11px; white-space: nowrap; }
 .table-scroll { overflow-x: auto; }
@@ -100,8 +100,8 @@ footer a { color: var(--muted); }
   .resource-links { margin-bottom: 35px; }
   .resource-link { padding: 7px 12px; font-size: 11px; }
   .figure-placeholder { min-height: 180px; aspect-ratio: auto; }
-  .leaderboard-controls { grid-template-columns: 1fr 1fr; gap: 11px; }
-  .leaderboard-controls label:last-child { grid-column: 1 / -1; }
+  .results-controls { grid-template-columns: 1fr 1fr; gap: 11px; }
+  .results-controls label:last-child { grid-column: 1 / -1; }
   .table-tools { align-items: start; gap: 8px; }
   #result-context { max-width: 70%; }
   .table-foot { flex-direction: column; gap: 4px; }

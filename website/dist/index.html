@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VegBench benchmark overview, model quickstart, paper leaderboard, data and citation.">
+  <meta name="description" content="VegBench benchmark overview, model quickstart, paper results, data and citation.">
   <meta name="theme-color" content="#ffffff">
   <title>VegBench</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
     <nav aria-label="Main navigation">
       <a href="#overview">Overview</a>
       <a href="#quickstart">Run your model</a>
-      <a href="#leaderboard">Leaderboard</a>
+      <a href="#results">results</a>
       <a href="#data-citation">Data &amp; citation</a>
     </nav>
   </header>
@@ -79,8 +79,8 @@ vegbench embeddings --dataset research-v1 \
       <a class="small-link" href="https://github.com/elenagsierra/VegBench_release/blob/main/docs/evaluation.md" target="_blank" rel="noopener">Input formats and evaluation protocol ↗</a>
     </section>
 
-    <section id="leaderboard" aria-labelledby="leaderboard-title">
-      <h2 id="leaderboard-title">Paper leaderboard</h2>
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Paper results</h2>
       <!-- EDIT: paper result summary. -->
       <p class="placeholder">(your text here)</p>
       <div id="load-error" class="load-error" role="alert" hidden></div>
@@ -88,14 +88,14 @@ vegbench embeddings --dataset research-v1 \
         <button type="button" data-cohort="acc" class="active" aria-pressed="true">Accuracy assessment (AA)</button>
         <button type="button" data-cohort="strat" aria-pressed="false">Spatially stratified</button>
       </div>
-      <div class="leaderboard-controls">
+      <div class="results-controls">
         <label>Rank<select id="result-rank"></select></label>
         <label>Sort by<select id="result-metric"><option value="accuracy">Accuracy</option><option value="balanced_accuracy">Balanced accuracy</option><option value="hierarchical_accuracy">Hierarchical accuracy</option></select></label>
         <label>Search models<input id="model-search" type="search" placeholder="Model or input source"></label>
       </div>
       <details class="additional-filters">
         <summary>More filters</summary>
-        <div class="leaderboard-controls">
+        <div class="results-controls">
           <label>Training budget<select id="result-budget"><option value="100">100%</option><option value="80">80%</option><option value="60">60%</option><option value="40">40%</option><option value="20">20%</option></select></label>
           <label>Method<select id="result-probe"><option value="paper_default">Paper default</option><option value="linear">Linear probe</option><option value="image">Supervised images</option><option value="mlp">MLP</option><option value="random_forest">Random forest</option><option value="nearest_neighbors">Nearest neighbors</option></select></label>
           <label>Model family<select id="result-group"><option value="all">All model families</option></select></label>
@@ -137,6 +137,6 @@ vegbench embeddings --dataset research-v1 \
     </section>
   </main>
   <footer><a href="#overview">VegBench</a> · <a href="https://github.com/elenagsierra/VegBench_release">GitHub ↗</a></footer>
-  <noscript><p class="page">JavaScript is required for the interactive vegetation figure and leaderboard filtering. The code examples and data links work without it.</p></noscript>
+  <noscript><p class="page">JavaScript is required for the interactive vegetation figure and results filtering. The code examples and data links work without it.</p></noscript>
 </body>
 </html>

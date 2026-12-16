@@ -41,10 +41,10 @@ def check():
         for reference in re.findall(r"new URL\(['\"]([^'\"]+)['\"],\s*import.meta.url\)", source):
             local_asset(reference, module.parent)
     data = json.loads((DIST / 'data/benchmark.json').read_text())
-    assert data['schema_version'] == 1 and data['leaderboard']
+    assert data['schema_version'] == 1 and data['results']
     assert (DIST / '.nojekyll').is_file()
     assert check_figure(require_complete=False) == 0
-    print('Static HTML, module imports, asset URLs, leaderboard, and figure bundles validated.')
+    print('Static HTML, module imports, asset URLs, results, and figure bundles validated.')
 
 
 if __name__ == '__main__':

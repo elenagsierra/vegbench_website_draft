@@ -52,7 +52,7 @@ function initializeQuickstart(){
 function initializeResults(){
   for(const rank of data.ranks)$('result-rank').append(element('option',{value:rank,text:RANK_NAMES[rank]}));
   $('result-rank').value='alliance';
-  for(const group of [...new Set(data.leaderboard.map(row=>row.group))].sort()){
+  for(const group of [...new Set(data.results.map(row=>row.group))].sort()){
     $('result-group').append(element('option',{value:group,text:group}));
   }
   for(const [id,key] of [['result-rank','rank'],['result-metric','metric'],['result-budget','budget'],['result-probe','probe'],['result-group','group']]){
@@ -110,7 +110,7 @@ function renderResults(){
     $('result-metric').value='accuracy';
   }
   $('result-metric').querySelector('[value="hierarchical_accuracy"]').disabled=state.rank!=='alliance';
-  visibleRows=selectResults(data.leaderboard,state);
+  visibleRows=selectResults(data.results,state);
   for(const button of document.querySelectorAll('[data-cohort]')){
     const active=button.dataset.cohort===state.cohort;
     button.classList.toggle('active',active);
