@@ -124,8 +124,18 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       }
       await page.locator('.figure-reset').click();await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===4);
       await page.locator('.figure-panels').screenshot({path:'/tmp/vegbench-desktop-figure.png'});
+      for(const width of [390,320]){
+        await page.setViewportSize({width,height:844});
+        await page.locator('.donut-panel > .level-guide').waitFor();
+        assert.equal(await page.locator('.figure-map > .level-guide').count(),0);
+        const main=await page.locator('.hierarchy-donut').boundingBox(),key=await page.locator('.level-guide').boundingBox();
+        assert.ok(key.x>=main.x+main.width);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+      }
+      await page.setViewportSize({width:1280,height:1000});
+      await page.locator('.figure-map > .level-guide').waitFor();
       await page.setViewportSize({width:390,height:844});
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+      await page.locator('.donut-panel > .level-guide').waitFor();
       await page.screenshot({path:'/tmp/vegbench-desktop.png',fullPage:true});
       assert.deepEqual(errors,[]);await page.close();
     }
@@ -141,6 +151,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
     },touchArc);
     await page.touchscreen.tap(touch.x,touch.y);
     assert.notEqual(await page.locator('#figure-node').inputValue(),'');
+    assert.equal(await page.locator('.donut-panel > .level-guide .is-active').count(),1);
     await page.screenshot({path:'/tmp/vegbench-mobile.png',fullPage:true});
     await context.close();
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

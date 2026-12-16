@@ -180,3 +180,9 @@ footer a { color: var(--muted); }
 .level-guide-ring text { fill: #53645a; font-size: 12px; font-weight: 400; letter-spacing: .1px; }
 .level-guide-ring.is-active circle { stroke: #31584a; stroke-width: 15; }
 .level-guide-ring.is-active text { fill: white; font-weight: 750; }
+
+@media(max-width:700px) {
+  .donut-panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(96px,.55fr); gap: 0 8px; align-items: center; }
+  .donut-panel h3 { grid-column: 1 / -1; }
+  .donut-panel .level-guide { position: static; width: 100%; max-width: 180px; }
+}

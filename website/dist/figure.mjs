@@ -83,6 +83,10 @@ export function renderFigure(container,data){
     textPath.textContent=rank;text.append(textPath);group.append(track,text);guide.append(group);guideRings.push(group);
   });
   mapWrap.append(boundary,canvas,guide);mapPanel.append(mapTitle,mapWrap);
+  const narrowLayout=window.matchMedia('(max-width:700px)');
+  function positionGuide(){(narrowLayout.matches?donutPanel:mapWrap).append(guide);}
+  narrowLayout.addEventListener('change',positionGuide);
+  positionGuide();
   const galleryPanel=html('div','gallery-panel');
   panels.append(donutPanel,mapPanel,galleryPanel);
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
