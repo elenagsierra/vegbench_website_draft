@@ -135,7 +135,7 @@ export function renderFigure(container,data){
       gallery.append(card);
     }
     overflow.hidden=!result.remaining;
-    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 8 most common in this selection.`:'';
+    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 6 most common in this selection.`:'';
   }
   function select(id){
     if(id===selected&&gallery.childElementCount)return;

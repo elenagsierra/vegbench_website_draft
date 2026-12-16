@@ -9,7 +9,7 @@ export function descendantLeaves(nodes,selected=null){
   const {byId}=hierarchyIndex(nodes),root=selected?byId.get(selected):null;
   return nodes.filter(node=>node.depth===6&&(!selected||(root&&root.path.every((name,i)=>node.path[i]===name))));
 }
-export function gallerySelection(nodes,selected=null,limit=8){
+export function gallerySelection(nodes,selected=null,limit=6){
   const alliances=new Map();
   for(const node of descendantLeaves(nodes,selected)){
     const previous=alliances.get(node.name);
@@ -39,5 +39,5 @@ export function arcPath(start,end,inner,outer){
 
 // Highlight by opacity and size while preserving the alliance's palette hue.
 export function pointStyle(node,active,hasSelection,radius){
-  return {color:node.color,alpha:active?(hasSelection ? .95 : .72):.12,radius:active&&hasSelection?1.45:radius};
+  return {color:node.color,alpha:active?(hasSelection ? .95 : .72):.04,radius:active&&hasSelection?1.45:radius};
 }

@@ -31,9 +31,9 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       page.on('response',response=>{if(response.status()>=400&&/figure|imagery|california/.test(response.url()))errors.push(`${response.status()} ${response.url()}`);});
       await page.goto(`http://127.0.0.1:${server.address().port}${subpath}`);
       await page.locator('.alliance-card').first().waitFor({timeout:10000}).catch(async error=>{console.log('Browser errors:',errors);console.log(await page.locator('body').innerText());throw error;});
-      assert.equal(await page.locator('.alliance-card').count(),8);
+      assert.equal(await page.locator('.alliance-card').count(),6);
       const data=await page.evaluate(async()=>await(await fetch('./data/figure/figure.json')).json());
-      assert.match(await page.locator('.gallery-overflow').innerText(),new RegExp(`${data.alliance_count-8} more alliances`));
+      assert.match(await page.locator('.gallery-overflow').innerText(),new RegExp(`${data.alliance_count-6} more alliances`));
       if(!data.coverage.ready)assert.match(await page.locator('.figure-blocked').innerText(),new RegExp(`${data.coverage.available} of ${data.coverage.required}`));
       assert.equal(await page.locator('.hierarchy-donut path').count(),data.nodes.length);
       assert.equal(await page.locator('#results-body tr').count(),32);
@@ -41,13 +41,16 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await page.locator('img.banner').evaluate(image=>image.decode());
       assert.ok((await page.locator('img.banner').boundingBox()).width>=800);
       const boxes=await page.locator('.figure-panels > div').evaluateAll(panels=>panels.map(panel=>{const r=panel.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width};}));
+      assert.ok(boxes[1].width<boxes[0].width*.8);
+      const selectionStyle=await page.locator('.figure-selection').evaluate(node=>({size:parseFloat(getComputedStyle(node).fontSize),weight:Number(getComputedStyle(node).fontWeight)}));
+      assert.ok(selectionStyle.size>=16&&selectionStyle.weight>=650);
       assert.equal(boxes.length,3);assert.ok(boxes.every(box=>Math.abs(box.y-boxes[0].y)<1));
       assert.ok(boxes[0].x<boxes[1].x&&boxes[1].x<boxes[2].x);
-      assert.equal(await page.locator('.image-pair img').count(),16);
+      assert.equal(await page.locator('.image-pair img').count(),12);
       const cards=await page.locator('.alliance-card').evaluateAll(cards=>cards.map(card=>{const r=card.getBoundingClientRect();return{x:r.x,y:r.y};}));
-      assert.equal(new Set(cards.map(card=>Math.round(card.y))).size,4);
+      assert.equal(new Set(cards.map(card=>Math.round(card.y))).size,3);
       assert.equal(new Set(cards.map(card=>Math.round(card.x))).size,2);
-      assert.ok(await page.locator('.image-pair img').evaluateAll(images=>images.every(image=>image.getBoundingClientRect().width<=56)));
+      assert.ok(await page.locator('.image-pair img').evaluateAll(images=>images.every(image=>image.getBoundingClientRect().width>=80&&image.getBoundingClientRect().width<=88)));
       await page.screenshot({path:'/tmp/vegbench-header-layout.png'});
       const leaf=data.nodes.find(node=>node.depth===6&&node.name==='Abies concolor');
       const root=data.nodes.find(node=>node.depth===0&&leaf.path[0]===node.name);
@@ -70,7 +73,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       const image=page.locator('.image-pair img').first();await image.scrollIntoViewIfNeeded();
       await image.evaluate(img=>img.decode());assert.equal(await image.evaluate(img=>img.naturalWidth),224);
       await page.locator('#figure-node').selectOption(root.id);
-      await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===8);
+      await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===6);
       const rootSegment=page.locator(`[data-node="${root.id}"]`);await rootSegment.focus();await page.keyboard.press('ArrowDown');
       assert.notEqual(await page.locator('#figure-node').inputValue(),root.id);
       await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#figure-node').inputValue(),root.id);
@@ -80,7 +83,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
         await page.locator('#figure-node').selectOption(missing.id);await page.locator('.image-unavailable').first().waitFor();
         assert.equal(await page.locator('.image-unavailable').count(),2);
       }
-      await page.locator('.figure-reset').click();await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===8);
+      await page.locator('.figure-reset').click();await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===6);
       await page.locator('.figure-panels').screenshot({path:'/tmp/vegbench-desktop-figure.png'});
       await page.setViewportSize({width:390,height:844});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
