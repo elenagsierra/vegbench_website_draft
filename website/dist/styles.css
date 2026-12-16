@@ -18,7 +18,7 @@ button, a, input, select { touch-action: manipulation; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 [hidden] { display: none !important; }
 .site-header { position: sticky; top: 0; z-index: 10; min-height: 65px; padding: 12px 28px; border-bottom: 1px solid var(--line); background: #fffffff5; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.wordmark { color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
 .site-header nav { display: flex; gap: 24px; font-size: 13px; }
 .site-header nav a { color: var(--muted); white-space: nowrap; }
 .page { width: 100%; padding: 0 28px; }
@@ -110,7 +110,12 @@ footer a { color: var(--muted); }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
 /* Linked overview figure: donut, alliance-colored map, and eight imagery pairs. */
-.brand-heading { margin: 0; line-height: 1; }
+.brand-heading { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 24px); width: min(100%, 860px); margin: 0 auto 30px; line-height: 1; }
+.brand-logo { display: block; width: 22%; height: auto; flex: 0 0 22%; }
+.brand-name { font-family: Arial, sans-serif; font-size: clamp(38px, 10.5vw, 126px); font-weight: 400; letter-spacing: -.04em; text-transform: uppercase; user-select: text; }
+.brand-veg { color: #134a25; }
+.wordmark img { display: block; width: 28px; height: 31px; object-fit: contain; }
+.wordmark:hover { text-decoration: none; }
 .banner { display: block; width: min(100%, 860px); height: auto; margin: 0 auto 30px; }
 .paper-figure[data-paper-figure=overview] { width: 100%; }
 .figure-instructions { font-size: 13px; color: var(--muted); margin-bottom: 12px; }

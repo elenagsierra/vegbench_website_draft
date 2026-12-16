@@ -38,8 +38,10 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.equal(await page.locator('.hierarchy-donut path').count(),data.nodes.length);
       assert.equal(await page.locator('#results-body tr').count(),32);
       assert.equal(await page.locator('iframe.banner').count(),0);
-      await page.locator('img.banner').evaluate(image=>image.decode());
-      assert.ok((await page.locator('img.banner').boundingBox()).width>=800);
+      await page.locator('.brand-logo').evaluate(image=>image.decode());
+      assert.equal(await page.locator('.brand-heading').textContent(),'VegBench');
+      assert.equal(await page.locator('.brand-name').evaluate(node=>getComputedStyle(node).userSelect),'text');
+      assert.ok((await page.locator('.brand-heading').boundingBox()).width>=800);
       for(const width of [1280,1920]){
         await page.setViewportSize({width,height:1000});
         const figureBox=await page.locator('[data-paper-figure="overview"]').boundingBox();
