@@ -9,10 +9,10 @@ The overview contains an interactive vegetation hierarchy, California survey map
 and imagery gallery. Hover or tap a donut segment, use the vegetation menu, or focus
 the donut and use arrow keys (left/right: siblings; up: parent; down: first child).
 Escape or **Reset figure** restores all vegetation. The last selection stays visible
-while browsing imagery. The gallery shows the 6 most common matching alliances
+while browsing imagery. The gallery shows the 4 most common matching alliances
 with an ellipsis and remaining count; the map highlights every matching survey.
-On desktop the donut, map, and imagery sit in one row. Six alliance cards form
-a three-row, two-column grid containing 12 square NAIP/Sentinel thumbnails. Each
+On desktop the donut, map, and imagery sit in one row. The donut and map have matching heights. Four alliance cards form
+a two-row, two-column grid containing 8 larger square NAIP/Sentinel thumbnails. Each
 card has an expandable full hierarchy above the images; acquisition dates appear
 on image hover and remain available to screen readers. Narrow screens stack the
 figure panels while preserving the two-column gallery. The large header uses a

@@ -9,7 +9,7 @@ export function descendantLeaves(nodes,selected=null){
   const {byId}=hierarchyIndex(nodes),root=selected?byId.get(selected):null;
   return nodes.filter(node=>node.depth===6&&(!selected||(root&&root.path.every((name,i)=>node.path[i]===name))));
 }
-export function gallerySelection(nodes,selected=null,limit=6){
+export function gallerySelection(nodes,selected=null,limit=4){
   const alliances=new Map();
   for(const node of descendantLeaves(nodes,selected)){
     const previous=alliances.get(node.name);

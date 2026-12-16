@@ -40,13 +40,13 @@ test('map points are individually linked to leaf paths and preserve the paper co
     assert.equal([...leaves].reduce((sum,id)=>sum+(counts.get(id)||0),0),node.count);
   }
 });
-test('top six uses survey counts, deduplicates alliances, and reports exact overflow',()=>{
-  const all=gallerySelection(data.nodes);assert.equal(all.items.length,6);assert.equal(all.remaining,353);assert.equal(all.total,359);
-  assert.equal(new Set(all.items.map(node=>node.name)).size,6);
+test('top four uses survey counts, deduplicates alliances, and reports exact overflow',()=>{
+  const all=gallerySelection(data.nodes);assert.equal(all.items.length,4);assert.equal(all.remaining,355);assert.equal(all.total,359);
+  assert.equal(new Set(all.items.map(node=>node.name)).size,4);
   assert.ok(all.items.every((node,i)=>i===0||all.items[i-1].count>=node.count));
   for(const node of data.nodes){
     const result=gallerySelection(data.nodes,node.id);
-    assert.equal(result.items.length,Math.min(6,result.total));assert.equal(result.remaining,result.total-result.items.length);
+    assert.equal(result.items.length,Math.min(4,result.total));assert.equal(result.remaining,result.total-result.items.length);
     if(node.depth===6){assert.equal(result.total,1);assert.equal(result.items[0].name,node.name);}
   }
 });

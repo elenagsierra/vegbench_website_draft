@@ -41,7 +41,7 @@ export function renderFigure(container,data){
   if(data.coverage.ready){notice.textContent=`Paired imagery available for all ${data.alliance_count} alliances.`;}
   else{notice.classList.add('figure-blocked');notice.textContent=`Publication blocked: paired imagery available for ${data.coverage.available} of ${data.coverage.required} alliances. Missing: ${data.coverage.missing.join(', ')}.`;}
   const panels=html('div','figure-panels'),donutPanel=html('div','donut-panel'),mapPanel=html('div','map-panel');
-  const donut=svg('svg',{viewBox:'-250 -250 500 500',class:'hierarchy-donut',role:'group','aria-label':'Vegetation hierarchy donut. Arrow left and right move among siblings; up moves to the parent; down moves into a branch. Escape resets.'});
+  const donut=svg('svg',{viewBox:'-235 -235 470 470',class:'hierarchy-donut',role:'group','aria-label':'Vegetation hierarchy donut. Arrow left and right move among siblings; up moves to the parent; down moves into a branch. Escape resets.'});
   const centerCount=svg('text',{x:0,y:-2,'text-anchor':'middle',class:'donut-count'});centerCount.textContent=number(data.survey_count);
   const centerLabel=svg('text',{x:0,y:17,'text-anchor':'middle',class:'donut-center-label'});centerLabel.textContent='surveys';
   let rovingId=(children.get(null)||[])[0]?.id;
@@ -68,7 +68,7 @@ export function renderFigure(container,data){
   }
   donut.append(centerCount,centerLabel);
   const rings=html('ol','ring-key');data.ranks.forEach((rank,index)=>rings.append(html('li',null,`${index+1}. ${rank}`)));
-  donutPanel.append(donut,html('p','ring-direction','Inner ring → outer ring'),rings);
+  donutPanel.append(html('h3',null,'Vegetation hierarchy'),donut,html('p','ring-direction','Inner ring → outer ring'),rings);
   const mapTitle=html('h3',null,'California survey locations');
   const mapWrap=html('div','figure-map');mapWrap.style.aspectRatio=`${data.map.width} / ${data.map.height}`;
   const boundary=html('img');boundary.src=new URL('./data/figure/california.svg',import.meta.url).href;boundary.alt='California boundary';boundary.width=Math.ceil(data.map.width);boundary.height=Math.ceil(data.map.height);
@@ -135,7 +135,7 @@ export function renderFigure(container,data){
       gallery.append(card);
     }
     overflow.hidden=!result.remaining;
-    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 6 most common in this selection.`:'';
+    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 4 most common in this selection.`:'';
   }
   function select(id){
     if(id===selected&&gallery.childElementCount)return;
