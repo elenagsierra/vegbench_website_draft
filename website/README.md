@@ -9,22 +9,31 @@ The overview contains an interactive vegetation hierarchy, California survey map
 and imagery gallery. Hover or tap a donut segment, use the vegetation menu, or focus
 the donut and use arrow keys (left/right: siblings; up: parent; down: first child).
 Escape or **Reset figure** restores all vegetation. The last selection stays visible
-while browsing imagery. The gallery shows the 10 most common matching alliances
+while browsing imagery. The gallery shows the 8 most common matching alliances
 with an ellipsis and remaining count; the map highlights every matching survey.
+On desktop the donut, map, and imagery sit in one row. Eight alliance cards form
+a four-row, two-column grid containing 16 square NAIP/Sentinel thumbnails. Each
+card has an expandable full hierarchy above the images; acquisition dates appear
+on image hover and remain available to screen readers. Narrow screens stack the
+figure panels while preserving the two-column gallery. The large header uses a
+native SVG conversion of the original artwork, without a PDF viewer.
 The results figure and narrative placeholders remain available for paper content.
 
 ## Figure data and imagery
 
 The overview uses the current paper cohort: **43,227 surveys, 359 alliances**, with
-**43,075 mapped surveys**. Surveys without group labels or valid coordinates remain
-in the donut, but have no map point. An explicit unclassified hierarchy preserves
+**43,227 mapped surveys**. Alliance palette colors match the outer donut ring;
+hovering changes point opacity and size while preserving those colors. The map
+includes the 152 surveys without group labels, projected into the original paper
+map frame. Only surveys without valid coordinates would lack map points. An explicit unclassified hierarchy preserves
 missing labels. The corrected hierarchy has exactly one path for each of the
 359 alliances. The leaderboard retains its older aggregate data and controls.
 
 This standalone repository contains only the website and deployment workflows.
 Research data remain in the sibling `../vegbench_test/` checkout. The builder reads
-its benchmark, paper map SVG, palette, boundary, and imagery manifest. It recovers each hexagon's exact center from the paper map and checks its
-survey assignment against an independent projected coordinate calculation. Source
+its benchmark, paper map SVG, palette, boundary, and imagery manifest. It recovers the original 43,075 hexagon centers from the paper map, checks their
+survey assignments against an independent projection, and projects the 152
+additional alliance-labeled surveys into the same map frame. Source
 files are never modified, and zero-shot data is excluded.
 
 Each alliance has one NAIP/Sentinel-2 example pair from the same survey center and

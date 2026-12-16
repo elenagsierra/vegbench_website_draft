@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath} from './dist/figure-model.mjs';
+import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle} from './dist/figure-model.mjs';
 const data=JSON.parse(readFileSync(new URL('./dist/data/figure/figure.json',import.meta.url),'utf8'));
 const {byId,children}=hierarchyIndex(data.nodes);
 const report=JSON.parse(readFileSync(new URL('./dist/data/figure/verification.json',import.meta.url),'utf8'));
@@ -29,23 +29,24 @@ test('all donut segments cover their parent angle without overlap or missing wei
 });
 test('map points are individually linked to leaf paths and preserve the paper cohort',()=>{
   assert.equal(data.map.points.length,report.mapped_surveys);assert.equal(data.survey_count-data.map.points.length,report.excluded_from_map);
-  assert.equal(report.mapped_surveys,43075);assert.equal(report.excluded_from_map,152);
+  assert.equal(report.mapped_surveys,43227);assert.equal(report.excluded_from_map,0);
+  assert.equal(data.map.paper_points,43075);assert.equal(data.map.additional_points,152);assert.equal(data.map.color_rank,'alliance');
   assert.ok(data.map.maximum_position_error<.002);
   const counts=new Map();
   for(const [x,y,id] of data.map.points){assert.ok(Number.isFinite(x)&&Number.isFinite(y));assert.equal(byId.get(id).depth,6);counts.set(id,(counts.get(id)||0)+1);}
-  for(const [id,count] of counts)assert.ok(count<=byId.get(id).count);
+  for(const node of data.nodes.filter(node=>node.depth===6))assert.equal(counts.get(node.id),node.count);
   for(const node of data.nodes.filter(node=>node.depth===0)){
     const leaves=new Set(descendantLeaves(data.nodes,node.id).map(node=>node.id));
-    assert.equal([...leaves].reduce((sum,id)=>sum+(counts.get(id)||0),0),node.name.startsWith('Unclassified')?0:node.count);
+    assert.equal([...leaves].reduce((sum,id)=>sum+(counts.get(id)||0),0),node.count);
   }
 });
-test('top ten uses survey counts, deduplicates alliances, and reports exact overflow',()=>{
-  const all=gallerySelection(data.nodes);assert.equal(all.items.length,10);assert.equal(all.remaining,349);assert.equal(all.total,359);
-  assert.equal(new Set(all.items.map(node=>node.name)).size,10);
+test('top eight uses survey counts, deduplicates alliances, and reports exact overflow',()=>{
+  const all=gallerySelection(data.nodes);assert.equal(all.items.length,8);assert.equal(all.remaining,351);assert.equal(all.total,359);
+  assert.equal(new Set(all.items.map(node=>node.name)).size,8);
   assert.ok(all.items.every((node,i)=>i===0||all.items[i-1].count>=node.count));
   for(const node of data.nodes){
     const result=gallerySelection(data.nodes,node.id);
-    assert.equal(result.items.length,Math.min(10,result.total));assert.equal(result.remaining,result.total-result.items.length);
+    assert.equal(result.items.length,Math.min(8,result.total));assert.equal(result.remaining,result.total-result.items.length);
     if(node.depth===6){assert.equal(result.total,1);assert.equal(result.items[0].name,node.name);}
   }
 });
@@ -77,4 +78,12 @@ test('previews and coverage agree; missing imagery remains an explicit blocker',
   }
   const text=readFileSync(new URL('./dist/data/figure/figure.json',import.meta.url),'utf8');
   assert.ok(!text.includes('SurveyID'));assert.ok(!text.includes('/data/vision/'));assert.ok(!text.includes('tiles/naip/'));
+});
+
+test('map highlights retain alliance hues and only change opacity and size',()=>{
+  for(const node of data.nodes.filter(node=>node.depth===6)){
+    const normal=pointStyle(node,true,false,.837),highlight=pointStyle(node,true,true,.837),dimmed=pointStyle(node,false,true,.837);
+    assert.equal(normal.color,node.color);assert.equal(highlight.color,node.color);assert.equal(dimmed.color,node.color);
+    assert.ok(highlight.alpha>dimmed.alpha);assert.ok(highlight.radius>normal.radius);
+  }
 });

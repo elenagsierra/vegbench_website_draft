@@ -8,16 +8,19 @@
     "missing": []
   },
   "survey_count": 43227,
-  "mapped_surveys": 43075,
-  "excluded_from_map": 152,
+  "mapped_surveys": 43227,
+  "excluded_from_map": 0,
+  "paper_mapped_surveys": 43075,
+  "additional_mapped_surveys": 152,
+  "map_color_rank": "alliance",
   "maximum_map_position_error": 7.22852632861759e-07,
   "inputs_sha256": {
     "benchmark": "48a7d8e22a0253a0dea71cf2dc06aeffa1b7d545e332770ae0c33b057ee2b487",
     "paper_map": "b9fbb2d45c646e808ecd707eb14295920304ef095d8935a2a5cd52491385af5b",
     "palette": "287e28b607787053a3a492f951f6f9e06dce006a13aba8958410a589da5587c4",
-    "imagery_manifest": "4157d5bc879f6d4e475b4811d6bc61321376e94b851fabac8daa02a28051d6b3",
+    "imagery_manifest": "e67acb8e8cb393a4d424b6e71640cc0899de40d51d88a6b9e66dbd1b1e2a81be",
     "boundary": "e08ac092771c82fc4f4b8c8648ee00c69be456c19dd5b9d1323bc34fc24bcbaf",
-    "builder": "9f109544fa7c812effeacad6324307f72696c96c317bbea8bd965c0ddf790885"
+    "builder": "32e3730803bd87894a2b6906c6399678dc2f6d0c849cc362b31f3a81f7f82e10"
   },
   "settings": {
     "naip_rgb": [
@@ -72,8 +75,8 @@
       "sentinel": "2bda213b8e90fd7596ed9cdb14b49f1e7f14db216c086a6438eebcdd89332bee"
     },
     "Acacia spp. - Grevillea spp. - Leptospermum laevigatum": {
-      "naip": "8c9a02b53138c955311f1a29c2fac92f441c77eb24e2101f1057ee54680d5a1d",
-      "sentinel": "b300e003a5edfdc5352a0c6a0f71147cf982f592505d3b2ee8d9362c590cf6c0"
+      "naip": "fb52f188df35ed0de5a918fb3a84bce168172252b533055b4be1739f15c035df",
+      "sentinel": "794a1d09edccbc80ad81ca5ee6de925ad540268fda7878c25310ae1e97fa35e2"
     },
     "Acer glabrum": {
       "naip": "96a3d5918bbfd885b481d407cc773de0dd0a7ea905560b73fd4926a307c751c2",
@@ -84,8 +87,8 @@
       "sentinel": "bd46efe1c4b5a9a3203d96cc20bfb2bbf4edb9ac6f9ef692f26064c4ff2f2a7e"
     },
     "Acer negundo": {
-      "naip": "23dba3b3a78cf463b24a376cd4d3725c5ee8117551d5304bc82de59900f3249e",
-      "sentinel": "7bc2f40ed624d5b74dc75d8226952958fdcb252b56efbe3426694dadd3638f17"
+      "naip": "7c8f16932615816b3445996b014716a752e026381feef1114d2c438cbab9cfb2",
+      "sentinel": "7d70a10550aa9d4e675574e41081e3fe5c31c7cb63d7b861efef48814b28a941"
     },
     "Achnatherum hymenoides": {
       "naip": "1f1fede2ad823536ecb325a094de25e4b14f32ec76c9416dfed08a1d51ec7f38",
@@ -164,8 +167,8 @@
       "sentinel": "ae5e5155092bb896f757f0f369a94cbc09e2654cfc380e850bd448a51ff68b27"
     },
     "Ammophila arenaria": {
-      "naip": "31c99eaf70be977143ed685c07499e005ab5439af45f31169db17116390e81a9",
-      "sentinel": "8f919c1dfa4e8d5303d14c2772e5d4426cbc5b260cb318d94cf252eca8d9f3db"
+      "naip": "b4f9ddfb4213da5ec3423dc9c2833fad9b818d69ccf2f22ab25f91c1655f3991",
+      "sentinel": "4f80961a66e36c1dcd6434ed9387df6b777bd7f5d9f40d0d636e6e4c432d5654"
     },
     "Amphipappus fremontii - Salvia funerea": {
       "naip": "28fde301113b7767cab1162fd3964fe3a9cb69862a3e0b97d87a642f228367fd",
@@ -268,8 +271,8 @@
       "sentinel": "89073da3ce03f27ea0abe9c53f9c1514f17a8dc9c3406a50433b33a7aed7318b"
     },
     "Artemisia rothrockii": {
-      "naip": "fc802a8bedbbe24834426a30683bb04bd0464da95b752541ddc868300947e3fa",
-      "sentinel": "0c6727372891e3ecec3f380b8d16ee6acdf88d86e6e363618e166485410ef8e4"
+      "naip": "5e6d9c65d2e023f88994cca3035a0889d4e6df35aa29306e8a39e9272771665e",
+      "sentinel": "d84ef71ac3af6ecd5c1143b1ab6df2b076d1dc9fa004be1fd390323a5ee6a109"
     },
     "Artemisia tridentata": {
       "naip": "f37a36ac51e8fd48e517be0be1bc40d4424965802974f27964b18fbc0cf59463",
@@ -336,8 +339,8 @@
       "sentinel": "eb19c8dd44cffcd1993818210d58b92867242d0c39e77caf820fd214dfde42b2"
     },
     "Bidens cernua - Euthamia occidentalis - Ludwigia palustris": {
-      "naip": "869d0233529735338bdbc7f89cc1d586ee252b04d7100ede644b48f42dc7b07b",
-      "sentinel": "040711248590ba1e57be2be815c6353dde2736481722f387c5f573ff19b5aa8a"
+      "naip": "b5519b00a09c43f59022ea2b1990286b65e3bf8a767dd9d369ec8fa222555f24",
+      "sentinel": "6e5d7853500e5a2a9203c4ec739d85a33688eac33f9ac1f9b3745c0b26298295"
     },
     "Bolboschoenus maritimus": {
       "naip": "bf7d87c05a7dbaabe4e2adbde4b98f3ea07821a2053778637222aefac34b2acf",
@@ -392,8 +395,8 @@
       "sentinel": "2d00fe84a83b3c0113c623eb2787a14adb5c6e3017c93f0d481f4957d32aa666"
     },
     "Carex filifolia": {
-      "naip": "3463207338f490a3ad66c08a60129ed0b69a3b6bf2f0c9fbebaf8dff2079bba1",
-      "sentinel": "a73de1e78ecf3ef872e42503752b97e580f22e8aa9747fc3744cc3cdfb6ae8f5"
+      "naip": "b15904f6ce5dea4d691211d67a014d16183ded959f95f4b1a38e357295aa36a2",
+      "sentinel": "ba816280890da4d2d27c7715a0f4e15e37aee91c8b0cc1275fac286fab3f3163"
     },
     "Carex helleri": {
       "naip": "b860e35cb5c067e92940cdc62739bea197d13568bc46b37af6c8fd0384484244",
@@ -520,8 +523,8 @@
       "sentinel": "5f560ae5fc4afb45a1c52bddb7e3ec3fb17706aa41475edbf0fe918f7ff91be1"
     },
     "Conium maculatum - Foeniculum vulgare": {
-      "naip": "282fbfdcecb22352c1ce7bf1c1189cab37ed1b69cb850bfc878594124bd9c4e0",
-      "sentinel": "bff09d3c5d1a1435fd9f84cc0d26831b0be1a2334ca223236ad38485aea68d44"
+      "naip": "736a8a3ec7ff8e440fd539e34a5542f979e0a808c3961d6da4df954f2ce8608b",
+      "sentinel": "eab25687ec36e98b957364d48a8c2cbf0a13f90453fc27889b7e78204af76270"
     },
     "Coreopsis gigantea": {
       "naip": "28272c525d9c0344f4c2abede21a402f882ea516ac2ab2772e75fb5334c3aa79",
@@ -540,8 +543,8 @@
       "sentinel": "a595f85e813c7962fcb0f2ca0afdf064d9b5ac143e35aeb7cc540ff42b132e25"
     },
     "Cortaderia (jubata, selloana)": {
-      "naip": "b7e0e7114229d47ac45c8b632796b368e687078062a4b5b3ea98c002e215a675",
-      "sentinel": "4ba24106824ca8c7c712f7f8a508e331babf294698a894ff865a5fea162a99bc"
+      "naip": "10ae54ed26d0fa7926f7fb3191eb02395d9fc94c254d09dc5e30efc18451b2c4",
+      "sentinel": "178c68743df3f28c11024c5aecb77834c5ec585bd2866fce9e327032ce361295"
     },
     "Corylus cornuta var. californica": {
       "naip": "a3cc8777bb720d757711af8c9249f12b121f415e7be6af80e54f708e9e846805",
@@ -708,8 +711,8 @@
       "sentinel": "c1093e2e742cf180afbd464fa0d66e18a94727821f72bb1c9b92b2f4fe541604"
     },
     "Eucalyptus spp. - Ailanthus altissima - Robinia pseudoacacia": {
-      "naip": "da6b45e01463ba2e80e8a8b57749eeeb9cfc7363895cffdb2417a53ff21f8be2",
-      "sentinel": "c5efc14c41e33f0c24340a7c28f47e7ca2ec3606ff3ec2793026e9dc06158b3d"
+      "naip": "9977861c3b388f7ea02e897b3f7dbddf3abd79066d13481182d4adbe6094fb78",
+      "sentinel": "7af8a0b2d9e9c6547a3cf255e9f269370889be45fcf4d3603f09405158b01e52"
     },
     "Fallugia paradoxa": {
       "naip": "77e22db8f41c6f57c190eb4d14b0c157ed5eb12c4b4a100ed6b7a1abf270c12f",
@@ -732,8 +735,8 @@
       "sentinel": "6723035655c17ec3f6d4a5a7e50ad2ccec0f397442f6e1712611e75abe20ee2a"
     },
     "Gaultheria shallon - Rubus (ursinus)": {
-      "naip": "4e70103db2844c34d316edf487b6871002caccccc8d53fe96ae9191a0314c309",
-      "sentinel": "352f78a62adc9c1c500c3f66c0bfe870af6ad135b86b7532c71877390b7d3fa3"
+      "naip": "28a9f16270023125314a2d74586e38814ab7a64d3c73e498ce2823ef84d4b3a5",
+      "sentinel": "b675000cc0430ceaaf0049d77438798976fc6a274345e64d8e9c4e2c534208c4"
     },
     "Gutierrezia sarothrae - Gutierrezia microcephala": {
       "naip": "e91ae53c49bfe9dcbfb20dac004dc34b02d1b371c120352f994db761a4010485",
@@ -744,8 +747,8 @@
       "sentinel": "e4d88b9b0633196b7ed9ab11c31d62474cc3f61c06ab50ce644721a4b58c3bae"
     },
     "Hesperocyparis (pigmaea, abramsiana, macrocarpa, goveniana)": {
-      "naip": "969d735f0c8667f5e28ba87bff381e22f98f9cfbb34f333afef1d0bc084accdd",
-      "sentinel": "e994a309159f0c7240ef12e025cdc495bf040db9bb4850ef088acf94ba99bf37"
+      "naip": "a64dd9e4d6143655081d30e2458e097b439e48e02bd139145c8e6d0af580f27f",
+      "sentinel": "27a2ec4d34b328eb9e3ce8ba7487beba4a83d02a1b2095589b269172926474e8"
     },
     "Hesperocyparis forbesii - Hesperocyparis nevadensis": {
       "naip": "0e43bc0857fa11c50e61b31025aec1769f8fa9ad1e5de6f0a173662e90ae499f",
@@ -760,8 +763,8 @@
       "sentinel": "46ca6624f5991e996adc6fc36cf2344b10d07d3d0223e042c5e95bcbd67953d7"
     },
     "Heterotheca (oregona, sessiliflora)": {
-      "naip": "ac3ad2ead23957440d83ca1de736482cdbb953f9e75c535c67901e0b114d7075",
-      "sentinel": "751056be9c314bdade0d845696e1e6cae07511b7810c927751d3b750574721de"
+      "naip": "e57a097afe5341f9573a3e3044854e9f62e9daf43811020f07bbaa08258cd433",
+      "sentinel": "1ebf0ed75da1d755d43b7b74d8cc41a26b1b09e481bb7e8f09ce219988bb2e3c"
     },
     "Holcus lanatus - Anthoxanthum odoratum": {
       "naip": "2c0b6552c49e1029b64ab288c855b6fcb5bf7ba04de76ca1f49cc35eaaba973d",
@@ -792,12 +795,12 @@
       "sentinel": "0c61623fcd6a2ad6ad1a5a4eed7d7c611b9bad340b216e17dd1cc8f455f0fccb"
     },
     "Juglans hindsii and Hybrids": {
-      "naip": "c1e86fc59aff3492817ada571caf92cd8ed918fee85ae15a85cde7a76dae9f3e",
-      "sentinel": "5fd1fcfc0afbe729f59887c03a59dcbf0b067ae886c75ea7c763f43ca19911cc"
+      "naip": "31c84b7f3fe0b91a2de74342aca3b5a0d93fb0bb51e0a07e447920fd7234e083",
+      "sentinel": "e2b7c89aa7d236f03c256e9eb0b8389467ce1d35f333442a828de615d88ee119"
     },
     "Juncus (effusus, patens) - Carex (pansa, praegracilis)": {
-      "naip": "d5ad48d055ab41142eed2b07c8204611ec09e1d5a909f1d1feeef15e86c81163",
-      "sentinel": "dc7866eb550ec3f3e339facea1c92e8e4f7d2dc0e3efe5a685f42500d47c0e60"
+      "naip": "fac92c3fca652ae4b7b0c19e4181b4269477a8dedafe6fbb822652078c08f97b",
+      "sentinel": "09b3774b1891269ef1ee51ca2e1b62e33e474be4a55c58fa503700d68ed925a9"
     },
     "Juncus arcticus (var. balticus, mexicanus)": {
       "naip": "6154ffe2a91f15985c4e032cb05b7d1fa2c46c984b264dbd0460fa9490c66592",
@@ -996,8 +999,8 @@
       "sentinel": "ee66478968eb8ce98103db6707f389c466deddbdb3f24508571204cab88fe063"
     },
     "Phragmites australis - Arundo donax": {
-      "naip": "467867e6774965c58ace01037d8d88062b0a50d14b3ae3a6ad1905969aa6e864",
-      "sentinel": "f2a90809e0a4fb031070f2c62e4f56268e8afe5167ad1cab20f322db1fd570c1"
+      "naip": "a72a9feedf9c283f148d5a4cbe98ec9c72b180e385c967d4ce7daa53b20e7c6d",
+      "sentinel": "98f7a6fc9e0c2fd34470856d11ab3a783590867d184eb2d4e92a0268a7cb939f"
     },
     "Phyllodoce breweri": {
       "naip": "a8a3a9b3cf0c8726ead3d9d42abcf67f6d27ba74e06eb2d623a5ed79edf8b170",
@@ -1012,8 +1015,8 @@
       "sentinel": "af031daa2ac93666c360d9ba596c18bee2e8856c4f5f46bf0228290a3d1ccf07"
     },
     "Pinus balfouriana": {
-      "naip": "8688c55099bf2f79ecdc292ec17319f19a01197cff4d5fcbf3eac6348c0517a2",
-      "sentinel": "0c67fe2e13ab3169267321410085795782b4601a36328685d64947052dd4f50f"
+      "naip": "6525f7422d5141220e2e9606ba841b95903266d3215644690ad49931f5c825ae",
+      "sentinel": "c71a014e71917c9469a7d476b792a231a01d13104179eed3c856664f817e6af5"
     },
     "Pinus contorta ssp. contorta": {
       "naip": "9974e92e1edb3d2753c42f12132070fb4e1a3082bce8f1f5d88c4a2ab9dcf038",
@@ -1056,8 +1059,8 @@
       "sentinel": "9dc22523c07d51048686c68a9595995183e71ce9b1b46fd1902390d7a6cc0c4e"
     },
     "Pinus muricata - Pinus radiata": {
-      "naip": "4982850aea09fdf7cd084fbed2ff7c7f2c3184d401ed42da8608e2bd75ecdbd5",
-      "sentinel": "8873bd78504d33621d7478e677db67fc2fafdfb9dbe43e15ea406498bb166c15"
+      "naip": "d9b472fc2ce22bfa059ae00ab19113a7b121fd7838e85062fa806445a964673a",
+      "sentinel": "9a1614187b4f1ccad6a27aa804426b451c34fed3546c7bd0c8a7c71642625d0e"
     },
     "Pinus ponderosa": {
       "naip": "d8bea413dde8a0c41ceabdbe3fec4ecb2a8c737cb468ac322b8e2bcec931e9bc",
@@ -1228,8 +1231,8 @@
       "sentinel": "2c9beeae4bbc231ace0c96389e6a078a3ca5cdf30175c10d8cca8153214125bb"
     },
     "Quercus lobata": {
-      "naip": "9a4be1063ca0ce607a8e0db6e9df831c77610da503b48d633152f6914b18933c",
-      "sentinel": "e7f74bc18aa1ca4f881c0013607d1aa7bb0a08e5f9dff2b128c5f1a7b4693fdf"
+      "naip": "31680e5d5557d14ffab564a1e3418bec8514215626775b241b38ae8091b4c077",
+      "sentinel": "03eb1b2580619559be918725a7fe1d948edbae64e31566a1d92409ad75d85014"
     },
     "Quercus lobata Riparian": {
       "naip": "ed5844881c9391bef80c5c4eee2804fff9500323e437cebf0e5d7f46b728ca80",
@@ -1380,12 +1383,12 @@
       "sentinel": "9f261b76a6ac7bf933d0df046bc4b1408e886572a45324a5406b38b7bc65045e"
     },
     "Sequoia sempervirens": {
-      "naip": "8ca3dc44e4a2406ec31b5793d95bd1e05d92106a05f6a5abd7975b86e5d67bbc",
-      "sentinel": "6ea3ea5ea3e075afb090adc5dae4f0a2b996d999ee0f191363899da345b0178f"
+      "naip": "cd2a4fa40bb26a26423a77fe7d4b2813277f650dd054878c4158b7da242ee805",
+      "sentinel": "862746a65707b968413cf2b00ba108fbb82263affe7e2d77495269e6bc925412"
     },
     "Sequoiadendron giganteum": {
-      "naip": "fc75f78d58b434c779558085b39f1fc12f28c25ba1a0dbe053b77cf6b1257b36",
-      "sentinel": "870e38c01746b79b23b2bd2bf97e6bd2180eb50f30a38eff4c309eeb96725f82"
+      "naip": "50fafc1672c2c72a94806007a629387473b2028ce601b69dfda37396082ba1b8",
+      "sentinel": "7c59872c65a99f7a480e17ea2c1ab22872dc649724c0ed8cd781a56e06b807d4"
     },
     "Sesuvium verrucosum": {
       "naip": "8b3a1997d33a58c9e8381fcb19d2d571861d0794d526f32b8d1aea7325554e6a",
@@ -1460,8 +1463,8 @@
       "sentinel": "c9caef3ba7900e85405ffab53b421f268378de8724fb2c272b4b9ff2489d9ede"
     },
     "Vitis arizonica - Vitis girdiana": {
-      "naip": "57ef218f828845d78016a6e4885dfed7d90698c00c26d71116b1967ba2459fb5",
-      "sentinel": "9b1b23a51ca9cf05763366a456ec55c3985084d69289dfc3e277575f59bd6e4f"
+      "naip": "2e83029c5599eee181d006fe57b53e48bf1c46268643e98f7d363fe7df072a32",
+      "sentinel": "1621b2454e10be59c44e7cb461f0f3fe738e2844a1808da3fb8aa4c7e50e67d8"
     },
     "Washingtonia filifera": {
       "naip": "781f7a14a8c4b691c73a92637158cccb338a925c48a6d35d93f342bbb648f213",

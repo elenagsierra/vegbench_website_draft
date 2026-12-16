@@ -1,4 +1,4 @@
-import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath} from './figure-model.mjs';
+import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle} from './figure-model.mjs';
 const NS='http://www.w3.org/2000/svg';
 const number=value=>new Intl.NumberFormat('en-US').format(value);
 function html(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
@@ -75,10 +75,12 @@ export function renderFigure(container,data){
   const canvas=html('canvas');canvas.setAttribute('role','img');
   const mapStatus=html('p','map-status');
   mapWrap.append(boundary,canvas);mapPanel.append(mapTitle,mapWrap,mapStatus);
-  panels.append(donutPanel,mapPanel);
+  const galleryPanel=html('div','gallery-panel');
+  panels.append(donutPanel,mapPanel,galleryPanel);
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
   const galleryTitle=html('h3','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
-  container.replaceChildren(intro,controls,notice,panels,selection,galleryTitle,gallery,overflow);
+  galleryPanel.append(galleryTitle,gallery,overflow);
+  container.replaceChildren(intro,controls,notice,selection,panels);
   function drawMap(){
     const width=mapWrap.clientWidth||data.map.width,ratio=window.devicePixelRatio||1;
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(width*data.map.height/data.map.width*ratio);
@@ -87,10 +89,9 @@ export function renderFigure(container,data){
     const draw=(active)=>{
       for(const [x,y,id] of data.map.points){
         if(leaves.has(id)!==active)continue;
-        const node=byId.get(id),group=byId.get(node.parent);
-        ctx.fillStyle=active?(selected?'#d64c17':group.color):'#c6ceca';
-        ctx.globalAlpha=active?(selected ? .95 : .72):.12;
-        const radius=active&&selected?1.45:data.map.radius;
+        const style=pointStyle(byId.get(id),active,Boolean(selected),data.map.radius);
+        ctx.fillStyle=style.color;ctx.globalAlpha=style.alpha;
+        const radius=style.radius;
         ctx.beginPath();
         for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(x+Math.cos(a)*radius,y+Math.sin(a)*radius);}
         ctx.closePath();ctx.fill();
@@ -98,7 +99,8 @@ export function renderFigure(container,data){
     };
     draw(false);draw(true);
     const count=data.map.points.filter(point=>leaves.has(point[2])).length;
-    mapStatus.textContent=`${number(count)} matching mapped surveys of ${number(data.map.points.length)}. ${number(data.survey_count-data.map.points.length)} surveys lack group labels or valid coordinates.`;
+    const excluded=data.survey_count-data.map.points.length;
+    mapStatus.textContent=`${number(count)} matching surveys of ${number(data.map.points.length)} · Alliance colors${excluded?` · ${number(excluded)} surveys lack valid coordinates`:''}.`;
     canvas.setAttribute('aria-label',`${number(count)} matching survey locations highlighted on California. ${number(data.map.points.length)} total mapped surveys.`);
   }
   function renderGallery(){
@@ -107,11 +109,13 @@ export function renderFigure(container,data){
     gallery.replaceChildren();
     for(const alliance of result.items){
       const example=data.examples[alliance.name],card=html('article','alliance-card');
-      card.append(html('h4',null,alliance.name),html('p','alliance-count',`${number(alliance.count)} surveys in this selection`));
+      const heading=html('h4',null,alliance.name);heading.title=alliance.name;heading.style.borderLeftColor=alliance.representative.color;
+      card.append(heading);
       const hierarchy=html('ol','image-hierarchy');
       const path=example?.hierarchy||alliance.representative.path;
       path.forEach((name,index)=>{const item=html('li');item.append(html('span','hierarchy-rank',data.ranks[index]),document.createTextNode(name));hierarchy.append(item);});
-      card.append(hierarchy);
+      const details=html('details','image-hierarchy-details'),summary=html('summary',null,'Full hierarchy');
+      summary.title=path.join(' → ');details.append(summary,hierarchy);card.append(details);
       const pair=html('div','image-pair');
       for(const source of ['naip','sentinel']){
         const imageFigure=html('figure'),metadata=example?.[source];
@@ -120,7 +124,9 @@ export function renderFigure(container,data){
           const image=html('img');image.src=new URL(metadata.url,import.meta.url).href;image.alt=`${source==='naip'?'NAIP':'Sentinel-2'} RGB example of ${alliance.name}`;
           image.width=224;image.height=224;image.loading='lazy';image.decoding='async';
           image.addEventListener('error',()=>image.replaceWith(html('p','image-unavailable','Image could not be loaded.')),{once:true});
-          imageFigure.append(image,html('figcaption',null,`${metadata.footprint_m<1000?`${metadata.footprint_m} m`:`${(metadata.footprint_m/1000).toFixed(2)} km`} across · ${dateRange(metadata.dates)}`));
+          const caption=html('figcaption',null,`${metadata.footprint_m<1000?`${metadata.footprint_m} m`:`${(metadata.footprint_m/1000).toFixed(2)} km`} across`);
+          const dates=dateRange(metadata.dates);image.title=dates;caption.title=dates;caption.append(html('span','sr-only',` · ${dates}`));
+          imageFigure.append(image,caption);
         }else imageFigure.append(html('p','image-unavailable','Required imagery pair unavailable. Publication blocked.'));
         pair.append(imageFigure);
       }
@@ -129,7 +135,7 @@ export function renderFigure(container,data){
       gallery.append(card);
     }
     overflow.hidden=!result.remaining;
-    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 10 most common in this selection.`:'';
+    overflow.textContent=result.remaining?`… ${result.remaining} more alliances. Showing the 8 most common in this selection.`:'';
   }
   function select(id){
     if(id===selected&&gallery.childElementCount)return;

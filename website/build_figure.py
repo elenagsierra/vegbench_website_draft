@@ -119,6 +119,21 @@ def build_map(frame, output, figures, research_root):
                                  viewbox[1]+(high[1]-projected[1])/(high[1]-low[1])*viewbox[3]])
             maximum_error = max(maximum_error, float(np.abs(expected-center).max()))
             points.append([round(float(center[0]) - viewbox[0], 4), round(float(center[1]) - viewbox[1], 4), row['_leaf']])
+    # Alliance coloring can include surveys omitted from the paper's group map.
+    paper_point_count = len(points)
+    additional = frame.loc[~frame.index.isin(mapped.index)].copy()
+    for _, row in additional.iterrows():
+        try:
+            x, y = float(row.x), float(row.y)
+        except ValueError:
+            continue
+        longitude, latitude = Transformer.from_crs(3310, 4326, always_xy=True).transform(x, y)
+        if not np.isfinite([longitude, latitude]).all() or abs(longitude)>180 or abs(latitude)>90:
+            continue
+        projected = np.array(projector.transform(x, y))
+        center = np.array([(projected[0]-low[0])/(high[0]-low[0])*viewbox[2],
+                           (high[1]-projected[1])/(high[1]-low[1])*viewbox[3]])
+        points.append([round(float(center[0]), 4), round(float(center[1]), 4), row['_leaf']])
     if maximum_error > .002:
         raise ValueError(f'SVG survey positions do not match the benchmark: {maximum_error} SVG units')
     svg = ET.Element(f"{{{NS['s']}}}svg", {'viewBox': ' '.join(map(str, viewbox)), 'role': 'img', 'aria-label': 'California boundary from the paper figure'})
@@ -126,7 +141,7 @@ def build_map(frame, output, figures, research_root):
         svg.append(copy.deepcopy(definitions))
     svg.append(copy.deepcopy(boundary))
     ET.ElementTree(svg).write(output / 'california.svg', encoding='unicode', xml_declaration=True)
-    return {'width': viewbox[2], 'height': viewbox[3], 'points': points, 'radius': .837, 'maximum_position_error': maximum_error}, len(frame) - len(mapped)
+    return {'width': viewbox[2], 'height': viewbox[3], 'points': points, 'radius': .837, 'maximum_position_error': maximum_error, 'paper_points': paper_point_count, 'additional_points': len(points)-paper_point_count, 'color_rank': 'alliance'}, len(frame) - len(points)
 
 
 def build(output, research_root):
@@ -248,7 +263,7 @@ def build(output, research_root):
     inputs = {'benchmark': benchmark, 'paper_map': figures/'california.svg',
               'palette': figures/'tables/survey_formation_hierarchy_palette.json', 'imagery_manifest': imagery/'manifest.csv', 'boundary': research_root/'make_figures/california.geojson', 'builder': Path(__file__)}
     report = {'schema_version': 1, 'ready': not missing, 'coverage': bundle['coverage'],
-              'survey_count': len(frame), 'mapped_surveys': len(map_data['points']), 'excluded_from_map': excluded, 'maximum_map_position_error': map_data['maximum_position_error'],
+              'survey_count': len(frame), 'mapped_surveys': len(map_data['points']), 'excluded_from_map': excluded, 'paper_mapped_surveys': map_data['paper_points'], 'additional_mapped_surveys': map_data['additional_points'], 'map_color_rank': 'alliance', 'maximum_map_position_error': map_data['maximum_position_error'],
               'inputs_sha256': {key: digest(path) for key, path in inputs.items()},
               'settings': {'naip_rgb': ['R','G','B'], 'sentinel_rgb': ['B4','B3','B2'], 'sentinel_stretch': [0,.3],
                            'pair_selection': 'Maximum minimum RGB valid fraction; ties by survey/date/target/tile keys',

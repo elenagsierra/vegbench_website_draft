@@ -23,6 +23,10 @@ def check(require_complete=True):
     assert len(data['map']['points']) == report['mapped_surveys']
     assert data['survey_count'] == report['survey_count']
     assert report['mapped_surveys'] + report['excluded_from_map'] == data['survey_count']
+    assert report['map_color_rank'] == data['map']['color_rank'] == 'alliance'
+    assert report['paper_mapped_surveys'] + report['additional_mapped_surveys'] == report['mapped_surveys']
+    assert data['map']['paper_points'] == report['paper_mapped_surveys']
+    assert data['map']['additional_points'] == report['additional_mapped_surveys']
     assert data['map']['maximum_position_error'] == report['maximum_map_position_error'] < .002
     nodes = {node['id']: node for node in data['nodes']}
     assert len(nodes) == len(data['nodes'])
