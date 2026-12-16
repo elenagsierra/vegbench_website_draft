@@ -8,7 +8,8 @@ installation. All browser asset paths are relative and support repository subpat
 The overview contains an interactive vegetation hierarchy, California survey map,
 and imagery gallery. Hover or tap a donut segment, use the vegetation menu, or focus
 the donut and use arrow keys (left/right: siblings; up: parent; down: first child).
-Escape or **Reset figure** restores all vegetation. The last selection stays visible
+Escape or **Reset figure** restores all vegetation. A small labeled ring guide in
+the ocean gap at the map’s lower left emphasizes the selected hierarchy level. The last selection stays visible
 while browsing imagery. The gallery shows the 4 most common matching alliances
 with an ellipsis and remaining count; the map highlights every matching survey.
 All sections share a full-width layout with small edge gutters. On desktop the

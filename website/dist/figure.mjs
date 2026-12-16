@@ -66,13 +66,23 @@ export function renderFigure(container,data){
     selectedPaths.set(segment.id,path);donut.append(path);
   }
   donut.append(centerCount,centerLabel);
-  const rings=html('ol','ring-key');data.ranks.forEach((rank,index)=>rings.append(html('li',null,`${index+1}. ${rank}`)));
-  donutPanel.append(html('h3',null,'Vegetation hierarchy'),donut,html('p','ring-direction','Inner ring → outer ring'),rings);
+  donutPanel.append(html('h3',null,'Vegetation hierarchy'),donut);
   const mapTitle=html('h3',null,'California survey locations');
   const mapWrap=html('div','figure-map');mapWrap.style.aspectRatio=`${data.map.width} / ${data.map.height}`;
   const boundary=html('img');boundary.src=new URL('./data/figure/california.svg',import.meta.url).href;boundary.alt='California boundary';boundary.width=Math.ceil(data.map.width);boundary.height=Math.ceil(data.map.height);
   const canvas=html('canvas');canvas.setAttribute('role','img');
-  mapWrap.append(boundary,canvas);mapPanel.append(mapTitle,mapWrap);
+  const guide=svg('svg',{viewBox:'-123 -123 246 246',class:'level-guide',role:'img','aria-label':`Hierarchy levels, inner to outer: ${data.ranks.join(', ')}`});
+  guide.append(svg('circle',{r:121,fill:'white'}));
+  const guideRings=[];
+  data.ranks.forEach((rank,depth)=>{
+    const radius=23+depth*15,labelRadius=radius-3,diagonal=labelRadius/Math.sqrt(2);
+    const group=svg('g',{class:'level-guide-ring','data-level':depth});
+    group.append(svg('circle',{r:radius,fill:'none'}));
+    const track=svg('path',{id:`level-guide-label-${depth}`,d:`M${-diagonal},${diagonal} A${labelRadius},${labelRadius} 0 1 1 ${diagonal},${diagonal}`,fill:'none',stroke:'none'});
+    const text=svg('text',{'text-anchor':'middle'}),textPath=svg('textPath',{href:`#level-guide-label-${depth}`,startOffset:'50%'});
+    textPath.textContent=rank;text.append(textPath);group.append(track,text);guide.append(group);guideRings.push(group);
+  });
+  mapWrap.append(boundary,canvas,guide);mapPanel.append(mapTitle,mapWrap);
   const galleryPanel=html('div','gallery-panel');
   panels.append(donutPanel,mapPanel,galleryPanel);
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
@@ -101,7 +111,7 @@ export function renderFigure(container,data){
   }
   function renderGallery(){
     const result=gallerySelection(data.nodes,selected);
-    galleryTitle.textContent=`Imagery examples · ${result.total} alliance${result.total===1?'':'s'}`;
+    galleryTitle.textContent=`Alliance imagery examples · ${result.total} alliance${result.total===1?'':'s'}`;
     gallery.replaceChildren();
     for(const alliance of result.items){
       const example=data.examples[alliance.name],card=html('article','alliance-card');
@@ -147,6 +157,8 @@ export function renderFigure(container,data){
       const related=!node||candidate.path.every((name,i)=>node.path[i]===name)||node.path.every((name,i)=>candidate.path[i]===name);
       path.classList.toggle('is-muted',!related);path.classList.toggle('is-selected',nodeId===id);path.setAttribute('aria-pressed',String(nodeId===id));
     }
+    guideRings.forEach((ring,depth)=>ring.classList.toggle('is-active',node?.depth===depth));
+    guide.setAttribute('aria-label',`Hierarchy levels, inner to outer: ${data.ranks.join(', ')}${node?`. Selected level: ${data.ranks[node.depth]}`:''}`);
     centerCount.textContent=number(node?.count||data.survey_count);
     selection.textContent=node?`${data.ranks[node.depth]}: ${node.path.join(' → ')} · ${number(node.count)} surveys`:`All vegetation · ${number(data.survey_count)} surveys · ${data.alliance_count} alliances`;
     clearTimeout(galleryTimer);galleryTimer=setTimeout(renderGallery,100);

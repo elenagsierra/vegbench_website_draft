@@ -36,6 +36,9 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.match(await page.locator('.gallery-overflow').innerText(),new RegExp(`${data.alliance_count-4} more alliances`));
       if(!data.coverage.ready)assert.match(await page.locator('.figure-blocked').innerText(),new RegExp(`${data.coverage.available} of ${data.coverage.required}`));
       assert.equal(await page.locator('.hierarchy-donut path').count(),data.nodes.length);
+      assert.equal(await page.locator('.ring-key, .ring-direction').count(),0);
+      assert.deepEqual(await page.locator('.level-guide textPath').allTextContents(),data.ranks);
+      assert.equal(await page.locator('.level-guide-ring.is-active').count(),0);
       assert.equal(await page.locator('#results-body tr').count(),32);
       assert.deepEqual(await page.locator('table thead th').allTextContents(),['Model','Model family','Accuracy ↕','Balanced ↕','Hierarchical ↕','Method']);
       assert.equal(await page.locator('#results-body .source-name').count(),0);
@@ -63,6 +66,10 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       const selectionStyle=await page.locator('.figure-selection').evaluate(node=>({size:parseFloat(getComputedStyle(node).fontSize),weight:Number(getComputedStyle(node).fontWeight)}));
       assert.ok(selectionStyle.size>=16&&selectionStyle.weight>=650);
       const donutBox=await page.locator('.hierarchy-donut').boundingBox(),mapBox=await page.locator('.figure-map').boundingBox();
+      const guideBox=await page.locator('.level-guide').boundingBox();
+      const guideCenter={x:guideBox.x+guideBox.width/2-mapBox.x,y:guideBox.y+guideBox.height/2-mapBox.y};
+      const guideRadius=guideBox.width*121/246;
+      assert.ok(data.map.points.every(([x,y])=>Math.hypot(x*mapBox.width/data.map.width-guideCenter.x,y*mapBox.height/data.map.height-guideCenter.y)>guideRadius+1.45*mapBox.width/data.map.width));
       assert.ok(Math.abs(donutBox.height-mapBox.height)<1);
       assert.ok(Math.abs(donutBox.y-mapBox.y)<1);
       assert.equal(boxes.length,3);assert.ok(boxes.every(box=>Math.abs(box.y-boxes[0].y)<1));
@@ -93,6 +100,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.ok(hit);await page.mouse.move(hit.x,hit.y);
       await page.waitForFunction(id=>document.querySelector('#figure-node').value===id,leaf.id);
       await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===1);
+      assert.equal(await page.locator('.level-guide-ring.is-active').getAttribute('data-level'),'6');
       const mapped=data.map.points.filter(point=>point[2]===leaf.id).length;
       await page.waitForFunction(count=>document.querySelector('.figure-map canvas').getAttribute('aria-label').startsWith(`${count} matching`),mapped);
       await page.locator('.image-hierarchy-details summary').click();
@@ -106,7 +114,9 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       const rootSegment=page.locator(`[data-node="${root.id}"]`);await rootSegment.focus();await page.keyboard.press('ArrowDown');
       assert.notEqual(await page.locator('#figure-node').inputValue(),root.id);
       await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#figure-node').inputValue(),root.id);
+      assert.equal(await page.locator('.level-guide-ring.is-active').getAttribute('data-level'),'0');
       await page.keyboard.press('Escape');assert.equal(await page.locator('#figure-node').inputValue(),'');
+      assert.equal(await page.locator('.level-guide-ring.is-active').count(),0);
       if(data.coverage.missing.length){
         const missing=data.nodes.find(node=>node.depth===6&&node.name===data.coverage.missing[0]);
         await page.locator('#figure-node').selectOption(missing.id);await page.locator('.image-unavailable').first().waitFor();
