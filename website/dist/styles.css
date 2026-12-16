@@ -118,7 +118,7 @@ footer a { color: var(--muted); }
 .wordmark:hover { text-decoration: none; }
 .banner { display: block; width: min(100%, 860px); height: auto; margin: 0 auto 30px; }
 .paper-figure[data-paper-figure=overview] { width: 100%; }
-.figure-instructions { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.figure-instructions { font-size: 13px; color: var(--muted); margin: 20px 0 12px; }
 .figure-controls { display: flex; align-items: end; gap: 14px; margin: 12px 0; }
 .figure-controls label { flex: 1; min-width: 0; }
 .figure-controls select { max-width: 100%; }
