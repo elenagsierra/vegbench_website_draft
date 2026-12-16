@@ -41,3 +41,10 @@ export function arcPath(start,end,inner,outer){
 export function pointStyle(node,active,hasSelection,radius){
   return {color:node.color,alpha:active?(hasSelection ? .95 : .72):.04,radius:active&&hasSelection?1.45:radius};
 }
+
+// A short round-number scale bar, proportional to the native tile footprint.
+export function imageScale(footprint){
+  const target=footprint/2,power=10**Math.floor(Math.log10(target));
+  const metres=[5,2,1].find(value=>value*power<=target)*power;
+  return {metres,percent:metres/footprint*100,label:metres>=1000?`${metres/1000} km`:`${metres} m`};
+}

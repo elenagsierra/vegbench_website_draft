@@ -1,4 +1,4 @@
-import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle} from './figure-model.mjs';
+import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle,imageScale} from './figure-model.mjs';
 const NS='http://www.w3.org/2000/svg';
 const number=value=>new Intl.NumberFormat('en-US').format(value);
 function html(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
@@ -37,9 +37,8 @@ export function renderFigure(container,data){
   label.append(menu);
   const reset=html('button','figure-reset','Reset figure');reset.type='button';
   controls.append(label,reset);
-  const notice=html('p','figure-coverage');notice.setAttribute('role','status');
-  if(data.coverage.ready){notice.textContent=`Paired imagery available for all ${data.alliance_count} alliances.`;}
-  else{notice.classList.add('figure-blocked');notice.textContent=`Publication blocked: paired imagery available for ${data.coverage.available} of ${data.coverage.required} alliances. Missing: ${data.coverage.missing.join(', ')}.`;}
+  const notice=data.coverage.ready?null:html('p','figure-coverage figure-blocked',`Publication blocked: paired imagery available for ${data.coverage.available} of ${data.coverage.required} alliances. Missing: ${data.coverage.missing.join(', ')}.`);
+  if(notice)notice.setAttribute('role','status');
   const panels=html('div','figure-panels'),donutPanel=html('div','donut-panel'),mapPanel=html('div','map-panel');
   const donut=svg('svg',{viewBox:'-235 -235 470 470',class:'hierarchy-donut',role:'group','aria-label':'Vegetation hierarchy donut. Arrow left and right move among siblings; up moves to the parent; down moves into a branch. Escape resets.'});
   const centerCount=svg('text',{x:0,y:-2,'text-anchor':'middle',class:'donut-count'});centerCount.textContent=number(data.survey_count);
@@ -73,14 +72,13 @@ export function renderFigure(container,data){
   const mapWrap=html('div','figure-map');mapWrap.style.aspectRatio=`${data.map.width} / ${data.map.height}`;
   const boundary=html('img');boundary.src=new URL('./data/figure/california.svg',import.meta.url).href;boundary.alt='California boundary';boundary.width=Math.ceil(data.map.width);boundary.height=Math.ceil(data.map.height);
   const canvas=html('canvas');canvas.setAttribute('role','img');
-  const mapStatus=html('p','map-status');
-  mapWrap.append(boundary,canvas);mapPanel.append(mapTitle,mapWrap,mapStatus);
+  mapWrap.append(boundary,canvas);mapPanel.append(mapTitle,mapWrap);
   const galleryPanel=html('div','gallery-panel');
   panels.append(donutPanel,mapPanel,galleryPanel);
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
   const galleryTitle=html('h3','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
   galleryPanel.append(galleryTitle,gallery,overflow);
-  container.replaceChildren(intro,controls,notice,selection,panels);
+  container.replaceChildren(...[intro,controls,notice,selection,panels].filter(Boolean));
   function drawMap(){
     const width=mapWrap.clientWidth||data.map.width,ratio=window.devicePixelRatio||1;
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(width*data.map.height/data.map.width*ratio);
@@ -99,8 +97,6 @@ export function renderFigure(container,data){
     };
     draw(false);draw(true);
     const count=data.map.points.filter(point=>leaves.has(point[2])).length;
-    const excluded=data.survey_count-data.map.points.length;
-    mapStatus.textContent=`${number(count)} matching surveys of ${number(data.map.points.length)} · Alliance colors${excluded?` · ${number(excluded)} surveys lack valid coordinates`:''}.`;
     canvas.setAttribute('aria-label',`${number(count)} matching survey locations highlighted on California. ${number(data.map.points.length)} total mapped surveys.`);
   }
   function renderGallery(){
@@ -124,9 +120,13 @@ export function renderFigure(container,data){
           const image=html('img');image.src=new URL(metadata.url,import.meta.url).href;image.alt=`${source==='naip'?'NAIP':'Sentinel-2'} RGB example of ${alliance.name}`;
           image.width=224;image.height=224;image.loading='lazy';image.decoding='async';
           image.addEventListener('error',()=>image.replaceWith(html('p','image-unavailable','Image could not be loaded.')),{once:true});
-          const caption=html('figcaption',null,`${metadata.footprint_m<1000?`${metadata.footprint_m} m`:`${(metadata.footprint_m/1000).toFixed(2)} km`} across`);
-          const dates=dateRange(metadata.dates);image.title=dates;caption.title=dates;caption.append(html('span','sr-only',` · ${dates}`));
-          imageFigure.append(image,caption);
+          const thumbnail=html('div','image-thumbnail'),scale=imageScale(metadata.footprint_m);
+          const bar=html('span','image-scale');bar.style.width=`${scale.percent}%`;
+          bar.setAttribute('role','img');bar.setAttribute('aria-label',`Scale bar: ${scale.label}`);
+          bar.append(html('span','image-scale-label',scale.label),html('span','image-scale-line'));
+          thumbnail.append(image,bar);
+          const dates=dateRange(metadata.dates);image.title=dates;
+          imageFigure.append(thumbnail,html('figcaption','sr-only',dates));
         }else imageFigure.append(html('p','image-unavailable','Required imagery pair unavailable. Publication blocked.'));
         pair.append(imageFigure);
       }

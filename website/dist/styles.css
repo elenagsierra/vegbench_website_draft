@@ -17,11 +17,11 @@ button:disabled { cursor: default; opacity: .5; }
 button, a, input, select { touch-action: manipulation; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 [hidden] { display: none !important; }
-.site-header { position: sticky; top: 0; z-index: 10; min-height: 65px; padding: 12px max(24px, calc((100vw - 1040px) / 2)); border-bottom: 1px solid var(--line); background: #fffffff5; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.site-header { position: sticky; top: 0; z-index: 10; min-height: 65px; padding: 12px 28px; border-bottom: 1px solid var(--line); background: #fffffff5; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
 .site-header nav { display: flex; gap: 24px; font-size: 13px; }
 .site-header nav a { color: var(--muted); white-space: nowrap; }
-.page { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+.page { width: 100%; padding: 0 28px; }
 section { padding: 46px 0; border-bottom: 1px solid var(--line); }
 section:last-child { border-bottom: 0; }
 h1 { font-size: 64px; font-weight: 750; letter-spacing: -2.5px; line-height: 1.15; margin: 0 0 17px; }
@@ -88,7 +88,7 @@ footer a { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media(max-width:700px) {
   html { scroll-padding-top: 105px; }
-  .site-header { flex-direction: column; gap: 6px; padding: 10px 16px; }
+  .site-header { flex-direction: column; gap: 6px; padding: 10px 20px; }
   .site-header nav { gap: 17px; font-size: 11px; }
   .wordmark { font-size: 16px; }
   .page { padding: 0 20px; }
@@ -112,7 +112,7 @@ footer a { color: var(--muted); }
 /* Linked overview figure: donut, alliance-colored map, and eight imagery pairs. */
 .brand-heading { margin: 0; line-height: 1; }
 .banner { display: block; width: min(100%, 860px); height: auto; margin: 0 auto 30px; }
-.paper-figure[data-paper-figure=overview] { position: relative; width: min(1520px, calc(100vw - 56px)); left: 50%; transform: translateX(-50%); }
+.paper-figure[data-paper-figure=overview] { width: 100%; }
 .figure-instructions { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 .figure-controls { display: flex; align-items: end; gap: 14px; margin: 12px 0; }
 .figure-controls label { flex: 1; min-width: 0; }
@@ -134,7 +134,6 @@ footer a { color: var(--muted); }
 .figure-map img, .figure-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .figure-map img { object-fit: fill; }
 .donut-panel h3, .map-panel h3, .gallery-title { font-size: 13px; margin: 8px 0 12px; }
-.map-status { font-size: 10px; color: var(--muted); line-height: 1.5; margin-top: 10px; }
 .figure-selection { height: 4.5em; line-height: 1.5; overflow: auto; margin: 0 0 12px; font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
 .imagery-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: start; }
 .alliance-card { min-width: 0; border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
@@ -158,7 +157,6 @@ footer a { color: var(--muted); }
   .gallery-panel { grid-column: 1 / -1; width: min(100%, 560px); margin: auto; }
 }
 @media(max-width:700px) {
-  .paper-figure[data-paper-figure=overview] { width: 100%; left: auto; transform: none; }
   .banner { margin-bottom: 22px; }
   .figure-panels { grid-template-columns: 1fr; gap: 18px; }
   .donut-panel { width: min(100%, 348px); margin: auto; }
@@ -167,3 +165,8 @@ footer a { color: var(--muted); }
   .figure-controls { flex-wrap: wrap; }
   .figure-controls label { flex-basis: 100%; }
 }
+
+.image-thumbnail { position: relative; width: 100%; max-width: 120px; margin: auto; }
+.image-scale { position: absolute; bottom: 4px; left: 4px; color: white; pointer-events: none; }
+.image-scale-label { display: block; font-size: 7px; font-weight: 600; line-height: 1.2; text-align: center; text-shadow: 0 1px 2px black, 0 0 2px black; }
+.image-scale-line { display: block; width: 100%; height: 3px; border: solid white; border-width: 0 1px 1px; filter: drop-shadow(0 1px 1px black); }

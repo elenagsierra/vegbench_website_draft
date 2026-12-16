@@ -20,7 +20,8 @@
     "palette": "287e28b607787053a3a492f951f6f9e06dce006a13aba8958410a589da5587c4",
     "imagery_manifest": "e67acb8e8cb393a4d424b6e71640cc0899de40d51d88a6b9e66dbd1b1e2a81be",
     "boundary": "e08ac092771c82fc4f4b8c8648ee00c69be456c19dd5b9d1323bc34fc24bcbaf",
-    "builder": "32e3730803bd87894a2b6906c6399678dc2f6d0c849cc362b31f3a81f7f82e10"
+    "builder": "3e1d12e6061bf4cfccb6fb74a9ed4fb1aceffd370181fcdb1d9b761f3ac1d891",
+    "example_overrides": "b0005e9bee351f592989c6690b29e3d9aecbef3559651aa9e804fedc515bf3ea"
   },
   "settings": {
     "naip_rgb": [
@@ -37,7 +38,7 @@
       0,
       0.3
     ],
-    "pair_selection": "Maximum minimum RGB valid fraction; ties by survey/date/target/tile keys",
+    "pair_selection": "Curated pairs from figure-examples.json take precedence; otherwise maximum minimum RGB valid fraction, ties by survey/date/target/tile keys",
     "nodata": "Raster masks, declared nodata, -9999, -32768, nonfinite and negative RGB",
     "preview_size": [
       224,
@@ -255,8 +256,8 @@
       "sentinel": "fa5f0d4b642f5151fadfed8eb15ce1bb6ba564b5547c10d7e0de2386feb608bc"
     },
     "Artemisia californica - (Salvia leucophylla)": {
-      "naip": "2e9c8dffcb0dac7042e64c8bfcd0064abcfdfc7047f4e835eb18b22adf694c7b",
-      "sentinel": "cf6ee8b5757b887eefda23cba70f02be2d241ffca2b270dc0932aedd008827b0"
+      "naip": "c120d0d3ec39ae1e57049856c1e35b3059c7a295aed8a2e460e332adb5e3e27d",
+      "sentinel": "187d4f80f6467ce7ccea39869cbf05c35477f7150a6d820d30cf372a1d15ecd0"
     },
     "Artemisia cana": {
       "naip": "135aaca249fbeae25e950d030786a6fdd9f12ef8c4a840b62cfcce8861777fdd",
@@ -1481,6 +1482,13 @@
     "Yucca schidigera": {
       "naip": "735027ba542b94a87a54ccf2747b1121b08ce83b382b49aa08b00c0c7d3ff7c8",
       "sentinel": "b63afd6eaac88d5ce40095bc61162d7b9cbe52b4d6a1a3a51dc1304dab96fdda"
+    }
+  },
+  "curated_examples": {
+    "Artemisia californica - (Salvia leucophylla)": {
+      "reason": "Choose a different site from the Quercus agrifolia gallery example.",
+      "distance_from_quercus_agrifolia_km": 26.7,
+      "source_manifest_sha256": "73302af110aaa8e159009ef60f3968f732c0138b0f154431a445c49bcbbde3b5"
     }
   }
 }

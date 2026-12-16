@@ -153,6 +153,8 @@ def build(output, research_root):
     missing_inputs = [str(path) for path in required if not path.is_file()]
     if missing_inputs:
         raise ValueError('Research inputs not found; set --research-root to the research checkout: '+', '.join(missing_inputs))
+    overrides_path = WEBSITE / 'figure-examples.json'
+    overrides = json.loads(overrides_path.read_text()) if overrides_path.is_file() else {}
     output.mkdir(parents=True, exist_ok=True)
     image_dir = output / 'imagery'
     image_dir.mkdir(exist_ok=True)
@@ -205,6 +207,11 @@ def build(output, research_root):
                 for n in naip.values():
                     for s in sentinel.values():
                         choices.append((key, target, n['tile_key'], s['tile_key'], n, s))
+        if alliance in overrides:
+            requested = overrides[alliance]['tiles']
+            choices = [choice for choice in choices if choice[2] == requested['naip'] and choice[3] == requested['sentinel']]
+            if not choices:
+                raise ValueError(f'Curated imagery pair is absent from successful manifest entries: {alliance}')
         # Evaluate in tie-break order. A fully valid pair is the global optimum,
         # so remaining tiles need not be read when its minimum fraction is 1.
         best = None
@@ -231,6 +238,8 @@ def build(output, research_root):
                     break
             except (OSError, ValueError, rasterio.errors.RasterioError) as error:
                 failures.append({'alliance': alliance, 'reason': str(error).replace(str(research_root), '<repository>')})
+        if best is None and alliance in overrides:
+            raise ValueError(f'Curated imagery pair is unusable: {alliance}')
         if best is None:
             missing.append(alliance)
             continue
@@ -262,11 +271,13 @@ def build(output, research_root):
     (output / 'figure.json').write_text(json.dumps(bundle, separators=(',', ':'), ensure_ascii=False)+'\n')
     inputs = {'benchmark': benchmark, 'paper_map': figures/'california.svg',
               'palette': figures/'tables/survey_formation_hierarchy_palette.json', 'imagery_manifest': imagery/'manifest.csv', 'boundary': research_root/'make_figures/california.geojson', 'builder': Path(__file__)}
+    if overrides_path.is_file():
+        inputs['example_overrides'] = overrides_path
     report = {'schema_version': 1, 'ready': not missing, 'coverage': bundle['coverage'],
               'survey_count': len(frame), 'mapped_surveys': len(map_data['points']), 'excluded_from_map': excluded, 'paper_mapped_surveys': map_data['paper_points'], 'additional_mapped_surveys': map_data['additional_points'], 'map_color_rank': 'alliance', 'maximum_map_position_error': map_data['maximum_position_error'],
               'inputs_sha256': {key: digest(path) for key, path in inputs.items()},
               'settings': {'naip_rgb': ['R','G','B'], 'sentinel_rgb': ['B4','B3','B2'], 'sentinel_stretch': [0,.3],
-                           'pair_selection': 'Maximum minimum RGB valid fraction; ties by survey/date/target/tile keys',
+                           'pair_selection': 'Curated pairs from figure-examples.json take precedence; otherwise maximum minimum RGB valid fraction, ties by survey/date/target/tile keys',
                            'nodata': 'Raster masks, declared nodata, -9999, -32768, nonfinite and negative RGB',
                            'preview_size': [224,224]}, 'candidate_errors': failures,
               'selected_preview_sha256': {name: {source: details['preview_sha256'] for source, details in value['tiles'].items()} for name,value in private_selections.items()}}

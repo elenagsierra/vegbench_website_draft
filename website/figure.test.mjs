@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle} from './dist/figure-model.mjs';
+import {hierarchyIndex,descendantLeaves,gallerySelection,layoutSegments,arcPath,pointStyle,imageScale} from './dist/figure-model.mjs';
 const data=JSON.parse(readFileSync(new URL('./dist/data/figure/figure.json',import.meta.url),'utf8'));
 const {byId,children}=hierarchyIndex(data.nodes);
 const report=JSON.parse(readFileSync(new URL('./dist/data/figure/verification.json',import.meta.url),'utf8'));
@@ -85,5 +85,12 @@ test('map highlights retain alliance hues and only change opacity and size',()=>
     const normal=pointStyle(node,true,false,.837),highlight=pointStyle(node,true,true,.837),dimmed=pointStyle(node,false,true,.837);
     assert.equal(normal.color,node.color);assert.equal(highlight.color,node.color);assert.equal(dimmed.color,node.color);
     assert.equal(dimmed.alpha,.04);assert.ok(highlight.alpha>dimmed.alpha);assert.ok(highlight.radius>normal.radius);
+  }
+});
+
+test('thumbnail scale bars correspond to the real sensor footprints',()=>{
+  for(const [footprint,metres,label] of [[134.4,50,'50 m'],[2240,1000,'1 km']]){
+    const scale=imageScale(footprint);assert.equal(scale.metres,metres);assert.equal(scale.label,label);
+    assert.ok(Math.abs(scale.percent/100*footprint-metres)<1e-9);
   }
 });

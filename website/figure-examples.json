@@ -1,0 +1,9 @@
+{
+  "Artemisia californica - (Salvia leucophylla)": {
+    "tiles": {
+      "naip": "bccb48b071cde48a0d7c9206",
+      "sentinel": "e6911bc4657a5de27a88f6d3"
+    },
+    "reason": "Use a geographically distinct example from the Quercus agrifolia gallery image."
+  }
+}

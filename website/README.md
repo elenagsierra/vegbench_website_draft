@@ -11,7 +11,8 @@ the donut and use arrow keys (left/right: siblings; up: parent; down: first chil
 Escape or **Reset figure** restores all vegetation. The last selection stays visible
 while browsing imagery. The gallery shows the 4 most common matching alliances
 with an ellipsis and remaining count; the map highlights every matching survey.
-On desktop the donut, map, and imagery sit in one row. The donut and map have matching heights. Four alliance cards form
+All sections share a full-width layout with small edge gutters. On desktop the
+donut, map, and imagery sit in one row. The donut and map have matching heights. Four alliance cards form
 a two-row, two-column grid containing 8 larger square NAIP/Sentinel thumbnails. Each
 card has an expandable full hierarchy above the images; acquisition dates appear
 on image hover and remain available to screen readers. Narrow screens stack the
@@ -37,6 +38,10 @@ survey assignments against an independent projection, and projects the 152
 additional alliance-labeled surveys into the same map frame. Source
 files are never modified, and zero-shot data is excluded.
 
+Curated imagery pairs in `figure-examples.json` override automatic selection and
+persist on rebuild. Artemisia uses a site 26.7 km from the Quercus agrifolia
+example, replacing a pair whose center was only 337 m away.
+
 Each alliance has one NAIP/Sentinel-2 example pair from the same survey center and
 target date. Among existing successful manifest entries, choose the pair maximizing
 the minimum RGB valid-pixel fraction; ties use survey ID/date, target date, and tile
@@ -45,8 +50,9 @@ The hierarchy above each pair describes its pictured survey.
 
 Previews are native 224 × 224 WebP: NAIP R/G/B in the byte range, Sentinel B4/B3/B2
 with a fixed 0–0.3 reflectance stretch. Raster masks, declared nodata, `-9999`,
-`-32768`, negative RGB, and nonfinite pixels are transparent. Labels show actual
-acquisition dates (or composite ranges) and footprints: approximately **134.4 m**
+`-32768`, negative RGB, and nonfinite pixels are transparent. Acquisition dates (or composite ranges) remain available on hover and to screen
+readers. Small proportional scale bars show 50 m for NAIP and 1 km for Sentinel;
+the full footprints are: approximately **134.4 m**
 for NAIP and **2.24 km** for Sentinel. These are different extents around one center.
 
 `dist/data/figure/figure.json` contains hierarchy, map memberships and example URLs.

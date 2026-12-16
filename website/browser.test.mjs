@@ -40,6 +40,16 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.equal(await page.locator('iframe.banner').count(),0);
       await page.locator('img.banner').evaluate(image=>image.decode());
       assert.ok((await page.locator('img.banner').boundingBox()).width>=800);
+      for(const width of [1280,1920]){
+        await page.setViewportSize({width,height:1000});
+        const figureBox=await page.locator('[data-paper-figure="overview"]').boundingBox();
+        for(const section of ['#overview','#quickstart','#leaderboard','#data-citation']){
+          const box=await page.locator(section).boundingBox();
+          assert.ok(Math.abs(box.x-28)<1&&Math.abs(box.width-(width-56))<1);
+          assert.ok(Math.abs(box.x-figureBox.x)<1&&Math.abs(box.width-figureBox.width)<1);
+        }
+      }
+      await page.setViewportSize({width:1280,height:1000});
       const boxes=await page.locator('.figure-panels > div').evaluateAll(panels=>panels.map(panel=>{const r=panel.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width};}));
       assert.ok(boxes[1].width<boxes[0].width*.9);
       const selectionStyle=await page.locator('.figure-selection').evaluate(node=>({size:parseFloat(getComputedStyle(node).fontSize),weight:Number(getComputedStyle(node).fontWeight)}));
@@ -50,6 +60,14 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.equal(boxes.length,3);assert.ok(boxes.every(box=>Math.abs(box.y-boxes[0].y)<1));
       assert.ok(boxes[0].x<boxes[1].x&&boxes[1].x<boxes[2].x);
       assert.equal(await page.locator('.image-pair img').count(),8);
+      assert.equal(await page.locator('.map-status').count(),0);
+      assert.equal(await page.locator('[data-paper-figure="overview"] > figcaption').count(),0);
+      if(data.coverage.ready)assert.equal(await page.locator('.figure-coverage').count(),0);
+      assert.equal(await page.locator('.image-scale').count(),8);
+      assert.equal(await page.locator('.image-scale-label').filter({hasText:/^50 m$/}).count(),4);
+      assert.equal(await page.locator('.image-scale-label').filter({hasText:/^1 km$/}).count(),4);
+      const scaleRatios=await page.locator('.image-thumbnail').evaluateAll(tiles=>tiles.map(tile=>tile.querySelector('.image-scale-line').getBoundingClientRect().width/tile.querySelector('img').getBoundingClientRect().width));
+      scaleRatios.forEach((ratio,index)=>assert.ok(Math.abs(ratio-(index%2?1000/2240:50/134.4))<.01));
       const cards=await page.locator('.alliance-card').evaluateAll(cards=>cards.map(card=>{const r=card.getBoundingClientRect();return{x:r.x,y:r.y};}));
       assert.equal(new Set(cards.map(card=>Math.round(card.y))).size,2);
       assert.equal(new Set(cards.map(card=>Math.round(card.x))).size,2);
@@ -68,7 +86,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await page.waitForFunction(id=>document.querySelector('#figure-node').value===id,leaf.id);
       await page.waitForFunction(()=>document.querySelectorAll('.alliance-card').length===1);
       const mapped=data.map.points.filter(point=>point[2]===leaf.id).length;
-      await page.waitForFunction(count=>document.querySelector('.map-status').textContent.startsWith(`${count} matching`),mapped);
+      await page.waitForFunction(count=>document.querySelector('.figure-map canvas').getAttribute('aria-label').startsWith(`${count} matching`),mapped);
       await page.locator('.image-hierarchy-details summary').click();
       assert.equal(await page.locator('.image-hierarchy li:visible').count(),7);
       await page.locator('.image-hierarchy-details summary').click();
