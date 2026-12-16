@@ -65,11 +65,11 @@ table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12p
 th { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 11px 8px; font-size: 10px; font-weight: 600; white-space: nowrap; }
 th button { background: transparent; border: 0; color: inherit; font: inherit; padding: 0; }
 th[aria-sort=ascending], th[aria-sort=descending] { color: var(--accent); }
-td { border-bottom: 1px solid #eceef1; padding: 12px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-td:first-child { width: 28px; font-size: 11px; color: var(--muted); }
-td:nth-child(2) { min-width: 185px; }
+td { border-bottom: 1px solid #eceef1; padding: 7px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:first-child { min-width: 185px; }
+td:nth-child(2) { min-width: 145px; }
+.model-family { font-size: 11px; color: var(--muted); }
 .model-name { display: block; font-size: 12px; font-weight: 600; }
-.source-name { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
 .method-label, .deviation { font-size: 10px; color: var(--muted); }
 .selected-metric { font-weight: 650; }
 .table-foot { display: flex; justify-content: space-between; gap: 14px; margin-top: 11px; font-size: 10px; color: var(--muted); }

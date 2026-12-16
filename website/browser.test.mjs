@@ -37,6 +37,12 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       if(!data.coverage.ready)assert.match(await page.locator('.figure-blocked').innerText(),new RegExp(`${data.coverage.available} of ${data.coverage.required}`));
       assert.equal(await page.locator('.hierarchy-donut path').count(),data.nodes.length);
       assert.equal(await page.locator('#results-body tr').count(),32);
+      assert.deepEqual(await page.locator('table thead th').allTextContents(),['Model','Model family','Accuracy ↕','Balanced ↕','Hierarchical ↕','Method']);
+      assert.equal(await page.locator('#results-body .source-name').count(),0);
+      assert.equal(await page.locator('#results-body tr:first-child td').count(),6);
+      assert.ok(await page.locator('#results-body tr:first-child td:nth-child(2)').innerText());
+      assert.ok(await page.locator('#results-body tr:first-child td:last-child .method-label').innerText());
+      assert.ok((await page.locator('#results-body tr').first().boundingBox()).height<45);
       assert.equal(await page.locator('iframe.banner').count(),0);
       await page.locator('.brand-logo').evaluate(image=>image.decode());
       assert.equal(await page.locator('.brand-heading').textContent(),'VegBench');

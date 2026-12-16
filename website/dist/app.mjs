@@ -1,5 +1,5 @@
 import {initializeFigure} from './figure.mjs';
-import {RANK_NAMES,METHOD_NAMES,modelName,sourceName,selectResults,resultsCsv} from './explorer.mjs';
+import {RANK_NAMES,METHOD_NAMES,modelName,selectResults,resultsCsv} from './explorer.mjs';
 
 const $=id=>document.getElementById(id);
 const number=value=>new Intl.NumberFormat('en-US').format(value);
@@ -126,12 +126,12 @@ function renderResults(){
   const eligible=counts.length===1?number(counts[0]):counts.length?`${number(counts[0])}–${number(counts.at(-1))}`:'0';
   $('result-context').textContent=`${RANK_NAMES[state.rank]} · ${state.cohort==='acc'?'AA':'Stratified'} · ${eligible} eligible / ${number(full)} surveys`;
   $('results-body').replaceChildren();
-  visibleRows.forEach((row,index)=>{
+  visibleRows.forEach(row=>{
     $('results-body').append(element('tr',{},[
-      element('td',{text:String(index+1)}),
-      element('td',{},[element('span',{class:'model-name',text:modelName(row.model)}),element('span',{class:'source-name',text:sourceName(row.source)})]),
-      element('td',{},[element('span',{class:'method-label',text:METHOD_NAMES[row.probe]||row.probe})]),
-      scoreCell(row,'accuracy'),scoreCell(row,'balanced_accuracy'),scoreCell(row,'hierarchical_accuracy'),element('td',{text:number(row.n)})
+      element('td',{},[element('span',{class:'model-name',text:modelName(row.model)})]),
+      element('td',{class:'model-family',text:row.group}),
+      scoreCell(row,'accuracy'),scoreCell(row,'balanced_accuracy'),scoreCell(row,'hierarchical_accuracy'),
+      element('td',{},[element('span',{class:'method-label',text:METHOD_NAMES[row.probe]||row.probe})])
     ]));
   });
   $('no-results').hidden=visibleRows.length>0;
