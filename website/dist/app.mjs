@@ -1,3 +1,4 @@
+import {initializeResultsTree} from './results-tree.mjs';
 import {initializeFigure} from './figure.mjs';
 import {RANK_NAMES,METHOD_NAMES,modelName,selectResults,resultsCsv} from './explorer.mjs';
 
@@ -149,6 +150,7 @@ async function boot(){
 
 initializeQuickstart();
 initializeFigure($('vegetation-figure'));
+initializeResultsTree($('hierarchy-results'));
 boot().catch(error=>{
   $('load-error').hidden=false;
   $('load-error').textContent='Results could not be loaded. Please reload the page.';

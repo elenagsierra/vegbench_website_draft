@@ -137,3 +137,24 @@ Preview locally with `python3 -m http.server 8000 --directory website/dist`, the
 open `http://localhost:8000`. Verify hover, keyboard, touch, and narrow layouts.
 
 Code/design: MIT. Benchmark data and result tables: CC BY-NC 4.0.
+
+## Hierarchical results design preview
+
+The results figure is a light-mode matrix with model columns and expandable
+vegetation rows, from formation class through alliance. It supports Accuracy/F1,
+expand/collapse all, vegetation search, and model checkboxes (at least one column
+must remain selected). Sticky headers and a sticky hierarchy column keep the
+matrix readable when scrolling on small screens. The original measured-results
+table remains below it with its independent controls.
+
+**The matrix currently uses illustrative values, not paper results.** Its real
+hierarchy comes from the overview figure. Badges and a footnote identify the
+synthetic scores; they are never substituted into the measured results table.
+
+`dist/data/results-preview.json` is a separate bundle with `models`, hierarchy
+`nodes`, and `values[nodeId][modelId]` containing `accuracy` and `f1` in 0–1 units.
+Missing scores render as a dash. Real node-level evaluation exports can replace
+this bundle later; overall aggregate scores cannot supply per-node values.
+Regenerate the deterministic design fixture with
+`python3 website/build_results_preview.py`, then test with
+`node website/results-tree.test.mjs`. This command never reads prediction outputs.

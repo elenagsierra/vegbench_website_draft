@@ -40,7 +40,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.deepEqual(await page.locator('.level-guide textPath').allTextContents(),data.ranks);
       assert.equal(await page.locator('.level-guide-ring.is-active').count(),0);
       assert.equal(await page.locator('#results-body tr').count(),32);
-      assert.deepEqual(await page.locator('table thead th').allTextContents(),['Model','Model family','Accuracy ↕','Balanced ↕','Hierarchical ↕','Method']);
+      assert.deepEqual(await page.locator('table:has(#results-body) thead th').allTextContents(),['Model','Model family','Accuracy ↕','Balanced ↕','Hierarchical ↕','Method']);
       assert.equal(await page.locator('#results-body .source-name').count(),0);
       assert.equal(await page.locator('#results-body tr:first-child td').count(),6);
       assert.ok(await page.locator('#results-body tr:first-child td:nth-child(2)').innerText());
@@ -88,6 +88,29 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.equal(new Set(cards.map(card=>Math.round(card.x))).size,2);
       assert.ok(await page.locator('.image-pair img').evaluateAll(images=>images.every(image=>image.getBoundingClientRect().width>=110&&image.getBoundingClientRect().width<=120)));
       await page.screenshot({path:'/tmp/vegbench-header-layout.png'});
+      const tree=page.locator('#hierarchy-results');
+      await tree.locator('.tree-score').first().waitFor();
+      assert.match(await tree.locator('.tree-preview-badge').innerText(),/illustrative/);
+      assert.equal(await tree.locator('thead th').count(),5);
+      const initialRows=await tree.locator('tbody tr').count();
+      await tree.getByRole('button',{name:'Expand all',exact:true}).click();
+      assert.equal(await tree.locator('tbody tr').count(),data.nodes.length);
+      await tree.getByRole('button',{name:'Collapse all',exact:true}).click();
+      const rootRows=await tree.locator('tbody tr').count();assert.ok(rootRows<initialRows);
+      await tree.locator('[data-toggle-node]').first().click();assert.ok(await tree.locator('tbody tr').count()>rootRows);
+      const before=await tree.locator('.tree-score').first().innerText();
+      await tree.getByRole('button',{name:'F1 score',exact:true}).click();
+      assert.notEqual(await tree.locator('.tree-score').first().innerText(),before);
+      await tree.getByRole('searchbox').fill('Abies concolor');
+      assert.ok(await tree.locator('tbody').innerText().then(text=>text.includes('Abies concolor')));
+      await tree.getByRole('searchbox').fill('xyz unmatched');assert.equal(await tree.locator('tbody tr').count(),0);
+      await tree.getByRole('searchbox').fill('');
+      await tree.locator('.tree-model-menu summary').click();await tree.locator('input[type=checkbox]').first().uncheck();
+      assert.equal(await tree.locator('thead th').count(),4);
+      await tree.locator('input[type=checkbox]').first().check();await tree.locator('.tree-model-menu summary').click();
+      await tree.getByRole('button',{name:'Accuracy',exact:true}).click();
+      await tree.screenshot({path:'/tmp/vegbench-results-explorer.png'});
+
       const leaf=data.nodes.find(node=>node.depth===6&&node.name==='Abies concolor');
       const root=data.nodes.find(node=>node.depth===0&&leaf.path[0]===node.name);
       await page.locator('.hierarchy-donut').scrollIntoViewIfNeeded();

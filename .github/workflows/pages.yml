@@ -30,7 +30,7 @@ jobs:
       - name: Validate bundled website
         run: python website/check_site.py
       - name: Test results and figure
-        run: node --test website/explorer.test.mjs website/figure.test.mjs
+        run: node --test website/explorer.test.mjs website/figure.test.mjs website/results-tree.test.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: website/dist

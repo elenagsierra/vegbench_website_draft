@@ -23,7 +23,7 @@ jobs:
       - name: Validate bundled website
         run: python website/check_site.py
       - name: Test results and figure
-        run: node --test website/explorer.test.mjs website/figure.test.mjs
+        run: node --test website/explorer.test.mjs website/figure.test.mjs website/results-tree.test.mjs
       - name: Install browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/vegbench-browser" --no-audit --no-fund playwright@1.66.0

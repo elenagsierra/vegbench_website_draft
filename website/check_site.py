@@ -42,6 +42,9 @@ def check():
             local_asset(reference, module.parent)
     data = json.loads((DIST / 'data/benchmark.json').read_text())
     assert data['schema_version'] == 1 and data['results']
+    preview = json.loads((DIST / 'data/results-preview.json').read_text())
+    assert preview['schema_version'] == 1 and preview['models'] and preview['nodes']
+    assert preview['score_kind'] == 'illustrative', 'This bundle is a design preview, not measured results'
     assert (DIST / '.nojekyll').is_file()
     assert check_figure(require_complete=False) == 0
     print('Static HTML, module imports, asset URLs, results, and figure bundles validated.')
