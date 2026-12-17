@@ -16,7 +16,7 @@
     <a class="wordmark" href="#overview"><img src="./VegBenchLogo.svg" alt="" width="28" height="31"><span>VEGBENCH</span></a>
     <nav aria-label="Main navigation">
       <a href="#overview">Overview</a>
-      <a href="#quickstart">Run your model</a>
+      <a href="#quickstart">Evaluate your method</a>
       <a href="#results">Results</a>
       <a href="#data-citation">Data &amp; citation</a>
     </nav>
@@ -44,9 +44,9 @@
     </section>
 
     <section id="quickstart" aria-labelledby="quickstart-title">
-      <h2 id="quickstart-title">Run your model</h2>
-      <!-- EDIT: setup and input-format explanation. -->
-      <p class="placeholder">(your text here)</p>
+      <h2 id="quickstart-title">Evaluate your method</h2>
+      <p>Use your choice of imagery, time series, hosted representations, coordinates, or environmental features. Keep the benchmark survey IDs and train/validation/test splits fixed, and keep the separate zero-shot dataset out of this evaluation. Supply test predictions from your trained model, or saved embeddings for VegBench’s standard probes.</p>
+      <p>Install from the cloned repository using Python 3.12. Run the commands below from the repository root; the benchmark is included at <code>reproducability/a_make_benchmark/ii_split/benchmark.csv</code>.</p>
       <div class="code-block">
         <div class="code-heading"><span>Install</span><button type="button" data-copy-target="install-code">Copy</button></div>
         <pre><code id="install-code">git clone https://github.com/elenagsierra/VegBench_release.git
@@ -58,25 +58,32 @@ python3 -m pip install .</code></pre>
         <button id="embeddings-tab" type="button" role="tab" aria-selected="false" aria-controls="embeddings-panel" tabindex="-1">Frozen embeddings</button>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
+        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey, including classes absent from training. IDs must match <code>SurveyID</code> and labels must use the benchmark’s exact strings. Test labels must not influence training, preprocessing, or model selection.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
-          <pre><code id="predictions-code">vegbench evaluate --dataset research-v1 \
-  --metadata cleanish_release_code/benchmark_splits/VegBench/VegBench.csv \
-  --predictions predictions.csv \
-  --split test_acc --level alliance --output results/</code></pre>
+          <pre><code id="predictions-code">vegbench evaluate \
+  --benchmark reproducability/a_make_benchmark/ii_split/benchmark.csv \
+  --predictions predictions.csv --target alliance \
+  --output-dir outputs/my_model/metrics</code></pre>
         </div>
+        <p>The benchmark supplies truth and cohort membership. Full-training evaluation needs only test predictions, the benchmark, and a target. VegBench scores stratified test, accuracy-assessment test, and combined test separately, and saves metrics, provenance, and confusion matrices.</p>
+        <p>Evaluate independently predicted hierarchy levels with one CSV and output directory per <code>--target</code>. Add <code>--fill-in-up</code> to alliance evaluation to derive and score its six ancestor levels; association requires separate predictions. For reduced training budgets, supply <code>--budget 0.2 --seed 0</code>; for a custom training subset, use <code>--train-ids train_ids.csv</code>.</p>
       </div>
       <div id="embeddings-panel" role="tabpanel" aria-labelledby="embeddings-tab" hidden>
+        <p>Provide one frozen embedding per survey across train, validation, and test. VegBench fits standard probes, selects hyperparameters using validation macro-F1, and evaluates test predictions. Learned preprocessing uses training rows only.</p>
+        <p>Use an NPZ with a string array <code>survey_point_id</code> and an N × D numeric array <code>embeddings</code>, or a Parquet file with <code>survey_point_id</code> and numeric columns <code>feature_0</code>, <code>feature_1</code>, … . For AlphaEarth’s <code>A00</code>–<code>A63</code> Parquet columns, add <code>--feature-prefix A</code>.</p>
         <div class="code-block">
-          <div class="code-heading"><span>Evaluate frozen embeddings</span><button type="button" data-copy-target="embeddings-code">Copy</button></div>
+          <div class="code-heading"><span>Train and evaluate probes</span><button type="button" data-copy-target="embeddings-code">Copy</button></div>
           <pre><code id="embeddings-code">python3 -m pip install '.[embeddings]'
-vegbench embeddings --dataset research-v1 \
-  --metadata cleanish_release_code/benchmark_splits/VegBench/VegBench.csv \
+vegbench embeddings \
+  --benchmark reproducability/a_make_benchmark/ii_split/benchmark.csv \
   --embeddings my_embeddings.npz \
-  --level alliance --seed 0 --output probe-results/</code></pre>
+  --model-name my_encoder --output-root outputs/my_encoder</code></pre>
         </div>
+        <p>Defaults train linear probes at all eight hierarchy levels, from formation class through association, using the full training budget and seeds 0, 1, and 2: 24 runs. Use <code>--targets alliance</code> for alliance only. Outputs include probe configurations, predictions, and metrics. This command consumes saved embeddings; generate them with your model first.</p>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench_release/blob/main/docs/evaluation.md" target="_blank" rel="noopener">Input formats and evaluation protocol ↗</a>
+      <p>Add <code>--mode check</code> to either command to validate inputs without training or writing results.</p>
+      <a class="small-link" href="https://github.com/elenagsierra/VegBench_release/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol ↗</a>
     </section>
 
     <section id="results" aria-labelledby="results-title">
