@@ -99,6 +99,21 @@ validates the required inputs before generating files; all output stays under
 the refreshed files under `website/dist/`; Actions validates and publishes these
 bundled assets without running the research pipeline.
 
+## Citations and acknowledgments
+
+The **Data & citation** section includes citation-file slots (BibTeX, RIS,
+plain text, and a LaTeX sentence), a benchmark paper reference slot, source-credit
+guidance, suggested wording, LaTeX/reference-manager instructions, and
+acknowledgments. It is readable without JavaScript and links directly at
+`#citations` and `#acknowledgments`.
+
+The bibliography is pending: format cards are informational **Coming soon**
+labels, with no download links or fabricated references. When references are
+finalized, add the files under `dist/`, replace the pending cards with relative
+download links, fill in the paper reference and BibTeX entry in `dist/index.html`,
+and replace the commented LaTeX filenames with the actual filenames. Review the
+source-credit guidance and suggested wording against the final bibliography.
+
 ## GitHub Pages
 
 In this repository's **Settings → Pages → Build and deployment**, set **Source**

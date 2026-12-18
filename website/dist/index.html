@@ -78,7 +78,7 @@ vegbench embeddings \
   --model-name my_encoder --output-root outputs/my_encoder</code></pre>
         </div>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench_release/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol ↗</a>
+      <a class="small-link" href="https://github.com/elenagsierra/VegBench_test/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol ↗</a>
     </section>
 
     <section id="results" aria-labelledby="results-title">
@@ -129,14 +129,80 @@ vegbench embeddings \
       <!-- EDIT: dataset access, attribution and citation information. -->
       <p class="placeholder">(your text here)</p>
       <dl class="data-links">
-        <div><dt>Survey metadata</dt><dd><a href="">research-v1 CSV ↗</a></dd></div>
+        <div><dt>Benchmark CSV</dt><dd><a href="">research-v1 CSV ↗</a></dd></div>
         <div><dt>Licenses</dt><dd><a href="">Code: MIT ↗</a> · <a href="">Data: CC BY-NC 4.0 ↗</a></dd></div>
       </dl>
-      <h3>Citation</h3>
-      <pre class="citation-placeholder"><code>(your text here)</code></pre>
+      <div id="citations" class="citations" aria-labelledby="citations-title">
+        <h3 id="citations-title">Cite VegBench</h3>
+        <p>When using VegBench, please cite the benchmark paper and credit the original survey data and associated resources used in your work.</p>
+        <nav class="citation-nav" aria-label="Citation sections">
+          <a href="#citation-files">Citation files</a>
+          <a href="#benchmark-citation">Benchmark paper</a>
+          <a href="#source-credit">Data sources</a>
+          <a href="#citation-tools">LaTeX &amp; reference managers</a>
+          <a href="#acknowledgments">Acknowledgments</a>
+        </nav>
+
+        <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
+          <h4 id="citation-files-title">Citation files</h4>
+          <p>The citation files are being prepared. Downloads will be available here once the bibliography is finalized.</p>
+          <!-- EDIT: replace each pending format with a relative download link when the final files are available. -->
+          <ul class="citation-files">
+            <li><div><strong>BibTeX <span class="citation-format">.bib</span></strong><p>Benchmark paper and original data sources.</p></div><span class="citation-status">Coming soon</span></li>
+            <li><div><strong>Reference manager <span class="citation-format">.ris</span></strong><p>References to import into your citation library.</p></div><span class="citation-status">Coming soon</span></li>
+            <li><div><strong>Reference list <span class="citation-format">.txt</span></strong><p>A plain-text bibliography to read and review.</p></div><span class="citation-status">Coming soon</span></li>
+            <li><div><strong>LaTeX citation <span class="citation-format">.tex</span></strong><p>A citation sentence to use with the BibTeX file.</p></div><span class="citation-status">Coming soon</span></li>
+          </ul>
+        </article>
+
+        <article id="benchmark-citation" class="citation-part" aria-labelledby="benchmark-citation-title">
+          <h4 id="benchmark-citation-title">Cite the benchmark paper</h4>
+          <!-- EDIT: add the finalized paper reference and BibTeX entry here. -->
+          <div class="citation-pending">
+            <p><strong>VegBench</strong></p>
+            <p>The full paper reference and BibTeX entry will be added here when available.</p>
+          </div>
+        </article>
+
+        <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
+          <h4 id="source-credit-title">Credit the original data sources</h4>
+          <h5>Suggested wording</h5>
+          <blockquote>We used VegBench, which uses on vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects.</blockquote>
+          <p class="citation-note">Accompany this wording with citations to the VegBench paper and the relevant original data sources.</p>
+        </article>
+
+        <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
+          <h4 id="citation-tools-title">Using LaTeX</h4>
+          <p>Add the BibTeX bibliography and LaTeX citation sentence to your project. Insert the sentence where you first describe using VegBench, and include the references in your bibliography.</p>
+          <details class="citation-example">
+            <summary>LaTeX setup template</summary>
+            <pre><code>\documentclass{article}
+\usepackage[numbers,sort&amp;compress]{natbib}
+\usepackage{url}
+
+\begin{document}
+
+% Insert the supplied citation sentence here:
+% \input{FINAL-CITATION-FILENAME}
+
+\bibliographystyle{unsrtnat}
+% Add the supplied bibliography (omit the .bib extension):
+% \bibliography{FINAL-BIBLIOGRAPHY-FILENAME}
+
+\end{document}</code></pre>
+          </details>
+          <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography and retain your preferred citation style.</p>
+          <h4>Using a reference manager</h4>
+          <p>Import the RIS file into your reference manager and insert citations for the benchmark paper and the VegCAMP sources. Use the plain-text reference list to review the entries.</p>
+        </article>
+
+        <article id="acknowledgments" class="citation-part acknowledgments" aria-labelledby="acknowledgments-title">
+          <h4 id="acknowledgments-title">Acknowledgments</h4>
+          <p>We first would like to thank the countless volunteers, field staff, and researchers who have collected data for and contributed to VegCAMP. We further would like to thank Rachelle Boul, Rosie Yacoub, Julie Evens, and Kendra Sikes for their discussion and guidance.</p>
+        </article>
+      </div>
     </section>
   </main>
   <footer><a href="#overview">VegBench</a> · <a href="">GitHub ↗</a></footer>
-  <noscript><p class="page">JavaScript is required for the interactive vegetation figure and results filtering. The code examples and data links work without it.</p></noscript>
 </body>
 </html>
