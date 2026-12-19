@@ -1,4 +1,4 @@
-import {treeIndex,visibleTree,scoreColor} from './results-tree-model.mjs';
+import {classifiedHierarchy,treeIndex,visibleTree,scoreColor} from './results-tree-model.mjs';
 const text=(tag,className,value)=>{const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;};
 const shortName=node=>node.depth===0?(node.name.match(/\(([^)]+)\)/)?.[1]||node.name):node.name;
 export async function initializeResultsTree(container){
@@ -10,9 +10,9 @@ export async function initializeResultsTree(container){
 }
 export function renderResultsTree(container,data){
   if(data.schema_version!==1)throw new Error('Unsupported hierarchy results version');
-  const {children}=treeIndex(data.nodes),expanded=new Set();
+  const nodes=classifiedHierarchy(data.nodes),{children}=treeIndex(nodes),expanded=new Set();
   const first=(children.get(null)||[])[0];if(first)expanded.add(first.id);
-  const selected=new Set(data.models.slice(0,4).map(model=>model.id));let metric='accuracy',query='',cohort=document.documentElement.dataset.resultsCohort||'acc';
+  const selected=new Set(data.default_models);let metric='accuracy',query='',cohort=document.documentElement.dataset.resultsCohort||'acc';
   const heading=text('div','tree-heading'),titles=text('div'),title=text('h3',null,'Explore results by vegetation');
   const preview=text('span','tree-preview-badge',data.score_kind==='illustrative'?'Design preview · illustrative scores':'Measured results');
   titles.append(preview,title,text('p','tree-subtitle','Fixed imagery · 100% training budget · Alliance predictions, rolled up to each hierarchy level.'));
@@ -24,7 +24,7 @@ export function renderResultsTree(container,data){
     button.addEventListener('click',()=>{metric=id;render();});metrics.append(button);metricButtons.set(id,button);
   }
   const searchLabel=text('label','tree-search'),search=text('input');search.type='search';search.placeholder='Find vegetation…';search.setAttribute('aria-label','Search vegetation hierarchy');searchLabel.append(search);
-  const modelMenu=text('details','tree-model-menu'),modelSummary=text('summary',null,'Models (4)'),choices=text('div','tree-model-choices');
+  const modelMenu=text('details','tree-model-menu'),modelSummary=text('summary'),choices=text('div','tree-model-choices');
   modelMenu.append(modelSummary,choices);
   const modelInputs=[];
   for(const model of data.models){
@@ -53,7 +53,7 @@ export function renderResultsTree(container,data){
   collapse.addEventListener('click',()=>{expanded.clear();query='';search.value='';render();});
   search.addEventListener('input',()=>{query=search.value;render();});
   function render(focusId){
-    const models=data.models.filter(model=>selected.has(model.id)),rows=visibleTree(data.nodes,expanded,query);
+    const models=data.models.filter(model=>selected.has(model.id)),rows=visibleTree(nodes,expanded,query);
     for(const [id,button] of cohortButtons)button.setAttribute('aria-pressed',String(id===cohort));
     for(const [id,button] of metricButtons)button.setAttribute('aria-pressed',String(id===metric));
     modelSummary.textContent=`Models (${models.length})`;
@@ -62,13 +62,15 @@ export function renderResultsTree(container,data){
     for(const model of models){const cell=text('th');cell.scope='col';cell.append(text('span','tree-model-name',model.name),text('span','tree-model-family',model.family));header.append(cell);}
     head.replaceChildren(header);body.replaceChildren();
     for(const node of rows){
-      const row=text('tr');row.dataset.resultNode=node.id;
+      const row=text('tr');row.dataset.resultNode=node.id;row.dataset.depth=node.depth;
       const label=text('th','tree-node');label.scope='row';label.style.setProperty('--tree-depth',node.depth);
       const line=text('div','tree-node-line');
       const name=text(node.hasChildren?'button':'span','tree-node-name');
       name.title=node.name;
       const chevron=text('span','tree-chevron',node.hasChildren?(node.open?'▾':'▸'):'·');chevron.setAttribute('aria-hidden','true');
-      const copy=text('span','tree-node-copy');copy.append(text('span',null,shortName(node)),text('span','tree-node-rank',data.ranks[node.depth]));
+      const copy=text('span','tree-node-copy'),rank=text('span','tree-node-rank');
+      rank.append(text('span','tree-rank-number',String(node.depth+1)),text('span',null,data.ranks[node.depth]));
+      copy.append(rank,text('span','tree-node-title',shortName(node)));
       name.append(chevron,copy);
       if(node.hasChildren){
         name.type='button';name.dataset.toggleNode=node.id;name.setAttribute('aria-expanded',String(node.open));name.setAttribute('aria-label',`${node.open?'Collapse':'Expand'} ${node.name}`);

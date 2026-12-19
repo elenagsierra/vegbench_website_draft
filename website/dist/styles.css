@@ -216,7 +216,7 @@ footer a { color: var(--muted); }
   .donut-panel h3 { grid-column: 1 / -1; }
   .donut-panel .level-guide { position: static; width: 100%; max-width: 180px; }
 }
-/* Expandable results matrix. Synthetic preview data are kept separate from results. */
+/* Expandable results matrix. Row tints indicate rank; score fills indicate performance. */
 .hierarchy-results { padding: 26px; border: 1px solid #dce5df; border-radius: 14px; background: #fff; margin-bottom: 32px; }
 .tree-heading { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
 .tree-heading h3 { margin: 8px 0 5px; font-size: 24px; letter-spacing: -.5px; }
@@ -242,15 +242,27 @@ footer a { color: var(--muted); }
 .tree-table .tree-corner, .tree-table .tree-node { min-width: 340px; width: 40%; }
 .tree-model-name { display: block; font-size: 13px; font-weight: 600; color: var(--ink); }
 .tree-model-family { display: block; font-size: 9px; font-weight: 400; color: var(--muted); margin-top: 3px; }
-.tree-table .tree-node { font-size: 12px; position: sticky; left: 0; z-index: 2; padding: 6px 12px; background: white; font-weight: 400; border-top: 0; border-bottom: 1px solid #f0f2ef; white-space: normal; }
+.tree-table .tree-node { font-size: 12px; position: sticky; left: 0; z-index: 2; padding: 8px 12px; font-weight: 400; border-top: 0; border-bottom: 1px solid #e3e9e3; white-space: normal; box-shadow: inset 3px 0 0 var(--rank-edge); }
+.tree-table tr[data-depth="0"] { --rank-bg: #e4ede6; --rank-edge: #637f6b; --rank-ink: #365440; }
+.tree-table tr[data-depth="1"] { --rank-bg: #eaf1eb; --rank-edge: #7c9582; --rank-ink: #405f49; }
+.tree-table tr[data-depth="2"] { --rank-bg: #eff4ee; --rank-edge: #91a68d; --rank-ink: #4d6548; }
+.tree-table tr[data-depth="3"] { --rank-bg: #f3f6f0; --rank-edge: #a4b39b; --rank-ink: #566a4e; }
+.tree-table tr[data-depth="4"] { --rank-bg: #f6f8f3; --rank-edge: #b6c1a8; --rank-ink: #5f6e52; }
+.tree-table tr[data-depth="5"] { --rank-bg: #fafbf7; --rank-edge: #c7cfb7; --rank-ink: #66715a; }
+.tree-table tr[data-depth="6"] { --rank-bg: #fff; --rank-edge: #d8ddca; --rank-ink: #6b735f; }
+.tree-table tbody tr > th, .tree-table tbody tr > td { background: var(--rank-bg); }
+.tree-table tbody tr[data-depth="0"] .tree-node-title { font-weight: 650; }
+.tree-table tbody tr[data-depth="0"] > th, .tree-table tbody tr[data-depth="0"] > td { border-top: 2px solid #cbd9ce; }
 .tree-node-line { padding-left: calc(var(--tree-depth) * 16px); }
 .tree-node-name { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; color: var(--ink); font: inherit; line-height: 1.4; }
 button.tree-node-name:hover { color: var(--accent); }
 .tree-chevron { flex: 0 0 12px; font-size: 15px; color: #7a8e7d; }
-.tree-node-copy { min-width: 0; overflow-wrap: anywhere; }
-.tree-node-rank { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+.tree-node-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.tree-node-rank { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; color: var(--rank-ink); }
+.tree-rank-number { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid var(--rank-edge); border-radius: 5px; background: #ffffffb3; font-size: 9px; letter-spacing: 0; }
+.tree-node-title { display: block; }
 .tree-table td { padding: 5px 8px; border-bottom: 1px solid #f0f2ef; min-width: 125px; }
-.tree-table tbody tr:hover td { background: #fafcf9; }
+.tree-table tbody tr:hover > th, .tree-table tbody tr:hover > td { background: color-mix(in srgb, var(--rank-bg) 86%, #c8d8ca); }
 .tree-score { display: block; padding: 9px 8px; min-width: 75px; border-radius: 5px; text-align: center; font-size: 14px; font-weight: 500; color: #000; font-variant-numeric: tabular-nums; }
 .tree-score-dark { color: white; }
 .tree-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0 10px; }

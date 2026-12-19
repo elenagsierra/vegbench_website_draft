@@ -158,8 +158,16 @@ The hierarchy figure and table use completed `fixed_all_years`, 100% budget
 Alliance runs from the sibling research checkout: 321 runs, 107 model/input/method
 configurations, and three seeds per configuration. Both offer AA (9,885 surveys)
 and stratified (4,578 surveys) cohorts; selecting a cohort updates both views.
-The default table and figure use 32 linear-probe/supervised-image configurations.
+The figure offers 32 linear-probe/supervised-image configurations. Its seven default
+columns are AlphaEarth, DINOv3-Sat · NAIP, OlmoEarth v1.3, TESSERA,
+DINOv3 · NAIP, ResNet-50 · NAIP, and ViT-Large · NAIP, in that order.
+The aggregate table defaults to all 32 configurations.
 The table also offers MLP, random forest, and nearest-neighbor results.
+
+The figure hides the unclassified formation-class branch. Full-row tints lighten
+from formation class to alliance; numbered rank labels, indentation, and stronger
+top-level separators reinforce the hierarchy without changing the score colors.
+All underlying scores remain in the data bundle and aggregate metrics.
 
 The figure rolls Alliance predictions up to the displayed hierarchy rank. Its
 **Accuracy** is recall for that vegetation class (correct / ground-truth support),

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {treeIndex,visibleTree,scoreColor} from './dist/results-tree-model.mjs';
+import {classifiedHierarchy,treeIndex,visibleTree,scoreColor} from './dist/results-tree-model.mjs';
 const data=JSON.parse(readFileSync(new URL('./dist/data/results-preview.json',import.meta.url)));
 const {children,byId}=treeIndex(data.nodes);
 test('measured hierarchy has bounded scores, support and three seeds in both cohorts',()=>{
@@ -29,6 +29,14 @@ test('per-alliance recall and F1 reproduce the measured table with the same snap
       [cells.reduce((sum,cell)=>sum+cell.accuracy,0)/cells.length,row.balanced_accuracy],
       [cells.reduce((sum,cell)=>sum+cell.f1,0)/cells.length,row.f1_macro]])assert.ok(Math.abs(actual-expected)<1e-12);
   }
+});
+test('classified results omit the unclassified branch, including during search',()=>{
+  const nodes=classifiedHierarchy(data.nodes),ids=new Set(nodes.map(node=>node.id));
+  assert.ok(nodes.length<data.nodes.length);
+  assert.ok(nodes.every(node=>!node.name.startsWith('Unclassified')));
+  assert.ok(nodes.every(node=>node.parent===null||ids.has(node.parent)));
+  assert.equal(visibleTree(nodes,new Set(),'Unclassified formation class').length,0);
+  assert.equal(visibleTree(nodes,new Set(nodes.map(node=>node.id))).length,nodes.length);
 });
 test('collapsed tree shows roots; expansion reveals direct children and preserves ordering',()=>{
   const collapsed=visibleTree(data.nodes,new Set());assert.equal(collapsed.length,children.get(null).length);

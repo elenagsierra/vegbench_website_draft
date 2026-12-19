@@ -1,3 +1,9 @@
+export function classifiedHierarchy(nodes){
+  const {children}=treeIndex(nodes),hidden=new Set();
+  function hide(node){hidden.add(node.id);for(const child of children.get(node.id)||[])hide(child);}
+  for(const node of children.get(null)||[])if(node.name==='Unclassified formation class')hide(node);
+  return nodes.filter(node=>!hidden.has(node.id));
+}
 export function treeIndex(nodes){
   const byId=new Map(nodes.map(node=>[node.id,node])),children=new Map([[null,[]]]);
   for(const node of nodes){if(!children.has(node.parent))children.set(node.parent,[]);children.get(node.parent).push(node);}

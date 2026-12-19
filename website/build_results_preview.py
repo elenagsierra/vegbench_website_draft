@@ -23,10 +23,12 @@ TEMPORAL = {'alphaearth', 'tessera_v1', 'olmoearth_v1_3'}
 REMOTE = {'satclip', 'werk_lidar', 'naip_center_pixel', 'sentinel_center_pixel', 'landsat_center_pixel'}
 FEATURE = {'lat_lon', 'lat_lon_copernicus', 'copernicus_glo30', 'polaris'}
 NAMES = {'alphaearth': 'AlphaEarth', 'olmoearth_v1_3': 'OlmoEarth v1.3', 'tessera_v1': 'TESSERA',
-         'dinov3_sat': 'DINOv3 · satellite', 'dinov3': 'DINOv3', 'clay_naip': 'Clay',
+         'dinov3_sat': 'DINOv3-Sat', 'dinov3': 'DINOv3', 'clay_naip': 'Clay',
          'clay_sentinel': 'Clay', 'ResNet50': 'ResNet-50', 'ViT-Large': 'ViT-Large',
          'prithvi_v2_hls': 'Prithvi v2 HLS'}
 SENSORS = {'naip': 'NAIP', 'sentinel': 'Sentinel-2', 'landsat': 'Landsat', 'hls': 'HLS'}
+DEFAULT_MODELS = ['alphaearth:global', 'dinov3_sat:naip', 'olmoearth_v1_3:global',
+                  'tessera_v1:global', 'dinov3:naip', 'ResNet50:naip', 'ViT-Large:naip']
 
 
 def digest(path):
@@ -218,14 +220,14 @@ def build(research, output):
     split_counts['test_acc'] = split_counts.pop('test_aa')
     results = dict(schema_version=1, score_kind='measured', paper_snapshot=snapshot,
                    dataset=dict(samples=len(benchmark), split_counts=split_counts), ranks=['alliance'], results=rows)
-    preferred = ['alphaearth:global', 'dinov3_sat:naip', 'clay_naip:naip', 'olmoearth_v1_3:global', 'tessera_v1:global']
+    preferred = DEFAULT_MODELS
     ordered_models = sorted(models.values(), key=lambda m: (preferred.index(m['id']) if m['id'] in preferred else len(preferred), m['family'], m['name']))
     hierarchy = dict(schema_version=1, score_kind='measured', paper_snapshot=snapshot,
                      description='Full-budget fixed-imagery Alliance predictions; coarser ranks are hierarchy rollups. '
                                  'Accuracy is per-class recall; F1 is one-vs-rest. Means over three seeds; '
                                  'no ground-truth support is missing. Missing parent annotations are excluded at that rank.',
                      hierarchy_sha256=digest(figure_path), ranks=figure['ranks'], models=ordered_models,
-                     nodes=nodes, cohorts=tree)
+                     default_models=DEFAULT_MODELS, nodes=nodes, cohorts=tree)
     verification = dict(status='validated_predictions', benchmark_hash_matches_suite=True,
                         benchmark_sha256=benchmark_hash, runs=len(runs), summary_rows=len(rows),
                         figure_models=len(models), hierarchy_nodes=len(nodes),
