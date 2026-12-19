@@ -83,8 +83,7 @@ vegbench embeddings \
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Paper Results</h2>
-      <!-- EDIT: paper result summary. -->
-      <p class="placeholder">(your text here)</p>
+      <p>Alliance classification with fixed imagery and the full training budget. Scores average three seeds. Explore per-vegetation recall and F1 above the aggregate results table.</p>
       <figure class="paper-figure" data-paper-figure="results">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
       </figure>
@@ -94,15 +93,15 @@ vegbench embeddings \
         <button type="button" data-cohort="strat" aria-pressed="false">Stratified</button>
       </div>
       <div class="results-controls">
-        <label>Rank<select id="result-rank"></select></label>
+        <label>Rank<select id="result-rank" disabled></select></label>
         <label>Sort by<select id="result-metric"><option value="accuracy">Accuracy</option><option value="balanced_accuracy">Balanced accuracy</option><option value="hierarchical_accuracy">Hierarchical accuracy</option></select></label>
         <label>Search models<input id="model-search" type="search" placeholder="Model or input source"></label>
       </div>
       <details class="additional-filters">
         <summary>More filters</summary>
         <div class="results-controls">
-          <label>Training budget<select id="result-budget"><option value="100">100%</option><option value="80">80%</option><option value="60">60%</option><option value="40">40%</option><option value="20">20%</option></select></label>
-          <label>Method<select id="result-probe"><option value="paper_default">Paper default</option><option value="linear">Linear probe</option><option value="image">Supervised images</option><option value="mlp">MLP</option><option value="random_forest">Random forest</option><option value="nearest_neighbors">Nearest neighbors</option></select></label>
+          <label>Training budget<select id="result-budget" disabled><option value="100">100%</option></select></label>
+          <label>Method<select id="result-probe"><option value="paper_default">Linear probes + supervised images</option><option value="linear">Linear probe</option><option value="image">Supervised images</option><option value="mlp">MLP</option><option value="random_forest">Random forest</option><option value="nearest_neighbors">Nearest neighbors</option></select></label>
           <label>Model family<select id="result-group"><option value="all">All model families</option></select></label>
         </div>
       </details>
@@ -141,9 +140,9 @@ vegbench embeddings \
           <!-- EDIT: replace each pending format with a relative download link when the final files are available. -->
           <ul class="citation-files">
             <li><div><strong>BibTeX <span class="citation-format">.bib</span></strong><p>Benchmark paper and original data sources.</p></div></li>
-            <li><div><strong>Reference manager <span class="citation-format">.ris</span></strong><p>References to import into your citation library.</p></div></li>
             <li><div><strong>Reference list <span class="citation-format">.txt</span></strong><p>A plain-text bibliography to read and review.</p></div></li>
             <li><div><strong>LaTeX citation <span class="citation-format">.tex</span></strong><p>A citation sentence to use with the BibTeX file.</p></div></li>
+            <li><div><strong>Reference manager <span class="citation-format">.ris</span></strong><p>References to import into your citation library.</p></div></li>
           </ul>
         </article>
 

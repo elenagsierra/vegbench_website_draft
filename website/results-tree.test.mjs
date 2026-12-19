@@ -4,10 +4,30 @@ import {readFileSync} from 'node:fs';
 import {treeIndex,visibleTree,scoreColor} from './dist/results-tree-model.mjs';
 const data=JSON.parse(readFileSync(new URL('./dist/data/results-preview.json',import.meta.url)));
 const {children,byId}=treeIndex(data.nodes);
-test('design data are explicitly illustrative and every cell is a bounded score',()=>{
-  assert.equal(data.score_kind,'illustrative');assert.equal(data.models.length,6);
-  for(const node of data.nodes)for(const model of data.models)for(const metric of ['accuracy','f1']){
-    assert.ok(data.values[node.id][model.id][metric]>=0&&data.values[node.id][model.id][metric]<=1);
+test('measured hierarchy has bounded scores, support and three seeds in both cohorts',()=>{
+  assert.equal(data.score_kind,'measured');assert.equal(data.models.length,32);
+  assert.equal(data.paper_snapshot.training_regime,'fixed_all_years');
+  for(const cohort of ['acc','strat'])for(const node of data.nodes)for(const model of data.models){
+    const entry=data.cohorts[cohort].values[node.id][model.id];
+    assert.equal(entry.seed_count,3);assert.ok(Number.isInteger(entry.n)&&entry.n>=0);
+    for(const metric of ['accuracy','f1']){
+      if(entry.n===0){assert.equal(entry[metric],null);assert.equal(entry[`${metric}_std`],null);}
+      else{assert.ok(entry[metric]>=0&&entry[metric]<=1);assert.ok(entry[`${metric}_std`]>=0);}
+    }
+  }
+});
+test('per-alliance recall and F1 reproduce the measured table with the same snapshot',()=>{
+  const table=JSON.parse(readFileSync(new URL('./dist/data/results.json',import.meta.url)));
+  assert.equal(table.paper_snapshot.id,data.paper_snapshot.id);
+  for(const cohort of ['acc','strat'])for(const model of data.models){
+    const row=table.results.find(row=>row.test_type===cohort&&row.model===model.model&&row.source===model.source&&row.probe===model.probe);
+    assert.ok(row);
+    const cells=data.nodes.filter(node=>node.depth===6).map(node=>data.cohorts[cohort].values[node.id][model.id]).filter(cell=>cell.n>0);
+    assert.equal(cells.reduce((sum,cell)=>sum+cell.n,0),row.n);
+    for(const [actual,expected] of [
+      [cells.reduce((sum,cell)=>sum+cell.accuracy*cell.n,0)/row.n,row.accuracy],
+      [cells.reduce((sum,cell)=>sum+cell.accuracy,0)/cells.length,row.balanced_accuracy],
+      [cells.reduce((sum,cell)=>sum+cell.f1,0)/cells.length,row.f1_macro]])assert.ok(Math.abs(actual-expected)<1e-12);
   }
 });
 test('collapsed tree shows roots; expansion reveals direct children and preserves ordering',()=>{

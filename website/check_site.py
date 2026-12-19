@@ -40,11 +40,20 @@ def check():
             local_asset(reference, module.parent)
         for reference in re.findall(r"new URL\(['\"]([^'\"]+)['\"],\s*import.meta.url\)", source):
             local_asset(reference, module.parent)
-    data = json.loads((DIST / 'data/benchmark.json').read_text())
+    data = json.loads((DIST / 'data/results.json').read_text())
     assert data['schema_version'] == 1 and data['results']
     preview = json.loads((DIST / 'data/results-preview.json').read_text())
     assert preview['schema_version'] == 1 and preview['models'] and preview['nodes']
-    assert preview['score_kind'] == 'illustrative', 'This bundle is a design preview, not measured results'
+    assert preview['score_kind'] == data['score_kind'] == 'measured'
+    assert preview['paper_snapshot'] == data['paper_snapshot']
+    assert data['ranks'] == ['alliance']
+    assert all(row['budget'] == 100 and row['seed_count'] == 3 for row in data['results'])
+    from hashlib import sha256
+    assert preview['hierarchy_sha256'] == sha256((DIST / 'data/figure/figure.json').read_bytes()).hexdigest()
+    verification = json.loads((DIST / 'data/results-verification.json').read_text())
+    assert verification['status'] == 'validated_predictions'
+    assert verification['benchmark_hash_matches_suite']
+    assert verification['point_summary_max_absolute_difference'] < 1e-12
     assert (DIST / '.nojekyll').is_file()
     assert check_figure(require_complete=False) == 0
     print('Static HTML, module imports, asset URLs, results, and figure bundles validated.')

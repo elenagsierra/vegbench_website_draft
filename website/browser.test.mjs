@@ -90,7 +90,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await page.screenshot({path:'/tmp/vegbench-header-layout.png'});
       const tree=page.locator('#hierarchy-results');
       await tree.locator('.tree-score').first().waitFor();
-      assert.match(await tree.locator('.tree-preview-badge').innerText(),/illustrative/);
+      assert.match(await tree.locator('.tree-preview-badge').innerText(),/Measured results/);
       assert.equal(await tree.locator('thead th').count(),5);
       const initialRows=await tree.locator('tbody tr').count();
       await tree.getByRole('button',{name:'Expand all',exact:true}).click();
@@ -98,9 +98,14 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await tree.getByRole('button',{name:'Collapse all',exact:true}).click();
       const rootRows=await tree.locator('tbody tr').count();assert.ok(rootRows<initialRows);
       await tree.locator('[data-toggle-node]').first().click();assert.ok(await tree.locator('tbody tr').count()>rootRows);
-      const before=await tree.locator('.tree-score').first().innerText();
+      const before=await tree.locator('.tree-score').allTextContents();
       await tree.getByRole('button',{name:'F1 score',exact:true}).click();
-      assert.notEqual(await tree.locator('.tree-score').first().innerText(),before);
+      assert.notDeepEqual(await tree.locator('.tree-score').allTextContents(),before);
+      await tree.getByRole('button',{name:'Stratified',exact:true}).click();
+      assert.equal(await page.locator('[data-cohort=strat]').getAttribute('aria-pressed'),'true');
+      assert.match(await page.locator('#result-context').innerText(),/4,578 eligible \/ 4,578/);
+      await page.locator('[data-cohort=acc]').click();
+      assert.equal(await tree.locator('[data-tree-cohort=acc]').getAttribute('aria-pressed'),'true');
       await tree.getByRole('searchbox').fill('Abies concolor');
       assert.ok(await tree.locator('tbody').innerText().then(text=>text.includes('Abies concolor')));
       await tree.getByRole('searchbox').fill('xyz unmatched');assert.equal(await tree.locator('tbody tr').count(),0);

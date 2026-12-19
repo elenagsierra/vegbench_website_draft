@@ -51,6 +51,7 @@ function initializeQuickstart(){
 }
 
 function initializeResults(){
+  state.cohort=document.documentElement.dataset.resultsCohort||state.cohort;
   for(const rank of data.ranks)$('result-rank').append(element('option',{value:rank,text:RANK_NAMES[rank]}));
   $('result-rank').value='alliance';
   for(const group of [...new Set(data.results.map(row=>row.group))].sort()){
@@ -65,8 +66,9 @@ function initializeResults(){
   }
   $('model-search').addEventListener('input',event=>{state.query=event.target.value;renderResults();});
   for(const button of document.querySelectorAll('[data-cohort]')){
-    button.addEventListener('click',()=>{state.cohort=button.dataset.cohort;renderResults();});
+    button.addEventListener('click',()=>{document.documentElement.dataset.resultsCohort=button.dataset.cohort;document.dispatchEvent(new CustomEvent('vegbench:cohort',{detail:button.dataset.cohort}));});
   }
+  document.addEventListener('vegbench:cohort',event=>{state.cohort=event.detail;renderResults();});
   for(const button of document.querySelectorAll('[data-sort]')){
     button.addEventListener('click',()=>{
       const metric=button.dataset.sort;
@@ -141,7 +143,7 @@ function renderResults(){
 }
 
 async function boot(){
-  const response=await fetch(new URL('./data/benchmark.json',import.meta.url));
+  const response=await fetch(new URL('./data/results.json',import.meta.url));
   if(!response.ok)throw new Error(`Could not load results (${response.status})`);
   data=await response.json();
   if(data.schema_version!==1)throw new Error('Unsupported results version');

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {filterCells,aggregateCells,selectResults,filterTaxonomy,resultsCsv,rowKey} from './dist/explorer.mjs';
+const results=JSON.parse(readFileSync(new URL('./dist/data/results.json',import.meta.url),'utf8'));
 const data=JSON.parse(readFileSync(new URL('./dist/data/benchmark.json',import.meta.url),'utf8'));
 
 test('map filters preserve fixed cohort totals and do not duplicate surveys',()=>{
@@ -16,21 +17,24 @@ test('year and project filters are combined',()=>{
   assert.equal(filterCells(data.map.cells,{project:'does not exist'}).length,0);
 });
 test('default results keeps one cohort and rank and has 32 unique combinations',()=>{
-  const rows=selectResults(data.results);assert.equal(rows.length,32);assert.equal(new Set(rows.map(rowKey)).size,32);
-  assert.ok(rows.every(row=>row.test_type==='acc'&&row.target==='alliance'&&row.budget===100&&row.n===9910));
+  const rows=selectResults(results.results);assert.equal(rows.length,32);assert.equal(new Set(rows.map(rowKey)).size,32);
+  assert.ok(rows.every(row=>row.test_type==='acc'&&row.target==='alliance'&&row.budget===100&&row.n===9885));
   assert.ok(rows.every((row,i)=>i===0||rows[i-1].accuracy>=row.accuracy));
 });
 test('stratified cohort retains its own eligibility',()=>{
-  const rows=selectResults(data.results,{cohort:'strat'});assert.equal(rows.length,32);assert.ok(rows.every(row=>row.n===4935));
+  const rows=selectResults(results.results,{cohort:'strat'});assert.equal(rows.length,32);assert.ok(rows.every(row=>row.n===4578));
 });
-test('rank, method, budget, family and search filters combine without invented scores',()=>{
-  const rows=selectResults(data.results,{rank:'association',probe:'linear',budget:100,query:'olmo'});
-  assert.equal(rows.length,1);assert.equal(rows[0].target,'association');
-  assert.equal(selectResults(data.results,{rank:'association',budget:20}).length,0);
-  assert.equal(selectResults(data.results,{rank:'group',metric:'hierarchical_accuracy'}).length,0);
+test('only refreshed Alliance full-budget results are offered; method and family filters combine',()=>{
+  assert.deepEqual(results.ranks,['alliance']);
+  assert.equal(results.results.length,214);
+  assert.ok(results.results.every(row=>row.target==='alliance'&&row.budget===100&&row.seed_count===3));
+  const rows=selectResults(results.results,{probe:'random_forest',group:'Time Series GeoFMs',query:'olmo'});
+  assert.equal(rows.length,1);assert.equal(rows[0].model,'olmoearth_v1_3');
+  assert.equal(selectResults(results.results,{rank:'association'}).length,0);
+  assert.equal(selectResults(results.results,{budget:20}).length,0);
 });
 test('metric sorting and ascending direction are explicit',()=>{
-  const rows=selectResults(data.results,{metric:'balanced_accuracy',ascending:true});
+  const rows=selectResults(results.results,{metric:'balanced_accuracy',ascending:true});
   assert.ok(rows.every((row,i)=>i===0||rows[i-1].balanced_accuracy<=row.balanced_accuracy));
 });
 test('taxonomy search and parent drill use explicit mappings',()=>{
@@ -40,7 +44,7 @@ test('taxonomy search and parent drill use explicit mappings',()=>{
   assert.ok(filterTaxonomy(data.taxonomy,{query:'quercus'}).every(label=>label.name.toLowerCase().includes('quercus')));
 });
 test('CSV export includes snapshot, cohort, rank, method and raw score semantics',()=>{
-  const rows=selectResults(data.results).slice(0,2),csv=resultsCsv(rows);assert.equal(csv.split('\r\n').length,4);
-  assert.ok(csv.includes('paper-export-2026-11-03'));assert.ok(csv.includes('"balanced_accuracy_std"'));assert.ok(csv.includes('"acc"'));
+  const rows=selectResults(results.results).slice(0,2),csv=resultsCsv(rows,results.paper_snapshot.id);assert.equal(csv.split('\r\n').length,4);
+  assert.ok(csv.includes(results.paper_snapshot.id));assert.ok(csv.includes('"balanced_accuracy_std"'));assert.ok(csv.includes('"acc"'));
   assert.ok(resultsCsv([{...rows[0],model:'=unsafe'}]).includes("'=unsafe"));
 });

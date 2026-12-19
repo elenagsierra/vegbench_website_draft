@@ -20,7 +20,7 @@ card has an expandable full hierarchy above the images; acquisition dates appear
 on image hover and remain available to screen readers. Narrow screens stack the
 figure panels while preserving the two-column gallery. The large header uses a
 native SVG conversion of the original artwork, without a PDF viewer.
-The results figure and narrative placeholders remain available for paper content.
+The results figure and table use measured fixed-imagery, full-budget Alliance predictions.
 
 ## Figure data and imagery
 
@@ -31,7 +31,7 @@ points dim to 4% opacity. The selected hierarchy is displayed in larger, bold te
 includes the 152 surveys without group labels, projected into the original paper
 map frame. Only surveys without valid coordinates would lack map points. An explicit unclassified hierarchy preserves
 missing labels. The corrected hierarchy has exactly one path for each of the
-359 alliances. The results retains its older aggregate data and controls.
+359 alliances. The results use the same current benchmark as the overview.
 
 This standalone repository contains only the website and deployment workflows.
 Research data remain in the sibling `../vegbench_test/` checkout. The builder reads
@@ -62,8 +62,7 @@ The map stores SVG display positions, without survey IDs or raw coordinate field
 `verification.json` records input/preview checksums, coverage, map exclusions and
 rendering settings. Private reproducibility details (selected survey IDs and tile
 checksums) go to ignored `figure-selections.local.json`, outside published `dist/`.
-The overview publishes individual survey locations as requested; the older
-results bundle still contains only coarse geographic aggregates.
+The overview publishes individual survey locations as requested; measured results publish only aggregate scores and support counts.
 
 ## Build and validate
 
@@ -153,23 +152,45 @@ open `http://localhost:8000`. Verify hover, keyboard, touch, and narrow layouts.
 
 Code/design: MIT. Benchmark data and result tables: CC BY-NC 4.0.
 
-## Hierarchical results design preview
+## Measured Alliance results
 
-The results figure is a light-mode matrix with model columns and expandable
-vegetation rows, from formation class through alliance. It supports Accuracy/F1,
-expand/collapse all, vegetation search, and model checkboxes (at least one column
-must remain selected). Sticky headers and a sticky hierarchy column keep the
-matrix readable when scrolling on small screens. The original measured-results
-table remains below it with its independent controls.
+The hierarchy figure and table use completed `fixed_all_years`, 100% budget
+Alliance runs from the sibling research checkout: 321 runs, 107 model/input/method
+configurations, and three seeds per configuration. Both offer AA (9,885 surveys)
+and stratified (4,578 surveys) cohorts; selecting a cohort updates both views.
+The default table and figure use 32 linear-probe/supervised-image configurations.
+The table also offers MLP, random forest, and nearest-neighbor results.
 
-**The matrix currently uses illustrative values, not paper results.** Its real
-hierarchy comes from the overview figure. Badges and a footnote identify the
-synthetic scores; they are never substituted into the measured results table.
+The figure rolls Alliance predictions up to the displayed hierarchy rank. Its
+**Accuracy** is recall for that vegetation class (correct / ground-truth support),
+and **F1** includes false positives from other classes. Values are seed means;
+score tooltips and accessible labels include support and sample standard
+deviation. Classes with no test support show a dash; measured zeros remain zero.
+Missing parent annotations are excluded at the corresponding rank. These are
+rollups from Alliance predictions, not separately trained coarse-rank models.
+The table shows exact Alliance accuracy, balanced accuracy (mean recall over
+training-covered test classes), and hierarchical accuracy (the research
+AA score divided by five), with sample standard deviations across seeds.
 
-`dist/data/results-preview.json` is a separate bundle with `models`, hierarchy
-`nodes`, and `values[nodeId][modelId]` containing `accuracy` and `f1` in 0–1 units.
-Missing scores render as a dash. Real node-level evaluation exports can replace
-this bundle later; overall aggregate scores cannot supply per-node values.
-Regenerate the deterministic design fixture with
-`python3 website/build_results_preview.py`, then test with
-`node website/results-tree.test.mjs`. This command never reads prediction outputs.
+Published bundles are `dist/data/results.json` (table),
+`dist/data/results-preview.json` (measured hierarchy; historical filename), and
+`dist/data/results-verification.json` (source checksums and numerical checks).
+The older `benchmark.json` remains only as legacy map/taxonomy data and is not
+loaded by the results UI. No research paths or individual predictions are exported.
+
+Rebuild with the research environment, from `vegbench_test/`:
+
+```bash
+uv run ../vegbench_website_draft/website/build_results_preview.py
+uv run python -m unittest discover -s ../vegbench_website_draft/website -p test_build_results_preview.py -v
+node --test ../vegbench_website_draft/website/results-tree.test.mjs ../vegbench_website_draft/website/explorer.test.mjs
+python3 ../vegbench_website_draft/website/check_site.py
+```
+
+The builder validates suite/benchmark identity, exact full-budget training IDs,
+training and test labels, test cohort membership, class vocabularies, hierarchy
+compatibility, and complete three-seed coverage before writing bundles. For every
+default run/cohort it independently reconciles per-alliance recall and F1 with the
+shared aggregate evaluator. `--research-root` and `--output-dir` support other
+checkouts and temporary validation exports. It never trains models or changes
+research inputs. All site validation works from the bundled assets alone.
