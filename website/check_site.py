@@ -46,7 +46,9 @@ def check():
     assert preview['schema_version'] == 1 and preview['models'] and preview['nodes']
     assert preview['score_kind'] == data['score_kind'] == 'measured'
     assert preview['paper_snapshot'] == data['paper_snapshot']
-    assert data['ranks'] == ['alliance']
+    assert data['ranks'] == ['formation_class', 'formation_subclass', 'formation', 'division', 'macrogroup', 'group', 'alliance']
+    assert preview['prediction_kind'] == data['paper_snapshot']['prediction_kind'] == 'direct'
+    assert all(node['target'] == data['ranks'][node['depth']] for node in preview['nodes'])
     assert all(row['budget'] == 100 and row['seed_count'] == 3 for row in data['results'])
     from hashlib import sha256
     assert preview['hierarchy_sha256'] == sha256((DIST / 'data/figure/figure.json').read_bytes()).hexdigest()

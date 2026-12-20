@@ -83,7 +83,7 @@ vegbench embeddings \
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Paper Results</h2>
-      <p>Alliance classification with fixed imagery and the full training budget. Scores average three seeds. Explore per-vegetation recall and F1 above the aggregate results table.</p>
+      <p>Vegetation classification with fixed imagery and the full training budget, using models trained separately at each hierarchy level. Scores average three seeds. Explore per-vegetation recall and F1 above the aggregate results table.</p>
       <figure class="paper-figure" data-paper-figure="results">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
       </figure>
@@ -93,7 +93,7 @@ vegbench embeddings \
         <button type="button" data-cohort="strat" aria-pressed="false">Stratified</button>
       </div>
       <div class="results-controls">
-        <label>Rank<select id="result-rank" disabled></select></label>
+        <label>Rank<select id="result-rank"></select></label>
         <label>Sort by<select id="result-metric"><option value="accuracy">Accuracy</option><option value="balanced_accuracy">Balanced accuracy</option><option value="hierarchical_accuracy">Hierarchical accuracy</option></select></label>
         <label>Search models<input id="model-search" type="search" placeholder="Model or input source"></label>
       </div>

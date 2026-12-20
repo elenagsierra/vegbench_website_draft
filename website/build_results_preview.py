@@ -1,4 +1,4 @@
-"""Export measured fixed-imagery, full-budget Alliance results for the static site.
+"""Export measured fixed-imagery, full-budget hierarchy results for the static site.
 
 Run with the research environment from vegbench_test/:
   uv run ../vegbench_website_draft/website/build_results_preview.py
@@ -69,6 +69,17 @@ def class_scores(truth, predicted, labels):
     return result
 
 
+def rank_scores(truth, predicted, nodes):
+    """Score direct predictions against the class labels at one hierarchy rank."""
+    names = [node['name'] for node in nodes]
+    if len(set(names)) != len(names):
+        raise ValueError('Hierarchy contains ambiguous labels at the same rank')
+    if not set(truth) <= set(names) or not set(predicted) <= set(names):
+        raise ValueError('Direct prediction labels are missing from the displayed rank')
+    scores = class_scores(truth, predicted, names)
+    return {node['id']: scores[node['name']] for node in nodes}
+
+
 def build(research, output):
     sys.path.insert(0, str(research / 'reproducability/d_analyze_results'))
     from compute_metrics import HIERARCHY_COLUMNS, prediction_hierarchy_paths, aa_scores, classification_metrics
@@ -80,30 +91,29 @@ def build(research, output):
     if identity['benchmark_sha256'] != benchmark_hash:
         raise ValueError('Suite identity does not match the current benchmark')
     benchmark = pd.read_csv(benchmark_path, dtype={'SurveyID': str}, low_memory=False).set_index('SurveyID')
-    training = benchmark.loc[benchmark.split.eq('train'), 'Alliance']
-    test = benchmark.loc[benchmark.split.isin(COHORTS.values())]
+    targets = list(HIERARCHY_COLUMNS)[:7]
+    test_all = benchmark.loc[benchmark.split.isin(COHORTS.values())]
     paths = prediction_hierarchy_paths(benchmark.reset_index())
     figure_path = HERE / 'dist/data/figure/figure.json'
     figure = json.loads(figure_path.read_text())
-    nodes = [{key: node[key] for key in ('id', 'parent', 'name', 'depth', 'count', 'color')} for node in figure['nodes']]
+    nodes = [{**{key: node[key] for key in ('id', 'parent', 'name', 'depth', 'count', 'color')},
+              'target': targets[node['depth']]} for node in figure['nodes']]
     leaf_paths = {node['name']: node['path'] for node in figure['nodes'] if node['depth'] == 6}
     if set(leaf_paths) != set(benchmark.Alliance.dropna()):
         raise ValueError('Overview hierarchy and benchmark alliances differ')
     for alliance, path in paths['alliance'].items():
         if any(value is not None and value != leaf_paths[alliance][depth] for depth, value in enumerate(path)):
             raise ValueError('Overview hierarchy differs from the evaluation hierarchy')
-    prefix_ids = {tuple(node['path']): node['id'] for node in figure['nodes']}
-    node_by_alliance = [{name: prefix_ids[tuple(path[:depth + 1])] for name, path in leaf_paths.items()}
-                        for depth in range(7)]
     runs = []
     for marker in sorted((suite / 'fixed_all_years').rglob('selection.json')):
         config = json.loads(marker.with_name('config.json').read_text())
-        if config['target'] == 'alliance' and float(config['budget']) == 1:
+        if (config['target'] in targets and float(config['budget']) == 1
+                and (config['target'] == 'alliance' or config.get('probe', 'image') in ('linear', 'image'))):
             if config['data_variant'] != 'fixed' or config.get('inference_only'):
                 raise ValueError('Unexpected training or imagery configuration')
             runs.append((marker.parent, config))
     if not runs:
-        raise ValueError('No completed full-budget Alliance runs')
+        raise ValueError('No completed full-budget hierarchy runs')
     grouped = defaultdict(list)
     tree_seeds = {cohort: defaultdict(lambda: defaultdict(list)) for cohort in COHORTS}
     models = {}
@@ -116,6 +126,10 @@ def build(research, output):
             configured_benchmark = research / configured_benchmark
         if configured_benchmark.resolve() != benchmark_path.resolve():
             raise ValueError(f'{run}: unexpected benchmark')
+        target = config['target']
+        column = HIERARCHY_COLUMNS[target]
+        training = benchmark.loc[benchmark.split.eq('train') & benchmark[column].notna(), column]
+        test = test_all.loc[test_all[column].notna()]
         train = pd.read_csv(run / 'train_ids.csv', dtype=str, keep_default_na=False)
         if train.survey_point_id.duplicated().any() or set(train.survey_point_id) != set(training.index):
             raise ValueError(f'{run}: full-budget training IDs differ from benchmark')
@@ -132,14 +146,14 @@ def build(research, output):
         if predicted.survey_point_id.duplicated().any() or set(predicted.survey_point_id) != set(test.index):
             raise ValueError(f'{run}: test prediction IDs differ from benchmark')
         predicted = predicted.set_index('survey_point_id').loc[test.index]
-        if not predicted.true_label.eq(test.Alliance).all() or not predicted.split.eq(test.split).all():
+        if not predicted.true_label.eq(test[column]).all() or not predicted.split.eq(test.split).all():
             raise ValueError(f'{run}: prediction truth or cohort differs from benchmark')
         if not predicted.predicted_label.isin(class_names).all():
             raise ValueError(f'{run}: predicted labels outside class vocabulary')
         model = config.get('embedding_model', config.get('model'))
         model = {'ViT-L/16': 'ViT-Large'}.get(model, model)
         source, probe, seed = config['source'], config.get('probe', 'image'), int(config['seed'])
-        key = (model, source, probe)
+        key = (model, source, probe, target)
         model_id = f'{model}:{source}'
         for cohort, split in COHORTS.items():
             frame = predicted.loc[predicted.split.eq(split)].copy()
@@ -148,10 +162,10 @@ def build(research, output):
             y_true = frame.true_label.map(class_ids).to_numpy(int)
             y_pred = frame.predicted_label.map(class_ids).to_numpy(int)
             metrics = classification_metrics(y_true, y_pred, len(class_names), training_labels=train_ids)
-            for column in HIERARCHY_COLUMNS.values():
-                frame[column] = test.loc[frame.index, column]
+            for hierarchy_column in HIERARCHY_COLUMNS.values():
+                frame[hierarchy_column] = test.loc[frame.index, hierarchy_column]
             metrics['balanced_accuracy'] = metrics['recall_macro']
-            metrics['hierarchical_accuracy'] = float(aa_scores(frame, paths).mean() / 5)
+            metrics['hierarchical_accuracy'] = float(aa_scores(frame, paths).mean() / 5) if target == 'alliance' else None
             grouped[(*key, cohort)].append(dict(seed=seed, n=len(frame), total=total, **{m: metrics[m] for m in METRICS}))
             if probe in ('linear', 'image'):
                 display = NAMES.get(model, model.replace('_', ' '))
@@ -159,41 +173,36 @@ def build(research, output):
                     display += f' · {SENSORS[source]}'
                 models[model_id] = dict(id=model_id, name=display, family=family(model, source),
                                         model=model, source=source, probe=probe)
-                for depth, column in enumerate(list(HIERARCHY_COLUMNS.values())[:7]):
-                    # Missing parent annotations have no score at that rank.
-                    rank_frame = frame.loc[frame[column].notna()]
-                    truth = rank_frame.true_label.map(node_by_alliance[depth])
-                    prediction = rank_frame.predicted_label.map(node_by_alliance[depth])
-                    labels = [node['id'] for node in nodes if node['depth'] == depth]
-                    scores = class_scores(truth, prediction, labels)
-                    for node_id, score in scores.items():
-                        tree_seeds[cohort][node_id][model_id].append(score)
-                    if depth == 6:
-                        supported = [score for score in scores.values() if score['n']]
-                        exact = sum(score['accuracy'] * score['n'] for score in supported) / len(frame)
-                        balanced = np.mean([score['accuracy'] for score in supported])
-                        macro_f1 = np.mean([score['f1'] for score in supported])
-                        for left, right in [(exact, metrics['accuracy']), (balanced, metrics['balanced_accuracy']), (macro_f1, metrics['f1_macro'])]:
-                            difference = abs(left - right)
-                            max_difference = max(max_difference, difference)
-                            if difference > 1e-12:
-                                raise ValueError('Per-alliance scores disagree with aggregate evaluator')
-                            checks += 1
+                depth = targets.index(target)
+                rank_nodes = [node for node in nodes if node['depth'] == depth]
+                scores = rank_scores(frame.true_label, frame.predicted_label, rank_nodes)
+                for node_id, score in scores.items():
+                    tree_seeds[cohort][node_id][model_id].append(score)
+                supported = [score for score in scores.values() if score['n']]
+                exact = sum(score['accuracy'] * score['n'] for score in supported) / len(frame)
+                balanced = np.mean([score['accuracy'] for score in supported])
+                macro_f1 = np.mean([score['f1'] for score in supported])
+                for left, right in [(exact, metrics['accuracy']), (balanced, metrics['balanced_accuracy']), (macro_f1, metrics['f1_macro'])]:
+                    difference = abs(left - right)
+                    max_difference = max(max_difference, difference)
+                    if difference > 1e-12:
+                        raise ValueError('Per-class scores disagree with aggregate evaluator')
+                    checks += 1
         sources[str(run.relative_to(suite))] = {name: digest(run / name) for name in
                                               ('config.json', 'selection.json', 'classes.csv', 'train_ids.csv', 'test_predictions.csv')}
         if (index + 1) % 30 == 0:
             print(f'Validated {index + 1}/{len(runs)} runs', flush=True)
     rows = []
-    for (model, source, probe, cohort), values in sorted(grouped.items()):
+    for (model, source, probe, target, cohort), values in sorted(grouped.items()):
         if sorted(row['seed'] for row in values) != [0, 1, 2] or len({row['n'] for row in values}) != 1:
             raise ValueError('Every configuration must have three seeds with identical support')
         row = dict(model=model, source=source, group=family(model, source), probe=probe,
-                   target='alliance', budget=100, test_type=cohort, n=values[0]['n'],
+                   target=target, budget=100, test_type=cohort, n=values[0]['n'],
                    total=values[0]['total'], seeds=[0, 1, 2], seed_count=3)
         for metric in METRICS:
             scores = [value[metric] for value in values]
-            row[metric] = float(np.mean(scores))
-            row[f'{metric}_std'] = float(np.std(scores, ddof=1))
+            row[metric] = float(np.mean(scores)) if scores[0] is not None else None
+            row[f'{metric}_std'] = float(np.std(scores, ddof=1)) if scores[0] is not None else None
         rows.append(row)
     tree = {}
     for cohort, by_node in tree_seeds.items():
@@ -211,27 +220,28 @@ def build(research, output):
                     score[f'{metric}_std'] = float(np.std(scores, ddof=1)) if score['n'] else None
                 tree[cohort]['values'][node['id']][model_id] = score
     snapshot_hash = hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()
-    snapshot = dict(id=f'fixed-all-years-alliance-budget100-{snapshot_hash[:12]}', runs=len(runs),
-                    training_regime='fixed_all_years', data_variant='fixed', target='alliance', budget=100,
+    snapshot = dict(id=f'fixed-all-years-hierarchy-budget100-{snapshot_hash[:12]}', runs=len(runs),
+                    training_regime='fixed_all_years', data_variant='fixed', targets=targets, prediction_kind='direct', budget=100,
                     seeds=[0, 1, 2], benchmark_sha256=benchmark_hash,
-                    eligibility='Ground-truth Alliance occurs in the saved full-budget training labels.',
+                    eligibility='Ground-truth class at each target rank occurs in the saved full-budget training labels.',
                     source_digest=snapshot_hash)
     split_counts = {split: int(count) for split, count in benchmark.split.value_counts().items()}
     split_counts['test_acc'] = split_counts.pop('test_aa')
     results = dict(schema_version=1, score_kind='measured', paper_snapshot=snapshot,
-                   dataset=dict(samples=len(benchmark), split_counts=split_counts), ranks=['alliance'], results=rows)
+                   dataset=dict(samples=len(benchmark), split_counts=split_counts), ranks=targets, results=rows)
     preferred = DEFAULT_MODELS
     ordered_models = sorted(models.values(), key=lambda m: (preferred.index(m['id']) if m['id'] in preferred else len(preferred), m['family'], m['name']))
-    hierarchy = dict(schema_version=1, score_kind='measured', paper_snapshot=snapshot,
-                     description='Full-budget fixed-imagery Alliance predictions; coarser ranks are hierarchy rollups. '
+    hierarchy = dict(schema_version=1, score_kind='measured', prediction_kind='direct', paper_snapshot=snapshot,
+                     description='Full-budget fixed-imagery models trained separately at each hierarchy rank. '
                                  'Accuracy is per-class recall; F1 is one-vs-rest. Means over three seeds; '
-                                 'no ground-truth support is missing. Missing parent annotations are excluded at that rank.',
+                                 'classes without test support show a dash. Missing annotations are excluded at the corresponding rank.',
                      hierarchy_sha256=digest(figure_path), ranks=figure['ranks'], models=ordered_models,
                      default_models=DEFAULT_MODELS, nodes=nodes, cohorts=tree)
     verification = dict(status='validated_predictions', benchmark_hash_matches_suite=True,
                         benchmark_sha256=benchmark_hash, runs=len(runs), summary_rows=len(rows),
                         figure_models=len(models), hierarchy_nodes=len(nodes),
                         point_summary_checks=checks, point_summary_max_absolute_difference=max_difference,
+                        runs_by_target={target: sum(config['target'] == target for _, config in runs) for target in targets},
                         sources=sources, evaluator_sha256=digest(research / 'reproducability/d_analyze_results/compute_metrics.py'))
     # Validate everything before replacing the published bundles.
     output.mkdir(parents=True, exist_ok=True)

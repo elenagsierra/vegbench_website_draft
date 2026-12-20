@@ -29,7 +29,7 @@ export function filterTaxonomy(taxonomy,{rank='alliance',parent=null,query=''}={
   return taxonomy.filter(label=>label.rank===rank&&(!parent||label.parent_id===parent)&&(!q||label.name.toLowerCase().includes(q)))
     .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
 }
-export function resultsCsv(rows,snapshot='fixed-all-years-alliance-budget100'){
+export function resultsCsv(rows,snapshot='fixed-all-years-hierarchy-budget100'){
   const fields=['snapshot','test_type','target','budget','model','source','group','probe','n','seed_count','accuracy','accuracy_std','balanced_accuracy','balanced_accuracy_std','hierarchical_accuracy','hierarchical_accuracy_std','f1_macro','f1_macro_std'];
   function quote(value){let s=value===null||value===undefined?'':String(value);if(/^[=+@-]/.test(s))s=`'${s}`;return `"${s.replaceAll('"','""')}"`;}
   return [fields.map(quote).join(','),...rows.map(row=>fields.map(key=>quote(key==='snapshot'?snapshot:row[key])).join(','))].join('\r\n')+'\r\n';

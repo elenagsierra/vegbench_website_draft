@@ -20,7 +20,7 @@ card has an expandable full hierarchy above the images; acquisition dates appear
 on image hover and remain available to screen readers. Narrow screens stack the
 figure panels while preserving the two-column gallery. The large header uses a
 native SVG conversion of the original artwork, without a PDF viewer.
-The results figure and table use measured fixed-imagery, full-budget Alliance predictions.
+The results figure and table use measured fixed-imagery, full-budget predictions from models trained separately at each hierarchy rank.
 
 ## Figure data and imagery
 
@@ -152,33 +152,39 @@ open `http://localhost:8000`. Verify hover, keyboard, touch, and narrow layouts.
 
 Code/design: MIT. Benchmark data and result tables: CC BY-NC 4.0.
 
-## Measured Alliance results
+## Measured hierarchy results
 
 The hierarchy figure and table use completed `fixed_all_years`, 100% budget
-Alliance runs from the sibling research checkout: 321 runs, 107 model/input/method
-configurations, and three seeds per configuration. Both offer AA (9,885 surveys)
-and stratified (4,578 surveys) cohorts; selecting a cohort updates both views.
+runs from the sibling research checkout: 897 runs and three seeds per
+model/input/method/rank configuration. Each of the seven displayed ranks has
+32 linear-probe/supervised-image configurations; Alliance additionally has
+75 configurations using the other probe methods. Both offer AA and stratified
+cohorts; selecting a cohort updates both views. The complete partitions contain
+9,885 and 4,578 surveys respectively; eligible support varies by rank.
 The figure offers 32 linear-probe/supervised-image configurations. Its seven default
 columns are AlphaEarth, DINOv3-Sat · NAIP, OlmoEarth v1.3, TESSERA,
 DINOv3 · NAIP, ResNet-50 · NAIP, and ViT-Large · NAIP, in that order.
-The aggregate table defaults to all 32 configurations.
-The table also offers MLP, random forest, and nearest-neighbor results.
+The aggregate table defaults to all 32 Alliance configurations and offers all
+seven ranks. Alliance also offers MLP, random forest, and nearest-neighbor results.
 
 The figure hides the unclassified formation-class branch. Full-row tints lighten
 from formation class to alliance; numbered rank labels, indentation, and stronger
 top-level separators reinforce the hierarchy without changing the score colors.
 All underlying scores remain in the data bundle and aggregate metrics.
 
-The figure rolls Alliance predictions up to the displayed hierarchy rank. Its
+Each figure row uses predictions from the model trained directly at that row's
+rank: formation class, formation subclass, formation, division, macrogroup, group,
+or alliance. Coarse-rank predictions are never inferred from Alliance predictions.
 **Accuracy** is recall for that vegetation class (correct / ground-truth support),
 and **F1** includes false positives from other classes. Values are seed means;
 score tooltips and accessible labels include support and sample standard
 deviation. Classes with no test support show a dash; measured zeros remain zero.
 Missing parent annotations are excluded at the corresponding rank. These are
-rollups from Alliance predictions, not separately trained coarse-rank models.
-The table shows exact Alliance accuracy, balanced accuracy (mean recall over
-training-covered test classes), and hierarchical accuracy (the research
-AA score divided by five), with sample standard deviations across seeds.
+direct evaluations with each rank's own labeled, training-covered test cohort.
+The table shows exact accuracy and balanced accuracy (mean recall over
+training-covered test classes) at every rank, and hierarchical accuracy (the
+research AA score divided by five) for Alliance, with sample standard deviations
+across seeds.
 
 Published bundles are `dist/data/results.json` (table),
 `dist/data/results-preview.json` (measured hierarchy; historical filename), and
@@ -198,7 +204,8 @@ python3 ../vegbench_website_draft/website/check_site.py
 The builder validates suite/benchmark identity, exact full-budget training IDs,
 training and test labels, test cohort membership, class vocabularies, hierarchy
 compatibility, and complete three-seed coverage before writing bundles. For every
-default run/cohort it independently reconciles per-alliance recall and F1 with the
-shared aggregate evaluator. `--research-root` and `--output-dir` support other
-checkouts and temporary validation exports. It never trains models or changes
+linear/image run, rank, and cohort it independently reconciles per-class recall
+and F1 with the shared aggregate evaluator. Publication requires complete
+three-seed coverage at every displayed rank/model/input, with no rollup fallback.
+`--research-root` and `--output-dir` support other checkouts and temporary validation exports. It never trains models or changes
 research inputs. All site validation works from the bundled assets alone.

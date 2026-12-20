@@ -120,6 +120,14 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.match(await page.locator('#result-context').innerText(),/4,578 eligible \/ 4,578/);
       await page.locator('[data-cohort=acc]').click();
       assert.equal(await tree.locator('[data-tree-cohort=acc]').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('#result-rank').isEnabled(),true);
+      assert.equal(await page.locator('#result-rank option').count(),7);
+      await page.locator('#result-rank').selectOption('formation_class');
+      assert.equal(await page.locator('#results-body tr').count(),32);
+      assert.match(await page.locator('#result-context').innerText(),/Formation class.*9,875 eligible \/ 9,885/);
+      assert.equal(await page.locator('#results-body tr:first-child td:nth-child(5)').innerText(),'—');
+      await page.locator('#result-rank').selectOption('alliance');
+      assert.match(await tree.locator('.tree-subtitle').innerText(),/trained directly/);
       await tree.getByRole('searchbox').fill('Abies concolor');
       assert.ok(await tree.locator('tbody').innerText().then(text=>text.includes('Abies concolor')));
       await tree.getByRole('searchbox').fill('xyz unmatched');assert.equal(await tree.locator('tbody tr').count(),0);

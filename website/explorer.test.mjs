@@ -24,13 +24,15 @@ test('default results keeps one cohort and rank and has 32 unique combinations',
 test('stratified cohort retains its own eligibility',()=>{
   const rows=selectResults(results.results,{cohort:'strat'});assert.equal(rows.length,32);assert.ok(rows.every(row=>row.n===4578));
 });
-test('only refreshed Alliance full-budget results are offered; method and family filters combine',()=>{
-  assert.deepEqual(results.ranks,['alliance']);
-  assert.equal(results.results.length,214);
-  assert.ok(results.results.every(row=>row.target==='alliance'&&row.budget===100&&row.seed_count===3));
+test('all seven direct-model ranks are offered at full budget; filters combine',()=>{
+  assert.deepEqual(results.ranks,['formation_class','formation_subclass','formation','division','macrogroup','group','alliance']);
+  assert.equal(results.results.length,598);
+  assert.ok(results.results.every(row=>results.ranks.includes(row.target)&&row.budget===100&&row.seed_count===3));
   const rows=selectResults(results.results,{probe:'random_forest',group:'Time Series GeoFMs',query:'olmo'});
   assert.equal(rows.length,1);assert.equal(rows[0].model,'olmoearth_v1_3');
   assert.equal(selectResults(results.results,{rank:'association'}).length,0);
+  assert.equal(selectResults(results.results,{rank:'formation_class'}).length,32);
+  assert.equal(selectResults(results.results,{rank:'group',metric:'hierarchical_accuracy'}).length,0);
   assert.equal(selectResults(results.results,{budget:20}).length,0);
 });
 test('metric sorting and ascending direction are explicit',()=>{

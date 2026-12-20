@@ -16,13 +16,14 @@ test('measured hierarchy has bounded scores, support and three seeds in both coh
     }
   }
 });
-test('per-alliance recall and F1 reproduce the measured table with the same snapshot',()=>{
+test('each rank uses direct model scores and reproduces its aggregate table',()=>{
   const table=JSON.parse(readFileSync(new URL('./dist/data/results.json',import.meta.url)));
   assert.equal(table.paper_snapshot.id,data.paper_snapshot.id);
-  for(const cohort of ['acc','strat'])for(const model of data.models){
-    const row=table.results.find(row=>row.test_type===cohort&&row.model===model.model&&row.source===model.source&&row.probe===model.probe);
+  assert.equal(data.prediction_kind,'direct');
+  for(const cohort of ['acc','strat'])for(const model of data.models)for(const target of table.ranks){
+    const row=table.results.find(row=>row.test_type===cohort&&row.model===model.model&&row.source===model.source&&row.probe===model.probe&&row.target===target);
     assert.ok(row);
-    const cells=data.nodes.filter(node=>node.depth===6).map(node=>data.cohorts[cohort].values[node.id][model.id]).filter(cell=>cell.n>0);
+    const cells=data.nodes.filter(node=>node.target===target).map(node=>data.cohorts[cohort].values[node.id][model.id]).filter(cell=>cell.n>0);
     assert.equal(cells.reduce((sum,cell)=>sum+cell.n,0),row.n);
     for(const [actual,expected] of [
       [cells.reduce((sum,cell)=>sum+cell.accuracy*cell.n,0)/row.n,row.accuracy],
