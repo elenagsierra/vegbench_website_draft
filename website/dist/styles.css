@@ -95,7 +95,7 @@ dd { margin: 0; }
 .citation-part h4 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; font-weight: 650; }
 .citation-part h5 { margin: 20px 0 10px; font-size: 16px; }
 .citation-part p { margin-bottom: 16px; }
-.citation-files { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.citation-files { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .citation-files li { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 0; }
 .citation-files p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .citation-format { color: var(--muted); font: 14px ui-monospace, SFMono-Regular, Consolas, monospace; margin-left: 4px; }

@@ -137,7 +137,6 @@ vegbench embeddings \
     <section id="data-citation" aria-labelledby="data-title">
       <h2 id="data-title">Data &amp; citation</h2>
       <div id="citations" class="citations" aria-labelledby="citations-title">
-        <h3 id="citations-title">Cite VegBench</h3>
         <p>When using VegBench, please cite the benchmark paper and credit the original data.</p>
 
         <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
@@ -146,6 +145,7 @@ vegbench embeddings \
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX <span class="citation-format">.bib</span></a></strong><p>Original BIOS vegetation data sources for your bibliography.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.txt" download>Reference list <span class="citation-format">.txt</span></a></strong><p>A plain-text bibliography to read and review.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.ris" download>Reference manager <span class="citation-format">.ris</span></a></strong><p>Data source references to import into your citation library.</p></div></li>
+            <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.tex" download>LaTeX citation <span class="citation-format">.tex</span></a></strong><p>A citation sentence covering all BIOS vegetation data sources.</p></div></li>
           </ul>
         </article>
 
@@ -168,7 +168,7 @@ vegbench embeddings \
 
         <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
           <h4 id="citation-tools-title">Using LaTeX</h4>
-          <p>Add the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> to your project and cite the data sources you use. The template below shows one dataset citation; add the relevant citation keys from the bibliography and cite the benchmark paper separately.</p>
+          <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and <a href="./ref/cdfw_bios_vegetation_datasets.tex" download>LaTeX citation sentence</a> into the same folder in your project. The sentence cites all BIOS vegetation data sources. Cite the benchmark paper separately.</p>
           <details class="citation-example">
             <summary>LaTeX setup template</summary>
             <pre><code>\documentclass{article}
@@ -177,8 +177,7 @@ vegbench embeddings \
 
 \begin{document}
 
-% Example data source; replace with the sources you use:
-\citep{cdfw_ds484}
+\input{cdfw_bios_vegetation_datasets.tex}
 
 \bibliographystyle{unsrtnat}
 \bibliography{cdfw_bios_vegetation_datasets}
