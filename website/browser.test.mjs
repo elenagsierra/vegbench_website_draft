@@ -7,7 +7,6 @@ import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,extname} from 'node:path';
 import {layoutSegments} from './dist/figure-model.mjs';
-import {classifiedHierarchy} from './dist/results-tree-model.mjs';
 const moduleName=process.env.VEG_BENCH_PLAYWRIGHT;
 let chromium;
 try{({chromium}=await import(moduleName?pathToFileURL(moduleName).href:'playwright'));}catch{}
@@ -40,6 +39,8 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.equal(await page.locator('.ring-key, .ring-direction').count(),0);
       assert.deepEqual(await page.locator('.level-guide textPath').allTextContents(),data.ranks);
       assert.equal(await page.locator('.level-guide-ring.is-active').count(),0);
+      const hasAggregate=await page.locator('#results-body').count()>0;
+      if(hasAggregate){
       assert.equal(await page.locator('#results-body tr').count(),32);
       assert.deepEqual(await page.locator('table:has(#results-body) thead th').allTextContents(),['Model','Model family','Accuracy ↕','Balanced ↕','Hierarchical ↕','Method']);
       assert.equal(await page.locator('#results-body .source-name').count(),0);
@@ -47,6 +48,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.ok(await page.locator('#results-body tr:first-child td:nth-child(2)').innerText());
       assert.ok(await page.locator('#results-body tr:first-child td:last-child .method-label').innerText());
       assert.ok((await page.locator('#results-body tr').first().boundingBox()).height<45);
+      }
       assert.equal(await page.locator('iframe.banner').count(),0);
       await page.locator('.brand-logo').evaluate(image=>image.decode());
       assert.equal(await page.locator('.brand-heading').textContent(),'VegBench');
@@ -91,14 +93,16 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await page.screenshot({path:'/tmp/vegbench-header-layout.png'});
       const tree=page.locator('#hierarchy-results');
       await tree.locator('.tree-score').first().waitFor();
-      assert.match(await tree.locator('.tree-preview-badge').innerText(),/Measured results/);
+      assert.equal(await tree.locator('.tree-preview-badge, .tree-heading, .tree-preview-note, .tree-actions').count(),0);
       assert.equal(await tree.locator('thead th').count(),8);
       assert.deepEqual(await tree.locator('.tree-model-name').allTextContents(),[
         'AlphaEarth','DINOv3-Sat · NAIP','OlmoEarth v1.3','TESSERA','DINOv3 · NAIP','ResNet-50 · NAIP','ViT-Large · NAIP']);
       assert.equal(await tree.locator('tbody').innerText().then(text=>text.includes('Unclassified formation class')),false);
       const initialRows=await tree.locator('tbody tr').count();
-      await tree.getByRole('button',{name:'Expand all',exact:true}).click();
-      assert.equal(await tree.locator('tbody tr').count(),classifiedHierarchy(data.nodes).length);
+      for(let depth=0;depth<6;depth++){
+        const toggle=tree.locator(`tr[data-depth="${depth}"] button[aria-expanded=false]`).first();
+        if(await toggle.count())await toggle.click();
+      }
       const rankStyles=await tree.locator('tbody').evaluate(body=>Array.from({length:7},(_,depth)=>{
         const row=body.querySelector(`tr[data-depth="${depth}"]`);
         return {label:row.querySelector('.tree-node-rank').textContent,
@@ -109,13 +113,15 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
         assert.equal(rank.label,`${depth+1}${data.ranks[depth]}`);
         assert.equal(new Set(rank.backgrounds).size,1);
       });
-      await tree.getByRole('button',{name:'Collapse all',exact:true}).click();
-      const rootRows=await tree.locator('tbody tr').count();assert.ok(rootRows<initialRows);
+      const expandedRows=await tree.locator('tbody tr').count();
+      await tree.locator('[data-toggle-node]').first().click();
+      const rootRows=await tree.locator('tbody tr').count();assert.ok(rootRows<expandedRows);
       await tree.locator('[data-toggle-node]').first().click();assert.ok(await tree.locator('tbody tr').count()>rootRows);
       const before=await tree.locator('.tree-score').allTextContents();
       await tree.getByRole('button',{name:'F1 score',exact:true}).click();
       assert.notDeepEqual(await tree.locator('.tree-score').allTextContents(),before);
       await tree.getByRole('button',{name:'Stratified',exact:true}).click();
+      if(hasAggregate){
       assert.equal(await page.locator('[data-cohort=strat]').getAttribute('aria-pressed'),'true');
       assert.match(await page.locator('#result-context').innerText(),/4,578 eligible \/ 4,578/);
       await page.locator('[data-cohort=acc]').click();
@@ -127,7 +133,10 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.match(await page.locator('#result-context').innerText(),/Formation class.*9,875 eligible \/ 9,885/);
       assert.equal(await page.locator('#results-body tr:first-child td:nth-child(5)').innerText(),'—');
       await page.locator('#result-rank').selectOption('alliance');
-      assert.match(await tree.locator('.tree-subtitle').innerText(),/trained directly/);
+      }else{
+        assert.equal(await tree.locator('[data-tree-cohort=strat]').getAttribute('aria-pressed'),'true');
+        await tree.getByRole('button',{name:'Accuracy assessment',exact:true}).click();
+      }
       await tree.getByRole('searchbox').fill('Abies concolor');
       assert.ok(await tree.locator('tbody').innerText().then(text=>text.includes('Abies concolor')));
       await tree.getByRole('searchbox').fill('xyz unmatched');assert.equal(await tree.locator('tbody tr').count(),0);

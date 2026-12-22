@@ -153,7 +153,7 @@ async function boot(){
 initializeQuickstart();
 initializeFigure($('vegetation-figure'));
 initializeResultsTree($('hierarchy-results'));
-boot().catch(error=>{
+if($('results-body'))boot().catch(error=>{
   $('load-error').hidden=false;
   $('load-error').textContent='Results could not be loaded. Please reload the page.';
   $('result-context').textContent='Results unavailable.';

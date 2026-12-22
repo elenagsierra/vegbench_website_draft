@@ -13,11 +13,6 @@ export function renderResultsTree(container,data){
   const nodes=classifiedHierarchy(data.nodes),{children}=treeIndex(nodes),expanded=new Set();
   const first=(children.get(null)||[])[0];if(first)expanded.add(first.id);
   const selected=new Set(data.default_models);let metric='accuracy',query='',cohort=document.documentElement.dataset.resultsCohort||'acc';
-  const heading=text('div','tree-heading'),titles=text('div'),title=text('h3',null,'Explore results by vegetation');
-  const preview=text('span','tree-preview-badge',data.score_kind==='illustrative'?'Design preview · illustrative scores':'Measured results');
-  titles.append(preview,title,text('p','tree-subtitle','Fixed imagery · 100% training budget · Each level uses a model trained directly at that rank.'));
-  const actions=text('div','tree-actions'),expand=text('button','tree-action','Expand all'),collapse=text('button','tree-action','Collapse all');
-  expand.type=collapse.type='button';actions.append(expand,collapse);heading.append(titles,actions);
   const toolbar=text('div','tree-toolbar'),metrics=text('div','tree-metrics');metrics.setAttribute('role','group');metrics.setAttribute('aria-label','Hierarchy score metric');
   const metricButtons=new Map();for(const [id,label] of [['accuracy','Accuracy'],['f1','F1 score']]){
     const button=text('button',null,label);button.type='button';button.dataset.treeMetric=id;
@@ -47,10 +42,7 @@ export function renderResultsTree(container,data){
   const empty=text('p','tree-empty','No matching vegetation. Try another name.');empty.hidden=true;
   const foot=text('div','tree-foot'),status=text('span','tree-status');status.setAttribute('aria-live','polite');
   const legend=text('div','tree-legend');legend.setAttribute('aria-label','Score colors range from 0 to 100 percent');legend.append(text('span',null,'0%'),text('span','tree-color-ramp'),text('span',null,'100%'));foot.append(status,legend);
-  const note=text('p','tree-preview-note',data.description+' Hover over a score for test support and seed standard deviation.');
-  container.replaceChildren(heading,toolbar,wrap,empty,foot,note);
-  expand.addEventListener('click',()=>{for(const [id,list] of children)if(id&&list.length)expanded.add(id);render();});
-  collapse.addEventListener('click',()=>{expanded.clear();query='';search.value='';render();});
+  container.replaceChildren(toolbar,wrap,empty,foot);
   search.addEventListener('input',()=>{query=search.value;render();});
   function render(focusId){
     const models=data.models.filter(model=>selected.has(model.id)),rows=visibleTree(nodes,expanded,query);
