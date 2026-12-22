@@ -261,8 +261,7 @@ button.tree-node-name:hover { color: var(--accent); }
 .tree-table tbody tr:hover > th, .tree-table tbody tr:hover > td { background: color-mix(in srgb, var(--rank-bg) 86%, #c8d8ca); }
 .tree-score { display: block; padding: 9px 8px; min-width: 75px; border-radius: 5px; text-align: center; font-size: 14px; font-weight: 500; color: #000; font-variant-numeric: tabular-nums; }
 .tree-score-dark { color: white; }
-.tree-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0 10px; }
-.tree-status { font-size: 10px; color: var(--muted); }
+.tree-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin: 14px 0 10px; }
 .tree-legend { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
 .tree-color-ramp { display: inline-block; width: 150px; height: 9px; border-radius: 3px; background: linear-gradient(90deg,#f1cbbd,#e4edcf,#226546); }
 .tree-empty { font-size: 13px; padding: 25px; text-align: center; color: var(--muted); }

@@ -40,8 +40,8 @@ export function renderResultsTree(container,data){
   const table=text('table','tree-table'),caption=text('caption','sr-only','Models as columns and vegetation hierarchy as expandable rows. Scores are percentages.'),head=text('thead'),body=text('tbody');
   table.append(caption,head,body);wrap.append(table);
   const empty=text('p','tree-empty','No matching vegetation. Try another name.');empty.hidden=true;
-  const foot=text('div','tree-foot'),status=text('span','tree-status');status.setAttribute('aria-live','polite');
-  const legend=text('div','tree-legend');legend.setAttribute('aria-label','Score colors range from 0 to 100 percent');legend.append(text('span',null,'0%'),text('span','tree-color-ramp'),text('span',null,'100%'));foot.append(status,legend);
+  const foot=text('div','tree-foot');
+  const legend=text('div','tree-legend');legend.setAttribute('aria-label','Score colors range from 0 to 100 percent');legend.append(text('span',null,'0%'),text('span','tree-color-ramp'),text('span',null,'100%'));foot.append(legend);
   container.replaceChildren(toolbar,wrap,empty,foot);
   search.addEventListener('input',()=>{query=search.value;render();});
   function render(focusId){
@@ -79,7 +79,7 @@ export function renderResultsTree(container,data){
       }
       body.append(row);
     }
-    empty.hidden=rows.length>0;status.textContent=`${cohort==='acc'?'AA':'Stratified'} · ${rows.length} visible rows · ${models.length} models`;
+    empty.hidden=rows.length>0;
     if(focusId)body.querySelector(`[data-toggle-node="${focusId}"]`)?.focus({preventScroll:true});
   }
   render();
