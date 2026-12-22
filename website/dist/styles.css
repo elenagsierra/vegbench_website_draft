@@ -33,10 +33,15 @@ p { margin: 0 0 22px; }
 .overview h1, .subtitle, .authors, .resource-links { text-align: center; }
 .subtitle { font-size: 21px; margin-bottom: 10px; }
 .authors { font-size: 14px; margin-bottom: 23px; }
-.resource-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 49px; }
+.tiny { font-size: 11px; line-height: 1.4; margin: 3px 0; }
+.licenses { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 4px 0 36px; }
+.licenses > div { display: flex; align-items: baseline; gap: 5px; }
+.licenses dt { font-weight: 400; }
+.resource-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 14px 0 6px; }
 .resource-link, a[href^="https://"], a[download] { display: inline-block; border: 1px solid var(--accent); border-radius: 0; padding: 5px 12px; background: var(--accent); color: white; font-size: 13px; }
 .resource-link:hover, a[href^="https://"]:hover, a[download]:hover { text-decoration: underline; }
 a[download] .citation-format { color: inherit; }
+.tiny a { font-size: inherit; padding: 0 4px; }
 .pending { color: var(--muted); background: white; }
 .paper-figure { margin: 27px 0 0; }
 .results-headline { margin: 0 0 32px; }
@@ -130,7 +135,6 @@ footer a { color: var(--muted); }
   h1 { font-size: 49px; letter-spacing: -1.8px; }
   h2 { font-size: 24px; }
   .subtitle { font-size: 17px; }
-  .resource-links { margin-bottom: 35px; }
   .resource-link { padding: 7px 12px; font-size: 11px; }
   .figure-placeholder { min-height: 180px; aspect-ratio: auto; }
   .results-controls { grid-template-columns: 1fr 1fr; gap: 11px; }
