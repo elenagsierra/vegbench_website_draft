@@ -1,0 +1,217 @@
+AECOM. 2025. Vegetation - Upper Santa Ana River Wash - SBVWCD [ds3212]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3200_3299/ds3212.zip (accessed 2026-12-13).
+
+AECOM. 2026. Vegetation - Western San Diego [ds2964]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2964.zip (accessed 2026-12-13).
+
+Aerial Information Systems. 2022. Vegetation - Springtown Alkali Sink [ds2965]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2965.zip (accessed 2026-12-13).
+
+Aerial Information Systems. 2024. Vegetation - Marin Municipal Water District (MMWD) - 2016 [ds3130]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3130.zip (accessed 2026-12-13).
+
+Aerial Information Systems. 2025. Vegetation - Modoc Lassen Applegate Eagle Lake [ds2858]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2858.zip (accessed 2026-12-13).
+
+Aerial Information Systems. 2025. Vegetation - Orange County - 2022 [ds3214]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3200_3299/ds3214.zip (accessed 2026-12-13).
+
+Aerial Information Systems. 2025. Vegetation - Northern Sierra Nevada Foothills [ds566]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/500_599/ds566.zip (accessed 2026-12-13).
+
+Aerial Information Systems (AIS). 2025. Vegetation - Lassen Foothills [ds564]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/500_599/ds564.zip (accessed 2026-12-13).
+
+Aerial Information Systems Inc. 2006. Vegetation - Gabilan Ranch - 2006 [ds614]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/600_699/ds614.zip (accessed 2026-12-13).
+
+Aerial Information Systems Inc. 2007. Vegetation - San Benito River - 2007 [ds616]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/600_699/ds616.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2024. Delta Vegetation and Land Use - 2011 [ds292]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/200_299/ds292.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2024. Vegetation - Sequoia and Kings Canyon National Parks Vegetation Mapping Project [ds984]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds984.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2026. Vegetation - Southern Sierra Nevada Foothills [ds3073]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3000_3099/ds3073.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2026. Vegetation - Garcia River Forest [ds722]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds722.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2017. Peninsular Bighorn Sheep Habitat Vegetation Map [ds2660]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2600_2699/ds2660.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc. 2024. Vegetation - Santa Susanas [ds3131]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3131.zip (accessed 2026-12-13).
+
+Aerial Information systems, Inc. 2026. Vegetation - Yosemite [ds200]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/200_299/ds200.zip (accessed 2026-12-13).
+
+Aerial Information Systems, Inc; California Native Plant Society; Vollmar Natural Lands Consulting. 2024. Vegetation - Molok Luyuk (Walker Ridge) [ds3159]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3159.zip (accessed 2026-12-13).
+
+Aerial Information Systems, PINN, NatureServe, California Native Plant Society; USGS/CSS/Core Science Analytics and Synthesis. 2009. Vegetation - Pinnacles National Monument [ds947]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds947.zip (accessed 2026-12-13).
+
+California Department of Fish and Game. 2014. Vegetation - Suisun Marsh - 2009 [ds711]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds711.zip (accessed 2026-12-13).
+
+California Department of Fish and Game (DFW), Aerial Information Systems (AIS), California Native Plant Society (CNPS). 2005. Vegetation - Western Riverside County - 2005 [ds170]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds170.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2007. Vegetation - Pine Creek and Fitzhugh Creek Wildlife Areas [ds484]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/400_499/ds484.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2014. Vegetation - Fish Slough [ds985]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds985.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2015. Vegetation - Western Riverside County Update - 2012 [ds1196]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1100_1199/ds1196.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2018. Vegetation - Mendocino Cypress and Related Vegetation [ds2805]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2805.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2021. Vegetation - Slinkard and Little Antelope Wildlife Area [ds2940]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2940.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2021. Vegetation - Canada de los Osos Ecological Reserve [ds2943]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2943.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2021. Vegetation - Carnegie SVRA [ds2946]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2946.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2024. Vegetation - Suisun Marsh - 1999 [ds160]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds160.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2024. Vegetation - Suisun Marsh - 2021 [ds3187]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3187.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2024. Vegetation - Liberty Island - 2012 [ds821]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/800_899/ds821.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2025. Vegetation - Los Penasquitos Lagoon [ds3034]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3000_3099/ds3034.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife. 2026. Vegetation - Anza-Borrego Desert State Park [ds165]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds165.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife (CDFW). 2014. Vegetation - Suisun Marsh - 2000 [ds161]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds161.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife (CDFW). 2014. Vegetation - Suisun Marsh - 2003 [ds162]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds162.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife (CDFW). 2014. Vegetation - Suisun Marsh - 2006 [ds500]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/500_599/ds500.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife (CDFW). 2026. Vegetation - Canada de San Vicente - San Diego County [ds770]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds770.zip (accessed 2026-12-13).
+
+California Department of Fish and Wildlife (CDFW); California Native Plant Society (CNPS). 2006. Vegetation - Clear Creek Monocline Ridge [ds995]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds995.zip (accessed 2026-12-13).
+
+California Deptartment of Fish and Wildlife. 2014. Vegetation Map - Johnson Valley - CDFW [ds1019]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1000_1099/ds1019.zip (accessed 2026-12-13).
+
+California Native Plant Society. 2024. Vegetation - Hubbard Hill Unit [ds3123]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3123.zip (accessed 2026-12-13).
+
+California Native Plant Society. 2024. Vegetation - Ciervo Panoche Northwest [ds3126]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3126.zip (accessed 2026-12-13).
+
+California Native Plant Society. 2024. Vegetation - McKenzie Preserve [ds703]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds703.zip (accessed 2026-12-13).
+
+California Native Plant Society Vegetation Program. 2011. Vegetation - Eastman and Hensley Lakes [ds1057]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1000_1099/ds1057.zip (accessed 2026-12-13).
+
+California State University Monterey Bay. 2021. Vegetation - Garrapata State Park [ds2945]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2945.zip (accessed 2026-12-13).
+
+California State University, Chico, Geographical Information Center. 2015. Vegetation - Proposed Tehachapi Pass High Speed Rail Corridor [ds1328]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1300_1399/ds1328.zip (accessed 2026-12-13).
+
+California State University, Chico, Geographical Information Center. 2016. Vegetation - Great Valley Ecoregion - 2018 [ds2632]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2600_2699/ds2632.zip (accessed 2026-12-13).
+
+CDFW Vegetation Classification and Mapping Program. 2020. Vegetation - Napa County Update 2016 [ds2899]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2899.zip (accessed 2026-12-13).
+
+CNPS. 2026. Vegetation - Death Valley National Park [ds3305]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3300_3399/ds3305.zip (accessed 2026-12-13).
+
+Debbie Johnson, Aerial Information Systems, Inc., General Manager. 2024. Vegetation - Mojave Desert for DRECP - Final [ds735]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds735.zip (accessed 2026-12-13).
+
+Geographic Information Center. 2026. Vegetation - Doyle-Loyalton Area [ds3089]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3000_3099/ds3089.zip (accessed 2026-12-13).
+
+Geographical Information Center. 2021. Vegetation - Modoc Plateau: Devil's Garden, Adin Mountains, Jess Valley [ds2910]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2910.zip (accessed 2026-12-13).
+
+Geographical Information Center. 2025. Vegetation - Modoc Plateau - Shinn, Likely, and Snowstorm Mountain Areas - 2020 [ds2877]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2877.zip (accessed 2026-12-13).
+
+Geographical Information Center (GIC). 2024. Vegetation - Suisun Marsh - 2018 [ds2963]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2963.zip (accessed 2026-12-13).
+
+Geographical Information Center (GIC). 2025. Vegetation - California State Parks of the Central Coast [ds3193]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3193.zip (accessed 2026-12-13).
+
+GreenInfo Network. 2026. Vegetation - Ballona Wetlands [ds2966]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2966.zip (accessed 2026-12-13).
+
+HDR, Inc. 2012. Vegetation - Point Mugu [ds1500]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1500_1599/ds1500.zip (accessed 2026-12-13).
+
+HDR, Inc. 2014. Vegetation - San Nicolas Island [ds1501]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1500_1599/ds1501.zip (accessed 2026-12-13).
+
+Humboldt State University Sponsored Programs Foundation. 2025. Vegetation - Whiskeytown National Recreation Area Vegetation Mapping Project [ds986]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds986.zip (accessed 2026-12-13).
+
+Jason Schwenkler, Geographical Information Center, Director. 2025. Vegetation - Delta Vegetation and Land Use Update - 2016 [ds2855]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2855.zip (accessed 2026-12-13).
+
+Jonathan Dunn, AECOM. 2021. Vegetation - Fallbrook Naval Weapons Station [ds2958]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2958.zip (accessed 2026-12-13).
+
+Jones and Stokes Associates, Inc. 1992. Vegetation - Orange County - 1992 [ds1395]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1300_1399/ds1395.zip (accessed 2026-12-13).
+
+Joshua Tree National Park; Aerial Information Systems. 2010. Vegetation - Joshua Tree National Park - 2012 [ds730]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds730.zip (accessed 2026-12-13).
+
+Julie Evens. 2025. Vegetation - Point Arena-Stornetta Unit, 2019 [ds2856]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2856.zip (accessed 2026-12-13).
+
+Kathryn Thomas. 2002. Vegetation - Central Mojave Desert [ds166]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds166.zip (accessed 2026-12-13).
+
+Kellie A. Uyeda. 2022. Vegetation - San Clemente Island [ds2962]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2962.zip (accessed 2026-12-13).
+
+Marin County Open Space District; Aerial Information Systems. 2013. Vegetation - Marin County Open Space District [ds957]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds957.zip (accessed 2026-12-13).
+
+Marin Municipal Water District (MMWD); Aerial Information Systems (AIS); California Native Plant Society (CNPS). 2014. Vegetation - Marin Municipal Water District (MMWD) [ds996]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds996.zip (accessed 2026-12-13).
+
+MIG|TRA Environmental Sciences, Inc. 2021. Vegetation - Pismo State Beach and Oceano Dunes SVRA [ds2944]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2944.zip (accessed 2026-12-13).
+
+National Park Service Staff. 2024. Vegetation - Lassen Volcanic National Park [ds2959]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2959.zip (accessed 2026-12-13).
+
+National Park Service/Inventory and Monitoring Division/Vegetation Inventory Program. 2025. Vegetation - Manzanar National Historic Site [ds3129]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3129.zip (accessed 2026-12-13).
+
+Nature Reserve of Orange County. 2015. Vegetation - Orange County - 2012 [ds1336]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1300_1399/ds1336.zip (accessed 2026-12-13).
+
+North State Planning and Development Center. 2024. Vegetation - Central Valley Flood Protection Area Update - 2016 [ds2890]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2890.zip (accessed 2026-12-13).
+
+North State Planning and Development Center. 2024. Vegetation - Lower Feather River Update - 2018 [ds2891]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2891.zip (accessed 2026-12-13).
+
+North State Planning and Development Collective, Geographical Information Center. 2024. Vegetation - Suisun Marsh - 2024 [ds3221]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3200_3299/ds3221.zip (accessed 2026-12-13).
+
+Palos Verdes Peninsula Land Conservancy. 2011. Vegetation - Palos Verdes NCCP Preserve [ds939]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds939.zip (accessed 2026-12-13).
+
+Peninsula Open Space Trust; Mid-Peninsula Open Space District; Aerial Information Systems. 2014. Vegetation - Mid Peninsula Open Space [ds997]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds997.zip (accessed 2026-12-13).
+
+Point Reyes National Seashore. 2003. Vegetation - Point Reyes [ds169]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds169.zip (accessed 2026-12-13).
+
+Santa Lucia Conservancy; Aerial Information Systems, Inc. 2021. Vegetation - Santa Lucia Preserve [ds2924]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2924.zip (accessed 2026-12-13).
+
+School of Natural Resources and the Environment; Herbarium at the University of California, Riverside. 2026. Vegetation - Chocolate Mountain Aerial Gunnery Range [ds3124]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3124.zip (accessed 2026-12-13).
+
+Sonoma County Agricultural Preservation & Open Space District. 2017. Vegetation - Sonoma County [ds2691]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2600_2699/ds2691.zip (accessed 2026-12-13).
+
+Southern Oregon University. 2025. Vegetation - Lava Beds National Monument - 2019 [ds2859]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2859.zip (accessed 2026-12-13).
+
+Stillwater Sciences. 2016. Vegetation - Cow Creek - 2013 [ds1345]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1300_1399/ds1345.zip (accessed 2026-12-13).
+
+Stillwater Sciences. 2016. Vegetation - Mill Creek - 2013 [ds1346]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1300_1399/ds1346.zip (accessed 2026-12-13).
+
+Stillwater Sciences. 2024. Vegetation - Santa Clara River Update - 2016 [ds2961]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2961.zip (accessed 2026-12-13).
+
+Stillwater Sciences; URS Corporation. 2007. Vegetation - Lower Santa Clara River [ds983]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds983.zip (accessed 2026-12-13).
+
+Sundaran, Gillespie, WRA, Inc. 2024. Vegetation - Gaviota Coast Dangermond Preserve [ds2957]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2957.zip (accessed 2026-12-13).
+
+The Nature Conservancy. 2007. Vegetation - Santa Cruz Island - 2007 [ds563]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/500_599/ds563.zip (accessed 2026-12-13).
+
+The Nature Conservancy. 2008. Vegetation - Salinas River - 2008 [ds615]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/600_699/ds615.zip (accessed 2026-12-13).
+
+Tukman Geospatial. 2023. Vegetation - Marin County [ds2960]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2960.zip (accessed 2026-12-13).
+
+Tukman Geospatial & Aerial Information Systems. 2024. Vegetation - San Mateo County [ds3021]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3000_3099/ds3021.zip (accessed 2026-12-13).
+
+Tukman Geospatial & Aerial Information Systems. 2024. Vegetation - Santa Clara and Santa Cruz Counties [ds3116]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3116.zip (accessed 2026-12-13).
+
+Tukman Geospatial LLC. 2026. Vegetation - Auburn State Recreation Area [ds2956]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2956.zip (accessed 2026-12-13).
+
+Tukman Geospatial; Aerial Information Systems, Inc. 2026. Vegetation - Northern California Coast [ds3196]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3100_3199/ds3196.zip (accessed 2026-12-13).
+
+Tukman Geospatial; California Native Plant Society. 2025. Vegetation - Alameda Contra Costa [ds3206]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3200_3299/ds3206.zip (accessed 2026-12-13).
+
+University of California, Riverside. 2016. Vegetation - Dos Palmas, Coachella Valley [ds2926]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2926.zip (accessed 2026-12-13).
+
+University of California, Riverside. 2017. Vegetation - Desert Tortoise Linkage, Coachella Valley MSHCP [ds2927]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2927.zip (accessed 2026-12-13).
+
+University of California, Riverside. 2017. Vegetation - Sand to Snow Habitat Conservation Area [ds2936]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2936.zip (accessed 2026-12-13).
+
+University of California, Riverside. 2020. Vegetation - Coachella Valley Floor [ds2898]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2898.zip (accessed 2026-12-13).
+
+University of California, Riverside. 2021. Vegetation - Coachella Valley Stormwater Channel and Delta Conservation Area [ds2913]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2900_2999/ds2913.zip (accessed 2026-12-13).
+
+USGS/CSS/Core Science Analytics and Synthesis; National Park Service. 2009. Vegetation - John Muir National Historic Site [ds958]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/900_999/ds958.zip (accessed 2026-12-13).
+
+VegCAMP Program Lead. 2025. Vegetation - Tijuana River [ds3033]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3000_3099/ds3033.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program (VegCAMP). 2012. Vegetation - Oak Grove - San Diego County - 2011 [ds712]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/700_799/ds712.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program (VegCAMP), California Department of Fish and Wildlife. 2005. Vegetation - San Felipe Valley [ds172]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/100_199/ds172.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program (VegCAMP), California Department of Fish and Wildlife (CDFW). 2015. Vegetation – Carrizo Plain National Monument, Ecological Reserve and Adjacent Elk Range [ds1094]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1000_1099/ds1094.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program (VegCAMP), California Department of Fish and Wildlife (CDFW). 2015. Vegetation - North Carrizo Plain Mitigation Lands [ds1095]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1000_1099/ds1095.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program, California Department of Fish and Wildlife. 2014. Vegetation - Suisun Marsh - 2012 [ds1029]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/1000_1099/ds1029.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program, California Department of Fish and Wildlife. 2019. Vegetation - Knoxville Wildlife Area [ds2812]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2812.zip (accessed 2026-12-13).
+
+Vegetation Classification and Mapping Program, California Department of Fish and Wildlife. n.d.. Vegetation - Suisun Marsh - 2015 [ds2676]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2600_2699/ds2676.zip (accessed 2026-12-13).
+
+Wildlife and Habitat Data Analysis Branch, California Department of Fish and Wildlife; Aerial Information Systems, Redlands, CA; Information Center for the Environment, University of California, Davis. 2004. Vegetation - Napa County and Blue Ridge Berryessa [ds201]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/200_299/ds201.zip (accessed 2026-12-13).

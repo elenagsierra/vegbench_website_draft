@@ -21,6 +21,11 @@ on image hover and remain available to screen readers. Narrow screens stack the
 figure panels while preserving the two-column gallery. The large header uses a
 native SVG conversion of the original artwork, without a PDF viewer.
 The results figure and table use measured fixed-imagery, full-budget predictions from models trained separately at each hierarchy rank.
+The results section opens with the supplied summary figure, using
+`dist/media/website_fig_land.svg` on desktop and `website_fig_vert.svg` at widths
+up to 700px. These vector previews were converted from the corresponding PDFs
+with PyMuPDF (`page.get_svg_image(text_as_path=True)`); regenerate them when
+replacing the PDFs. Both original PDFs are available to download below the figure.
 
 ## Figure data and imagery
 
@@ -100,18 +105,17 @@ bundled assets without running the research pipeline.
 
 ## Citations and acknowledgments
 
-The **Data & citation** section includes citation-file slots (BibTeX, RIS,
-plain text, and a LaTeX sentence), a benchmark paper reference slot, source-credit
+The **Data & citation** section includes citation downloads (BibTeX, RIS,
+and plain text), a benchmark paper reference slot, source-credit
 guidance, suggested wording, LaTeX/reference-manager instructions, and
 acknowledgments. It is readable without JavaScript and links directly at
 `#citations` and `#acknowledgments`.
 
-The bibliography is pending: format cards are informational **Coming soon**
-labels, with no download links or fabricated references. When references are
-finalized, add the files under `dist/`, replace the pending cards with relative
-download links, fill in the paper reference and BibTeX entry in `dist/index.html`,
-and replace the commented LaTeX filenames with the actual filenames. Review the
-source-credit guidance and suggested wording against the final bibliography.
+The download cards link to `dist/ref/cdfw_bios_vegetation_datasets.bib`, `.txt`,
+and `.ris`, which contain the original BIOS data source references. The LaTeX
+template uses the actual bibliography filename and an example dataset key;
+users should replace it with the sources they use. The benchmark paper reference
+and BibTeX entry still need to be finalized in `dist/index.html` separately.
 
 ## GitHub Pages
 

@@ -30,8 +30,8 @@
       <p class="authors placeholder">(your text here)</p>
       <div class="resource-links">
         <span class="resource-link href="">Paper: (your text here)</span>
-        <a class="resource-link" href="" target="_blank" rel="noopener">Code ↗</a>
-        <a class="resource-link" href="#data-citation">Data</a>
+        <a class="resource-link" href="https://github.com/elenagsierra/VegBench" target="_blank" rel="noopener">Code ↗</a>
+        <a class="resource-link" href="https://huggingface.co/datasets/elenagsierra/VegBench" target="_blank" rel="noopener">Data ↗</a>
       </div>
       <h2 id="overview-title">Benchmark overview</h2>
       <figure class="paper-figure" data-paper-figure="overview">
@@ -48,8 +48,8 @@
       <p></p>
       <div class="code-block">
         <div class="code-heading"><span>Install</span><button type="button" data-copy-target="install-code">Copy</button></div>
-        <pre><code id="install-code">git clone https://github.com/elenagsierra/VegBench_test.git
-cd VegBench_test
+        <pre><code id="install-code">git clone https://github.com/elenagsierra/VegBench.git
+cd VegBench
 python3 -m pip install .</code></pre>
       </div>
       <div class="quickstart-tabs" role="tablist" aria-label="Model output format">
@@ -78,11 +78,18 @@ vegbench embeddings \
   --model-name my_encoder --output-root outputs/my_encoder</code></pre>
         </div>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench_test/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol ↗</a>
+      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol ↗</a>
     </section>
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Paper Results</h2>
+      <figure class="results-headline">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./media/website_fig_vert.svg" width="614" height="978">
+          <img src="./media/website_fig_land.svg" width="1228" height="496" alt="Vegetation classification accuracy across hierarchy levels and hierarchical accuracy by model family. Expert maps achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs.">
+        </picture>
+        <figcaption>Download the results figure: <a href="./media/website_fig_land.pdf" download>Landscape PDF</a> · <a href="./media/website_fig_vert.pdf" download>Portrait PDF</a></figcaption>
+      </figure>
       <p>Vegetation classification with fixed imagery and the full training budget, using models trained separately at each hierarchy level. Scores average three seeds. Explore per-vegetation recall and F1 above the aggregate results table.</p>
       <figure class="paper-figure" data-paper-figure="results">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
@@ -128,7 +135,7 @@ vegbench embeddings \
       <!-- EDIT: dataset access, attribution and citation information. -->
       <p class="placeholder">(your text here)</p>
       <dl class="data-links">
-        <div><dt>Benchmark CSV</dt><dd><a href="">research-v1 CSV ↗</a></dd></div>
+        <div><dt>Benchmark dataset</dt><dd><a href="https://huggingface.co/datasets/elenagsierra/VegBench" target="_blank" rel="noopener">VegBench on Hugging Face ↗</a></dd></div>
         <div><dt>Licenses</dt><dd><a href="">Code: MIT ↗</a> · <a href="">Data: CC BY-NC 4.0 ↗</a></dd></div>
       </dl>
       <div id="citations" class="citations" aria-labelledby="citations-title">
@@ -137,12 +144,10 @@ vegbench embeddings \
 
         <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
           <h4 id="citation-files-title">Citation files</h4>
-          <!-- EDIT: replace each pending format with a relative download link when the final files are available. -->
           <ul class="citation-files">
-            <li><div><strong>BibTeX <span class="citation-format">.bib</span></strong><p>Benchmark paper and original data sources.</p></div></li>
-            <li><div><strong>Reference list <span class="citation-format">.txt</span></strong><p>A plain-text bibliography to read and review.</p></div></li>
-            <li><div><strong>LaTeX citation <span class="citation-format">.tex</span></strong><p>A citation sentence to use with the BibTeX file.</p></div></li>
-            <li><div><strong>Reference manager <span class="citation-format">.ris</span></strong><p>References to import into your citation library.</p></div></li>
+            <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX <span class="citation-format">.bib</span></a></strong><p>Original BIOS vegetation data sources for your bibliography.</p></div></li>
+            <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.txt" download>Reference list <span class="citation-format">.txt</span></a></strong><p>A plain-text bibliography to read and review.</p></div></li>
+            <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.ris" download>Reference manager <span class="citation-format">.ris</span></a></strong><p>Data source references to import into your citation library.</p></div></li>
           </ul>
         </article>
 
@@ -165,7 +170,7 @@ vegbench embeddings \
 
         <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
           <h4 id="citation-tools-title">Using LaTeX</h4>
-          <p>Add the BibTeX bibliography and LaTeX citation sentence to your project. Insert the sentence where you first describe using VegBench, and include the references in your bibliography.</p>
+          <p>Add the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> to your project and cite the data sources you use. The template below shows one dataset citation; add the relevant citation keys from the bibliography and cite the benchmark paper separately.</p>
           <details class="citation-example">
             <summary>LaTeX setup template</summary>
             <pre><code>\documentclass{article}
@@ -174,18 +179,17 @@ vegbench embeddings \
 
 \begin{document}
 
-% Insert the supplied citation sentence here:
-% \input{FINAL-CITATION-FILENAME}
+% Example data source; replace with the sources you use:
+\citep{cdfw_ds484}
 
 \bibliographystyle{unsrtnat}
-% Add the supplied bibliography (omit the .bib extension):
-% \bibliography{FINAL-BIBLIOGRAPHY-FILENAME}
+\bibliography{cdfw_bios_vegetation_datasets}
 
 \end{document}</code></pre>
           </details>
           <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography and retain your preferred citation style.</p>
           <h4>Using a reference manager</h4>
-          <p>Import the RIS file into your reference manager and insert citations for the benchmark paper and the VegCAMP sources. Use the plain-text reference list to review the entries.</p>
+          <p>Import the <a href="./ref/cdfw_bios_vegetation_datasets.ris" download>RIS file</a> into your reference manager and insert citations for the VegCAMP sources you use. Cite the benchmark paper separately. Use the <a href="./ref/cdfw_bios_vegetation_datasets.txt" download>plain-text reference list</a> to review the entries.</p>
         </article>
 
         <article id="acknowledgments" class="citation-part acknowledgments" aria-labelledby="acknowledgments-title">
@@ -195,6 +199,6 @@ vegbench embeddings \
       </div>
     </section>
   </main>
-  <footer><a href="#overview">VegBench</a> · <a href="">GitHub ↗</a></footer>
+  <footer><a href="#overview">VegBench</a> · <a href="https://github.com/elenagsierra/VegBench" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://huggingface.co/datasets/elenagsierra/VegBench" target="_blank" rel="noopener">Hugging Face ↗</a></footer>
 </body>
 </html>
