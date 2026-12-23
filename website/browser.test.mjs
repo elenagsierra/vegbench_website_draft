@@ -97,6 +97,11 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       const firstNode=await tree.locator('tbody tr').first().getAttribute('data-result-node');
       const firstModel=measured.models.find(model=>measured.default_models.includes(model.id));
       const firstEntry=measured.cohorts.acc.values[firstNode][firstModel.id];
+      assert.equal(await tree.locator('.tree-node-support').first().innerText(),` (n = ${firstEntry.n.toLocaleString()})`);
+      const splitButton=await tree.locator('[data-tree-cohort=acc]').boundingBox();
+      const metricButton=await tree.locator('[data-tree-metric=accuracy]').boundingBox();
+      assert.ok(Math.abs(splitButton.y-metricButton.y)<1);
+      assert.ok(Math.abs(splitButton.height-metricButton.height)<1);
       assert.equal(await tree.locator('.tree-score-std').first().innerText(),` ± ${(firstEntry.accuracy_std*100).toFixed(1)}`);
       assert.match(await tree.locator('.tree-seed-note').innerText(),/Mean ± sample SD over 3 seeds/);
       assert.equal(await tree.locator('.tree-score').filter({hasText:'NaN'}).count(),0);
@@ -129,6 +134,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       assert.notDeepEqual(await tree.locator('.tree-score').allTextContents(),before);
       assert.equal(await tree.locator('.tree-score-std').first().innerText(),` ± ${(firstEntry.f1_std*100).toFixed(1)}`);
       await tree.getByRole('button',{name:'Stratified',exact:true}).click();
+      assert.equal(await tree.locator('.tree-node-support').first().innerText(),` (n = ${measured.cohorts.strat.values[firstNode][firstModel.id].n.toLocaleString()})`);
       if(hasAggregate){
       assert.equal(await page.locator('[data-cohort=strat]').getAttribute('aria-pressed'),'true');
       assert.match(await page.locator('#result-context').innerText(),/4,578 eligible \/ 4,578/);

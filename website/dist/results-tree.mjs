@@ -64,7 +64,11 @@ export function renderResultsTree(container,data){
       const chevron=text('span','tree-chevron',node.hasChildren?(node.open?'▾':'▸'):'·');chevron.setAttribute('aria-hidden','true');
       const copy=text('span','tree-node-copy'),rank=text('span','tree-node-rank');
       rank.append(text('span','tree-rank-number',String(node.depth+1)),text('span',null,data.ranks[node.depth]));
-      copy.append(rank,text('span','tree-node-title',shortName(node)));
+      const support=data.cohorts[cohort].values[node.id][data.models[0].id].n;
+      const title=text('span','tree-node-title',shortName(node));
+      const count=text('span','tree-node-support',` (n = ${support.toLocaleString()})`);
+      count.title=`${support.toLocaleString()} test surveys in the selected split`;
+      title.append(count);copy.append(rank,title);
       name.append(chevron,copy);
       if(node.hasChildren){
         name.type='button';name.dataset.toggleNode=node.id;name.setAttribute('aria-expanded',String(node.open));name.setAttribute('aria-label',`${node.open?'Collapse':'Expand'} ${node.name}`);
