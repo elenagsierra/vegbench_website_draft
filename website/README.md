@@ -154,7 +154,7 @@ keyboard, touch, image loading, and mobile width, and save screenshots in `/tmp/
 Preview locally with `python3 -m http.server 8000 --directory website/dist`, then
 open `http://localhost:8000`. Verify hover, keyboard, touch, and narrow layouts.
 
-Code/design: MIT. Benchmark data and result tables: CC BY-NC 4.0.
+Code/design: MIT. Benchmark data and result tables: CC BY 4.0.
 
 ## Measured hierarchy results
 

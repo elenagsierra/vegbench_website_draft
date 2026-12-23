@@ -61,7 +61,8 @@ python3 -m pip install .</code></pre>
         <button id="embeddings-tab" type="button" role="tab" aria-selected="false" aria-controls="embeddings-panel" tabindex="-1">Frozen embeddings</button>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
-        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings. Test labels must not influence training, preprocessing, or model selection.</p>
+        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
+        <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</href>.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
           <pre><code id="predictions-code">vegbench evaluate --benchmark reproducibility/a_make_benchmark/ii_split/benchmark.csv \
@@ -78,7 +79,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
   --embeddings my_embeddings.npz</code></pre>
         </div>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol</a>
+      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">More inference details on GitHub</a>
     </section>
 
     <section id="results" aria-labelledby="results-title">
