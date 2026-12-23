@@ -93,6 +93,13 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       await page.screenshot({path:'/tmp/vegbench-header-layout.png'});
       const tree=page.locator('#hierarchy-results');
       await tree.locator('.tree-score').first().waitFor();
+      const measured=await page.evaluate(async()=>await(await fetch('./data/results-preview.json')).json());
+      const firstNode=await tree.locator('tbody tr').first().getAttribute('data-result-node');
+      const firstModel=measured.models.find(model=>measured.default_models.includes(model.id));
+      const firstEntry=measured.cohorts.acc.values[firstNode][firstModel.id];
+      assert.equal(await tree.locator('.tree-score-std').first().innerText(),` ± ${(firstEntry.accuracy_std*100).toFixed(1)}`);
+      assert.match(await tree.locator('.tree-seed-note').innerText(),/Mean ± sample SD over 3 seeds/);
+      assert.equal(await tree.locator('.tree-score').filter({hasText:'NaN'}).count(),0);
       assert.equal(await tree.locator('.tree-preview-badge, .tree-heading, .tree-preview-note, .tree-actions').count(),0);
       assert.equal(await tree.locator('thead th').count(),8);
       assert.deepEqual(await tree.locator('.tree-model-name').allTextContents(),[
@@ -120,6 +127,7 @@ test('linked figure works with pointer, keyboard, touch, mobile and repository p
       const before=await tree.locator('.tree-score').allTextContents();
       await tree.getByRole('button',{name:'F1 score',exact:true}).click();
       assert.notDeepEqual(await tree.locator('.tree-score').allTextContents(),before);
+      assert.equal(await tree.locator('.tree-score-std').first().innerText(),` ± ${(firstEntry.f1_std*100).toFixed(1)}`);
       await tree.getByRole('button',{name:'Stratified',exact:true}).click();
       if(hasAggregate){
       assert.equal(await page.locator('[data-cohort=strat]').getAttribute('aria-pressed'),'true');

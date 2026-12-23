@@ -35,7 +35,9 @@ export function renderResultsTree(container,data){
     cohorts.append(button);cohortButtons.set(id,button);
   }
   document.addEventListener('vegbench:cohort',event=>{cohort=event.detail;render();});
-  toolbar.append(cohorts,metrics,searchLabel,modelMenu);
+  const metricControls=text('div','tree-metric-controls');
+  metricControls.append(metrics,text('p','tree-seed-note','Mean ± sample SD over 3 seeds · %'));
+  toolbar.append(cohorts,metricControls,searchLabel,modelMenu);
   const wrap=text('div','tree-table-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Expandable vegetation results. Scroll for more rows and model columns.');
   const table=text('table','tree-table'),caption=text('caption','sr-only','Models as columns and vegetation hierarchy as expandable rows. Scores are percentages.'),head=text('thead'),body=text('tbody');
   table.append(caption,head,body);wrap.append(table);
@@ -71,7 +73,10 @@ export function renderResultsTree(container,data){
       line.append(name);label.append(line);row.append(label);
       for(const model of models){
         const entry=data.cohorts[cohort].values[node.id]?.[model.id],score=entry?.[metric]??null,cell=text('td'),chip=text('span','tree-score',score===null?'—':(score*100).toFixed(1));
-        if(score!==null){chip.style.backgroundColor=scoreColor(score);chip.classList.toggle('tree-score-dark',score>.9);}
+        if(score!==null){
+          chip.append(text('small','tree-score-std',` ± ${(entry[`${metric}_std`]*100).toFixed(1)}`));
+          chip.style.backgroundColor=scoreColor(score);chip.classList.toggle('tree-score-dark',score>.9);
+        }
         const detail=score===null?'No test surveys':`${(score*100).toFixed(1)}% ± ${(entry[`${metric}_std`]*100).toFixed(1)} · ${entry.n.toLocaleString()} test surveys · 3 seeds`;
         chip.title=`${model.name} · ${node.name} · ${cohort==='acc'?'AA':'Stratified'} · trained for ${data.ranks[node.depth]} · ${metric==='f1'?'F1 score':'Accuracy (recall)'} · ${detail}`;
         chip.tabIndex=0;chip.setAttribute('aria-label',chip.title);

@@ -226,7 +226,8 @@ footer a { color: var(--muted); }
 /* Expandable results matrix. Row tints indicate rank; score fills indicate performance. */
 .hierarchy-results { margin-bottom: 32px; }
 .tree-toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 18px; }
-.tree-metrics { display: inline-flex; gap: 3px; }
+.tree-metrics { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.tree-seed-note { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .tree-metrics button { padding: 7px 18px; border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .tree-metrics button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
 .tree-search { margin-left: auto; width: min(270px, 35%); }
@@ -264,6 +265,7 @@ button.tree-node-name:hover { color: var(--accent); }
 .tree-table td { padding: 5px 8px; border-bottom: 1px solid #f0f2ef; min-width: 125px; }
 .tree-table tbody tr:hover > th, .tree-table tbody tr:hover > td { background: color-mix(in srgb, var(--rank-bg) 86%, #c8d8ca); }
 .tree-score { display: block; padding: 9px 8px; min-width: 75px; border-radius: 5px; text-align: center; font-size: 14px; font-weight: 500; color: #000; font-variant-numeric: tabular-nums; }
+.tree-score-std { font-size: 10px; font-weight: 400; white-space: nowrap; }
 .tree-score-dark { color: white; }
 .tree-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin: 14px 0 10px; }
 .tree-legend { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
