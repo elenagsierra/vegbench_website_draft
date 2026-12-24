@@ -78,7 +78,7 @@ python3 -m pip install .</code></pre>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
         <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
-        <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</href>.</p>
+        <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <a href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</a>.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
           <pre><code id="predictions-code">vegbench evaluate --benchmark reproducibility/a_make_benchmark/ii_split/benchmark.csv \
