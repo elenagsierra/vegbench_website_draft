@@ -92,7 +92,7 @@ export function renderFigure(container,data){
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
   const galleryTitle=html('h3','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
   galleryPanel.append(galleryTitle,gallery,overflow);
-  container.replaceChildren(...[notice,selection,panels,intro,controls].filter(Boolean));
+  container.replaceChildren(...[notice,intro,selection,panels,controls].filter(Boolean));
   function drawMap(){
     const width=mapWrap.clientWidth||data.map.width,ratio=window.devicePixelRatio||1;
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(width*data.map.height/data.map.width*ratio);

@@ -1,0 +1,379 @@
+// Figure 5. Only the current examples are requested, even on a fast pointer sweep.
+const root = document.querySelector('#recall-figure');
+const dataURL = new URL('./data/recall/recall.json', import.meta.url);
+const percent = value => (100 * value).toFixed(1) + '%';
+const config = {
+  a: {title:'GeoFMs vs. NAIP models', label:'NAIP', axis:'Recall of top 3 NAIP models', initial:'Arthrocnemum subterminale'},
+  b: {title:'GeoFMs vs. expert maps', label:'Expert map', axis:'Expert map recall', initial:'Adenostoma sparsifolium'}
+};
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function button(cls, text) {
+  const node = el('button', cls, text);
+  node.type = 'button';
+  return node;
+}
+function svg(tag, attrs, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function scatter(key, rows, colors, select) {
+  const x = v => 62 + 330*v, y = v => 346 - 330*v;
+  const plot = svg('svg', {class:'rc-plot', viewBox:'0 0 414 400', tabindex:0, role:'group',
+    'aria-label':config[key].title + '. Use arrow keys to explore alliances, Enter to pin and Escape to reset.'});
+  for (let i = 0; i <= 5; i++) {
+    const v = i / 5, label = i*20 + '%';
+    plot.append(svg('path', {class:'rc-grid', d:`M${x(v)} 16V346 M62 ${y(v)}H392`}),
+      svg('text', {x:x(v), y:369, 'text-anchor':'middle'}, label),
+      svg('text', {x:48, y:y(v)+4, 'text-anchor':'end'}, label));
+  }
+  plot.append(svg('path', {class:'rc-equal', d:'M62 346L392 16'}),
+    svg('text', {class:'rc-axis', x:227, y:393, 'text-anchor':'middle'}, config[key].axis),
+    svg('text', {class:'rc-axis', transform:'translate(13 181) rotate(-90)', 'text-anchor':'middle'}, 'Annualized GeoFM recall'));
+  const bars = svg('g', {class:'rc-bars'}), dots = svg('g', {class:'rc-dots'});
+  const marks = rows.map(r => {
+    const cx = x(r.x), cy = y(r.y), color = colors[r.formation][1];
+    let d = `M${cx} ${y(r.yRange[0])}V${y(r.yRange[1])}`;
+    if (r.xRange) d += ` M${x(r.xRange[0])} ${cy}H${x(r.xRange[1])}`;
+    const bar = svg('path', {stroke:color, d});
+    const dot = svg('circle', {cx, cy, r:.78*Math.sqrt(9+1.6*Math.sqrt(r.points.length)), fill:color});
+    bars.append(bar);
+    dots.append(dot);
+    return {cx, cy, bar, dot};
+  });
+  const ring = svg('circle', {class:'rc-ring', r:9});
+  plot.append(bars, dots, ring);
+  let index;
+  function hit(event) {
+    const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    let nearest = -1, limit = event.pointerType === 'touch' ? 21 : 11;
+    marks.forEach(({cx, cy}, i) => {
+      const dist = Math.hypot(pt.x - cx, pt.y - cy);
+      // Prefer the paper example when several alliances have identical means.
+      if (dist < limit || (dist === limit && rows[i].name === 'Pinus attenuata')) {
+        nearest = i;
+        limit = dist;
+      }
+    });
+    return nearest;
+  }
+  plot.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const i = hit(event);
+    plot.style.cursor = i >= 0 ? 'pointer' : '';
+    if (i >= 0) select(i, 'preview');
+  });
+  plot.addEventListener('click', event => {
+    const i = hit(event);
+    if (i >= 0) select(i, 'pin');
+  });
+  plot.addEventListener('keydown', event => {
+    const step = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1}[event.key];
+    if (step) select((index + step + rows.length) % rows.length, 'browse');
+    else if (event.key === 'Enter' || event.key === ' ') select(index, 'pin');
+    else return;
+    event.preventDefault();
+  });
+  return {plot, update(i, dim) {
+    plot.classList.toggle('rc-dim', dim);
+    if (index === i) return;
+    if (index !== undefined) {
+      marks[index].bar.classList.remove('rc-current');
+      marks[index].dot.classList.remove('rc-current');
+    }
+    index = i;
+    const {cx, cy, dot, bar} = marks[i];
+    ring.setAttribute('cx', cx);
+    ring.setAttribute('cy', cy);
+    for (const mark of [bar, dot]) {
+      mark.classList.add('rc-current');
+      mark.parentNode.append(mark);
+    }
+  }};
+}
+
+function surveyMap(data) {
+  const panel = el('div','rc-center');
+  const map = el('div','rc-map'), boundary = el('img'), canvas = el('canvas');
+  boundary.src = new URL('./data/figure/california.svg', import.meta.url);
+  boundary.alt = '';
+  const [w, h] = data.size;
+  map.style.aspectRatio = w + '/' + h;
+  canvas.setAttribute('role','img');
+  const note = el('div','rc-map-note'), name = el('div','rc-focus-name');
+  map.append(boundary, canvas);
+  panel.append(el('h3',null,'California test surveys'), name, note, map);
+  let key, selection;
+  function draw() {
+    if (!map.clientWidth || !selection) return;
+    const ratio = window.devicePixelRatio || 1;
+    const width = map.clientWidth, height = width*h/w, scale = width/w;
+    canvas.width = Math.round(width*ratio);
+    canvas.height = Math.round(height*ratio);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    function points(r, active) {
+      ctx.fillStyle = data.formations[r.formation][1];
+      ctx.globalAlpha = active ? .98 : key ? .065 : .14;
+      const radius = active ? 2.8 : Math.max(.82, scale*1.5);
+      for (const [x,y] of r.points) {
+        ctx.beginPath();
+        ctx.arc(x*scale, y*scale, radius, 0, Math.PI*2);
+        if (active) { ctx.strokeStyle='white'; ctx.lineWidth=2; ctx.stroke(); }
+        ctx.fill();
+      }
+    }
+    for (const r of data[key || 'a']) points(r, false);
+    for (const [,r] of selection) points(r, true);
+    ctx.globalAlpha = 1;
+    // Leader lines separate sites that fall within a few pixels of each other.
+    const labels = [];
+    for (const [k,r] of selection) r.examples.forEach(({point}, i) => {
+      const [x,y] = point.map(v => v*scale);
+      const label = k.toUpperCase() + (r.examples.length > 1 ? i+1 : '');
+      let u, v;
+      for (const angle of [-.8, 2.35, -2.35, .8, 0, Math.PI, -Math.PI/2, Math.PI/2]) {
+        u = x + Math.cos(angle)*35;
+        v = y + Math.sin(angle)*35;
+        if (u>14 && u<width-14 && v>14 && v<height-14 &&
+            labels.every(p => Math.hypot(p.u-u,p.v-v)>28)) break;
+      }
+      labels.push({x,y,u,v,label});
+    });
+    for (const {x,y,u,v,label} of labels) {
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(u,v);
+      ctx.strokeStyle='white'; ctx.lineWidth=3.5; ctx.stroke();
+      ctx.strokeStyle='#173f2a'; ctx.lineWidth=1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+      ctx.strokeStyle='white'; ctx.lineWidth=4; ctx.stroke();
+      ctx.strokeStyle='#173f2a'; ctx.lineWidth=2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(u,v,12,0,Math.PI*2);
+      ctx.fillStyle='#133f26'; ctx.fill();
+      ctx.strokeStyle='white'; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillStyle='white'; ctx.font='bold 11px sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label,u,v+.5);
+    }
+  }
+  new ResizeObserver(draw).observe(map);
+  return {panel, update(active, selected) {
+    key = active;
+    selection = key ? [[key, selected[key]]] : Object.entries(selected);
+    name.textContent = key ? selected[key].name : '';
+    note.textContent = selection.map(([k,r]) => k.toUpperCase()+' · '+r.points.length+' surveys').join('　　 ');
+    canvas.setAttribute('aria-label', selection.map(([k,r]) =>
+      `Panel ${k.toUpperCase()}, ${r.name}, ${r.points.length} highlighted surveys, ${r.examples.length} pictured`).join('. '));
+    draw();
+  }};
+}
+
+function gallery(key, row, enlarge) {
+  const strip = el('div','rc-strip');
+  const labels = key === 'a' ? ['NAIP', 'February', 'June', 'October'] : ['NAIP','Expert map'];
+  if (key === 'a') strip.append(el('span','rc-source','135 m'), el('span','rc-series','Sentinel-2 · 2.24 km'));
+  row.examples.forEach(({tiles}, i) => {
+    const group = el('div','rc-set');
+    const site = 'B' + (row.examples.length > 1 ? i+1 : '');
+    if (key === 'b') {
+      const map = tiles[1];
+      const line = el('div','rc-source',site + (map.pure ? ' · Pure' : ' · Mixed'));
+      const status = el('span',map.correct ? 'rc-yes' : 'rc-no',map.correct ? 'Correct' : 'Incorrect');
+      status.title = 'Mapped as ' + map.mapped;
+      line.append(status);
+      group.append(line);
+    }
+    tiles.forEach((tile,j) => {
+      const cell = el('div','rc-cell');
+      const label = labels[j];
+      if (!tile) cell.append(el('span','rc-missing','Unavailable'));
+      else {
+        const isMap = tile.correct !== undefined;
+        const info = [key==='a' && j ? 'Sentinel-2' : '', label];
+        if (tile.paper) info.push('Figure 5');
+        if (isMap) info.push('Mapped as ' + tile.mapped);
+        if (tile.dates) {
+          const visible = tile.coverage > 0 && tile.coverage < .1 ? '<0.1' : tile.coverage;
+          info.push(tile.dates.join(' / '), visible + '% visible');
+        }
+        const description = info.filter(Boolean).join(' · ');
+        const thumb = button('rc-thumb');
+        if (tile.paper) thumb.classList.add('rc-paper');
+        if (tile.coverage === 0) thumb.classList.add('rc-masked');
+        thumb.title = description;
+        thumb.setAttribute('aria-label','Enlarge ' + row.name + ' · ' + description);
+        const img = el('img');
+        img.alt = description;
+        img.src = new URL(tile.file, dataURL);
+        img.addEventListener('error', () => thumb.replaceWith(el('span','rc-missing','Unavailable')));
+        thumb.append(img);
+        if (isMap) thumb.classList.add('rc-expert');
+        thumb.onclick = () => enlarge(row.name, description, thumb, tile);
+        cell.append(thumb);
+      }
+      const caption = el('div','rc-caption', label);
+      if (tile?.color) {
+        const swatch = el('i','rc-swatch');
+        swatch.style.background = tile.color;
+        swatch.title = row.name;
+        caption.prepend(swatch);
+      }
+      cell.append(caption);
+      group.append(cell);
+    });
+    strip.append(group);
+  });
+  return strip;
+}
+
+function render(data) {
+  const mobile = matchMedia('(max-width: 940px)');
+  const grid = el('div','rc-grid-layout');
+  const switches = el('div','rc-switches');
+  const map = surveyMap(data), panels = {}, selected = {};
+  const dialog = el('dialog','rc-dialog');
+  dialog.setAttribute('aria-label','Survey imagery');
+  function enlarge(name, description, thumb, tile) {
+    const close = button('rc-action','Close');
+    close.onclick = () => dialog.close();
+    const image = el('div',thumb.className);
+    image.append(thumb.firstChild.cloneNode());
+    const title = el('h3',null,name);
+    if (tile.color) {
+      const swatch = el('i','rc-swatch');
+      swatch.style.background = tile.color;
+      title.prepend(swatch);
+    }
+    dialog.replaceChildren(close, title, image, el('div',null,description+' · '+tile.meters+' m across'));
+    dialog.showModal();
+  }
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  const toolbar = el('div','rc-tools');
+  const unpin = button('rc-action','Unpin');
+  unpin.onclick = () => { pinned = false; update(); };
+  const reset = button('rc-action','Reset figure');
+  const hint = el('span','rc-hint');
+  toolbar.append(hint, unpin, reset);
+  let active, pinned;
+  function update() {
+    const focus = active || (mobile.matches ? 'a' : null);
+    for (const [key,p] of Object.entries(panels)) {
+      const row = selected[key];
+      p.node.hidden = mobile.matches && key !== focus;
+      p.toggle.setAttribute('aria-pressed', String(key === focus));
+      p.chart.update(data[key].indexOf(row), active === key);
+    }
+    unpin.hidden = !pinned;
+    hint.textContent = pinned ? (mobile.matches ? 'Selection pinned.' : 'Selection pinned. Click another point to change it.')
+      : mobile.matches ? 'Tap a point or choose an alliance. Tap an image to enlarge it.'
+      : 'Hover over a point to explore an alliance. Click to pin it, or choose a name from either menu.';
+    map.update(focus, selected);
+  }
+  function show(key, row, immediate) {
+    const p = panels[key];
+    selected[key] = row;
+    // Exact ties cannot be distinguished with a pointer, even when zoomed.
+    const tied = data[key].filter(r => Math.abs(r.x-row.x)<1e-10 && Math.abs(r.y-row.y)<1e-10);
+    if (tied.length > 1 || p.tied) {
+      p.tied = tied.length > 1;
+      const group = el('optgroup');
+      group.label = tied.length + ' alliances at this point';
+      const rest = el('optgroup');
+      rest.label = 'Other alliances';
+      data[key].forEach((r, i) => (tied.includes(r) ? group : rest).append(p.options[i]));
+      if (p.tied) p.menu.replaceChildren(group,rest);
+      else p.menu.replaceChildren(...p.options);
+    }
+    p.menu.value = row.name;
+    p.menu.title = row.name;
+    p.menu.style.borderLeftColor = data.formations[row.formation][1];
+    p.stats.replaceChildren();
+    for (const [name, value, range] of [['GeoFMs',row.y,row.yRange],[config[key].label,row.x,row.xRange]]) {
+      const item = el('span',null,name+' ');
+      item.append(el('strong',null,percent(value)));
+      if (range) item.title = 'Model range ' + range.map(percent).join(' – ');
+      p.stats.append(item);
+    }
+    const count = el('span','rc-count',row.points.length+' test surveys');
+    count.title = row.training + ' training surveys';
+    p.stats.append(count);
+    p.status.textContent = [row.name,...Array.from(p.stats.children, item => item.textContent)].join(', ');
+    clearTimeout(p.timer);
+    const refresh = () => p.images.replaceChildren(gallery(key,row,enlarge));
+    if (immediate) refresh();
+    else p.timer = setTimeout(refresh, 70);
+  }
+  function choose(key, i, mode) {
+    if (mode === 'preview' && pinned) return;
+    const row = data[key][i];
+    const same = selected[key] === row && active === key;
+    if (same && mode === 'preview') return;
+    pinned = mode === 'pin' ? !(same && pinned) : mode === 'menu';
+    active = key;
+    if (!same || mode === 'menu') show(key, row, mode !== 'preview');
+    update();
+  }
+  for (const key of ['a','b']) {
+    const cfg = config[key], rows = data[key], letter = key.toUpperCase();
+    const node = el('div','rc-side rc-'+key);
+    const title = el('h3',null,cfg.title);
+    title.prepend(el('span','rc-letter',letter));
+    title.append(el('span','rc-total',rows.length+' alliances'));
+    const menu = el('select','rc-alliance');
+    menu.setAttribute('aria-label','Panel '+letter+' alliance');
+    for (const r of rows) menu.add(new Option(r.name,r.name));
+    const options = [...menu.options];
+    menu.onchange = () => choose(key, rows.findIndex(r => r.name === menu.value), 'menu');
+    const stats = el('div','rc-stats'), images = el('div','rc-images');
+    const status = el('span','sr-only');
+    status.setAttribute('aria-live','polite');
+    const chart = scatter(key, rows, data.formations, (i,mode) => choose(key,i,mode));
+    const toggle = button('rc-action', letter + ' · ' + cfg.label);
+    toggle.onclick = () => { active = key; pinned = false; update(); };
+    switches.append(toggle);
+    node.append(title, menu, stats, status, images, chart.plot);
+    panels[key] = {node, menu, options, stats, status, images, chart, toggle};
+  }
+  const legend = el('div','rc-legend');
+  for (const [name,color] of data.formations) {
+    const item = el('span',null,name), mark = el('i','rc-swatch');
+    mark.style.background = color;
+    item.prepend(mark);
+    legend.append(item);
+  }
+  const caption = el('figcaption','rc-notes');
+  caption.append(el('div',null,'Each point represents one alliance with at least five test surveys. Larger points indicate more surveys. Above the diagonal, GeoFMs have higher recall.'));
+  const details = el('details');
+  details.append(el('summary',null,'How to read the ranges, map and imagery'),
+    el('p',null,'Dots show mean recall. Bars span the lowest to highest seed-averaged recall across three models. The annualized GeoFMs are AlphaEarth, OlmoEarth v1.3 and TESSERA. The top three NAIP models are DINOv3-Sat, ResNet50 and CRISP, ranked on the stratified test split. This comparison is descriptive because that split also contributes to panel A. Expert maps provide a single recall value.'),
+    el('p',null,'The map highlights test surveys for the selected alliance. Lettered markers locate the pictured surveys. Panel A uses the combined test set. Panel B uses surveys with expert maps. Both default galleries use the images from Figure 5. Other alliances show a geographically central survey, with a second example in panel B when both pure and mixed patches are available.'),
+    el('p',null,'NAIP and expert maps span 135 m. Sentinel-2 spans 2.24 km around the same center, with target months in 2018. Hatching marks masked pixels. A tile with 0% visible still has an acquisition date. “Unavailable” means the image could not be loaded. On expert maps the center dot marks the survey, the color key identifies the selected alliance when present, and correctness refers to the survey point.'));
+  caption.append(details);
+  grid.append(panels.a.node, map.panel, panels.b.node);
+  map.panel.append(el('div','rc-explain','Lettered markers show the pictured sites.'));
+  root.replaceChildren(toolbar, switches, grid, legend, caption, dialog);
+  function restore() {
+    active = null;
+    pinned = false;
+    for (const key of ['a','b']) show(key,data[key].find(r => r.name === config[key].initial),true);
+    update();
+  }
+  reset.onclick = restore;
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog.open) restore();
+  });
+  mobile.addEventListener('change', update);
+  restore();
+}
+
+async function initialize() {
+  const response = await fetch(dataURL);
+  if (!response.ok) throw new Error('Figure 5 data unavailable');
+  render(await response.json());
+}
+if (root) initialize().catch(error => console.error(error));
