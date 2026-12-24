@@ -107,7 +107,7 @@ function surveyMap(data) {
   const [w, h] = data.size;
   map.style.aspectRatio = w + '/' + h;
   canvas.setAttribute('role','img');
-  const note = el('div','rc-map-note'), name = el('div','rc-focus-name');
+  const name = el('div','rc-focus-name');
   map.append(boundary, canvas);
   panel.append(el('h3',null,'VegBench test surveys'), name, map);
   let key, selection;
@@ -166,7 +166,6 @@ function surveyMap(data) {
     key = active;
     selection = key ? [[key, selected[key]]] : Object.entries(selected);
     name.textContent = key ? selected[key].name : '';
-    note.textContent = selection.map(([k,r]) => k.toUpperCase()+' · '+r.points.length+' surveys').join('　　 ');
     canvas.setAttribute('aria-label', selection.map(([k,r]) =>
       `Panel ${k.toUpperCase()}, ${r.name}, ${r.points.length} highlighted surveys, ${r.examples.length} pictured`).join('. '));
     draw();
@@ -347,12 +346,13 @@ function render(data) {
     legend.append(item);
   }
   const caption = el('figcaption','rc-notes');
-  caption.append(el('div',null,'Each point represents one alliance with at least five test surveys. Larger points indicate more surveys. Above the diagonal, GeoFMs have higher recall. Example surveys are marked on the map.'));
   const details = el('details');
-  details.append(el('summary',null,'How to read the ranges, map and imagery'),
-    el('p',null,'Dots show mean recall. Bars span the lowest to highest seed-averaged recall across three models. The annualized GeoFMs are AlphaEarth, OlmoEarth v1.3 and TESSERA. The top three NAIP models are DINOv3-Sat, ResNet50 and CRISP, ranked on the stratified test split. This comparison is descriptive because that split also contributes to panel A. Expert maps provide a single recall value.'),
-    el('p',null,'The map highlights test surveys for the selected alliance. Lettered markers locate the pictured surveys. Panel A uses the combined test set. Panel B uses surveys with expert maps. Both default galleries use the images from Figure 5. Other alliances show a geographically central survey, with a second example in panel B when both pure and mixed patches are available.'),
-    el('p',null,'NAIP and expert maps span 135 m. Sentinel-2 spans 2.24 km around the same center, with target months in 2018. Hatching marks masked pixels. A tile with 0% visible still has an acquisition date. “Unavailable” means the image could not be loaded. On expert maps the center dot marks the survey, the color key identifies the selected alliance when present, and correctness refers to the survey point.'));
+  details.append(el('summary',null,'How to read the plots, map and imagery'),
+
+
+el('p',null,'For the plots, each point represents one vegetation alliance with at least five test surveys, and larger points indicate more surveys. The three annualized GeoFMs reported here are AlphaEarth, OlmoEarth v1.3 and TESSERA. The top three NAIP models reported here are DINOv3-Sat, ResNet50 and CRISP, ranked on the stratified test split. Each point plots mean recall across the three chosen models while the bars show the lowest to highest recall across the three chosen models, where recall is averaged across the 3 seeds per-model. Above the diagonal, annualized GeoFMs have higher recall.'),
+    el('p',null,'Panel A shows alliances present in the combined test set, while Panel B shows only alliances with enough accuracy assessment surveys to evaluate against expert maps. The map highlights test surveys for the selected alliance, with the letters indicating which panel the chosen example is from. Alliance examples were chosen to show a random survey from the geographic center of the region the alliance covers. When possible, Panel B shows two examples when possible, one where the survey is pure (only that alliance is present in a 135m radius), and one where the survey is mixed (multiple alliances present within 135m buffer of survey). All NAIP and Sentinel-2 imagery is taken from 2018, with cloud-masked pixels hatched out. For the expert map examples, the center dot indicates where the vegetation survey was taken, and the color key identifies the selected alliance.'));
+    // el('p',null,'All NAIP and Sentinel-2 imagery is taken from 2018, with cloud-masked pixels hatched out. For the expert map examples, the center dot indicates where the vegetation survey was taken, and the color key identifies the selected alliance.'));
   caption.append(details);
   grid.append(panels.a.node, map.panel, panels.b.node);
   // map.panel.append(el('div','rc-explain','Example surveys are marked on the map.'));

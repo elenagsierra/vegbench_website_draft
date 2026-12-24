@@ -180,7 +180,7 @@ footer a { color: var(--muted); }
 .figure-map { position: relative; width: 100%; }
 .figure-map img, .figure-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .figure-map img { object-fit: fill; }
-.donut-panel h3, .map-panel h3, .gallery-title { font-size: 13px; margin: 8px 0 12px; }
+.donut-panel h3, .map-panel h3, .gallery-title { text-align: center; font-size: 13px; margin: 8px 0 12px; }
 .figure-selection { height: 4.5em; line-height: 1.5; overflow: auto; margin: 0 0 12px; font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
 .imagery-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: start; }
 .alliance-card { min-width: 0; border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
