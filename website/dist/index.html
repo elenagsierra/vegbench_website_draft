@@ -63,7 +63,7 @@
 
     <section id="quickstart" aria-labelledby="quickstart-title">
       <h2 id="quickstart-title">Use the benchmark</h2>
-      <p></p>
+      <p>To download the benchmark code, run the following snippet.</p>
       <div class="code-block">
         <div class="code-heading"><span>Install</span><button type="button" data-copy-target="install-code">Copy</button></div>
         <pre><code id="install-code">git clone https://github.com/elenagsierra/VegBench.git
@@ -75,7 +75,7 @@ python3 -m pip install .</code></pre>
         <button id="embeddings-tab" type="button" role="tab" aria-selected="false" aria-controls="embeddings-panel" tabindex="-1">Frozen embeddings</button>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
-        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
+        <p>This code snippet trains on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
         <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</href>.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
@@ -85,7 +85,7 @@ python3 -m pip install .</code></pre>
         <p></p>
       </div>
       <div id="embeddings-panel" role="tabpanel" aria-labelledby="embeddings-tab" hidden>
-        <p>Provide one frozen embedding per survey across train, validation, and test. <code>vegbench embeddings</code> fits standard probes, selects hyperparameters using validation macro-F1, and evaluates test predictions.</p>
+        <p>This code snippet first generates one frozen embedding per VegBench survey across train, validation, and test, then <code>vegbench embeddings</code> fits a linear probe, selects hyperparameters using validation macro-F1, and evaluates test prediction accuracy.</p>
         <div class="code-block">
           <div class="code-heading"><span>Train and evaluate probes</span><button type="button" data-copy-target="embeddings-code">Copy</button></div>
           <pre><code id="embeddings-code">python3 -m pip install '.[embeddings]'
@@ -146,7 +146,34 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
     <section id="data-citation" aria-labelledby="data-title">
       <h2 id="data-title">Data &amp; citation</h2>
       <div id="citations" class="citations" aria-labelledby="citations-title">
-        <p>There are countless volunteers, field staff, and researchers who have collected data for and contributed to the VegCAMP data underpinning VegBench. As such, when you use and cite <span class="benchmark-name">VegBench</span> in your own work, please cite both our benchmark paper and also these original data sources. We provide various options for citing these primary data below.</p>
+        <p>There are countless volunteers, field staff, and researchers who have collected data for and contributed to the VegCAMP data underpinning VegBench. As such, when you use and cite <span class="benchmark-name">VegBench</span> in your own work, please cite both our benchmark paper and also these original data sources. Along with the bibtex for our benchmark paper, we provide various options for citing these primary data below.</p>
+
+         <div class="bibtex-container">
+    <button class="copy-btn" onclick="copyBibtex(this)">
+      Copy
+    </button>
+    <pre><code id="bibtex">@inproceedings{vegbench2027,
+  title     = {{VegBench}: Quantifying the Ecological Resolution of Geospatial Models with Expert Field Surveys},
+  author    = {Gillespie, Lauren E. and
+               Sierra, Elena and
+               Valencia, Kevin and
+               Wang, Sherrie and
+               Beery, Sara},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=0bAraCHvRO},
+  note      = {First two authors contributed equally;
+               last two authors jointly supervised this work}
+}</code></pre>
+  </div>
+
+           <!-- <article id="benchmark-citation" class="citation-part" aria-labelledby="benchmark-citation-title">
+          <h4 id="benchmark-citation-title">Citing the benchmark paper</h4>
+          <div class="citation-pending">
+            <p><strong>VegBench</strong></p>
+            <p>Paper coming soon</p>
+          </div>
+        </article> -->
 
         <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
           <h4 id="citation-files-title">Citation files</h4>
@@ -157,34 +184,27 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
           </ul>
         </article>
 
-        <article id="benchmark-citation" class="citation-part" aria-labelledby="benchmark-citation-title">
-          <h4 id="benchmark-citation-title">Citing the benchmark paper</h4>
-          <!-- EDIT: add the finalized paper reference and BibTeX entry here. -->
-          <div class="citation-pending">
-            <p><strong>VegBench</strong></p>
-            <p>Paper coming soon</p>
-          </div>
-        </article>
+     
 
-        <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
+        <!-- <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
           <h4 id="source-credit-title">Crediting the original vegetation data sources</h4>
           <h5>Suggested wording</h5>
           <p>Numerical citation:</p>
           <blockquote>We used VegBench [1], which uses vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects [2-#].</blockquote>
           <p>Author-year citations:</p>
           <blockquote>We used VegBench (Gillepie and Sierra et al., 2027), which uses on vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects listed in the references.</blockquote>
-        </article>
+        </article> -->
 
-        <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
+        <!-- <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
           <h4 id="citation-tools-title">Using LaTeX</h4>
           <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and <a href="./ref/cdfw_bios_vegetation_datasets_nums.tex" download>LaTeX citation sentence for numerical citations</a> or <a href="./ref/cdfw_bios_vegetation_datasets_names.tex" download>LaTeX citation sentence for author-year citations</a> into the same folder in your project. The sentence cites all BIOS vegetation data sources. Cite the benchmark paper separately.</p>
           <details class="citation-example">
             <summary>LaTeX setup template</summary>
-            <pre><code>\documentclass{article}
-\usepackage[numbers,sort&amp;compress]{natbib}
-\usepackage{url}
+            <pre><code>\documentclass{article} -->
+<!-- \usepackage[numbers,sort&amp;compress]{natbib} -->
+<!-- \usepackage{url} -->
 
-\begin{document}
+<!-- \begin{document}
 
 \input{cdfw_bios_vegetation_datasets_nums.tex}
 
@@ -196,7 +216,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
           <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography.</p>
           <h4>Using a reference manager</h4>
           <p>Import the <a href="./ref/cdfw_bios_vegetation_datasets.ris" download>RIS file</a> into your reference manager and insert citations for the VegCAMP sources you use. Cite the benchmark paper separately. Use the <a href="./ref/cdfw_bios_vegetation_datasets.txt" download>plain-text reference list</a> to review the entries.</p>
-        </article>
+        </article> -->
 
         <article id="acknowledgments" class="citation-part acknowledgments" aria-labelledby="acknowledgments-title">
           <h4 id="acknowledgments-title">Acknowledgments</h4>
@@ -211,5 +231,16 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
     </section> -->
   </main>
+      <script>
+      async function copyBibtex(button) {
+        const bibtex = document.getElementById("bibtex").textContent;
+        await navigator.clipboard.writeText(bibtex);
+
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.textContent = "Copy";
+        }, 2000);
+      }
+    </script>
 </body>
 </html>
