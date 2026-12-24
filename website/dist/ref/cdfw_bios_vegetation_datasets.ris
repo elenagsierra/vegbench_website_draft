@@ -1,4 +1,16 @@
 TY  - DATA
+ID  - CDFWVegetationSurveyPoints
+AU  - CDFW
+TI  - Vegetation Survey Points [ds1020]
+PB  - California Department of Fish and Wildlife
+DB  - Biogeographic Information and Observation System (BIOS)
+UR  - https://filelib.wildlife.ca.gov/public/BDB/GIS/BIOS/metadata/DS1020.html
+Y2  - 2026-12-01
+M3  - GIS dataset
+N1  - BIOS dataset ds1020
+ER  - 
+
+TY  - DATA
 ID  - cdfw_ds484
 AU  - California Department of Fish and Wildlife
 TI  - Vegetation - Pine Creek and Fitzhugh Creek Wildlife Areas [ds484]

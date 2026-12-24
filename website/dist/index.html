@@ -75,7 +75,8 @@ python3 -m pip install .</code></pre>
         <button id="embeddings-tab" type="button" role="tab" aria-selected="false" aria-controls="embeddings-panel" tabindex="-1">Frozen embeddings</button>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
-        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings. Test labels must not influence training, preprocessing, or model selection.</p>
+        <p>Train on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
+        <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</href>.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
           <pre><code id="predictions-code">vegbench evaluate --benchmark reproducibility/a_make_benchmark/ii_split/benchmark.csv \
@@ -92,7 +93,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
   --embeddings my_embeddings.npz</code></pre>
         </div>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">Input formats, AlphaEarth example, and evaluation protocol</a>
+      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">More inference details on GitHub</a>
     </section>
 
     <section id="results" aria-labelledby="results-title">
@@ -153,7 +154,6 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX <span class="citation-format">.bib</span></a></strong><p>Original BIOS vegetation data sources for your bibliography.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.txt" download>Reference list <span class="citation-format">.txt</span></a></strong><p>A plain-text bibliography to read and review.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.ris" download>Reference manager <span class="citation-format">.ris</span></a></strong><p>Data source references to import into your citation library.</p></div></li>
-            <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.tex" download>LaTeX citation <span class="citation-format">.tex</span></a></strong><p>A citation sentence covering all BIOS vegetation data sources.</p></div></li>
           </ul>
         </article>
 
@@ -162,21 +162,22 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
           <!-- EDIT: add the finalized paper reference and BibTeX entry here. -->
           <div class="citation-pending">
             <p><strong>VegBench</strong></p>
-            <p>TODO</p>
+            <p>Paper coming soon</p>
           </div>
         </article>
 
         <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
           <h4 id="source-credit-title">Credit the original data sources</h4>
           <h5>Suggested wording</h5>
+          <p>Numerical citation:</p>
           <blockquote>We used VegBench [1], which uses on vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects [2-#].</blockquote>
+          <p>Author-year citations:</p>
           <blockquote>We used VegBench (Gillepie and Sierra et al., 2027), which uses on vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects listed in the references.</blockquote>
-          <p class="citation-note">Ensure that all citations are properly formatted and included in your reference list.</p>
         </article>
 
         <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
           <h4 id="citation-tools-title">Using LaTeX</h4>
-          <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and <a href="./ref/cdfw_bios_vegetation_datasets.tex" download>LaTeX citation sentence</a> into the same folder in your project. The sentence cites all BIOS vegetation data sources. Cite the benchmark paper separately.</p>
+          <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and <a href="./ref/cdfw_bios_vegetation_datasets_nums.tex" download>LaTeX citation sentence for numerical citations</a> or <a href="./ref/cdfw_bios_vegetation_datasets_names.tex" download>LaTeX citation sentence for author-year citations</a> into the same folder in your project. The sentence cites all BIOS vegetation data sources. Cite the benchmark paper separately.</p>
           <details class="citation-example">
             <summary>LaTeX setup template</summary>
             <pre><code>\documentclass{article}
@@ -185,14 +186,14 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
 \begin{document}
 
-\input{cdfw_bios_vegetation_datasets.tex}
+\input{cdfw_bios_vegetation_datasets_nums.tex}
 
 \bibliographystyle{unsrtnat}
 \bibliography{cdfw_bios_vegetation_datasets}
 
 \end{document}</code></pre>
           </details>
-          <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography and retain your preferred citation style.</p>
+          <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography.</p>
           <h4>Using a reference manager</h4>
           <p>Import the <a href="./ref/cdfw_bios_vegetation_datasets.ris" download>RIS file</a> into your reference manager and insert citations for the VegCAMP sources you use. Cite the benchmark paper separately. Use the <a href="./ref/cdfw_bios_vegetation_datasets.txt" download>plain-text reference list</a> to review the entries.</p>
         </article>

@@ -90,6 +90,8 @@ California State University, Chico, Geographical Information Center. 2015. Veget
 
 California State University, Chico, Geographical Information Center. 2016. Vegetation - Great Valley Ecoregion - 2018 [ds2632]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2600_2699/ds2632.zip (accessed 2026-12-13).
 
+CDFW. n.d.. Vegetation Survey Points [ds1020] [GIS dataset]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/public/BDB/GIS/BIOS/metadata/DS1020.html (accessed 2026-12-01).
+
 CDFW Vegetation Classification and Mapping Program. 2020. Vegetation - Napa County Update 2016 [ds2899]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/2800_2899/ds2899.zip (accessed 2026-12-13).
 
 CNPS. 2026. Vegetation - Death Valley National Park [ds3305]. California Department of Fish and Wildlife, Biogeographic Information and Observation System (BIOS). https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/3300_3399/ds3305.zip (accessed 2026-12-13).
