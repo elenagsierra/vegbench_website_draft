@@ -3,8 +3,8 @@ const root = document.querySelector('#recall-figure');
 const dataURL = new URL('./data/recall/recall.json', import.meta.url);
 const percent = value => (100 * value).toFixed(1) + '%';
 const config = {
-  a: {title:'GeoFMs vs. NAIP models', label:'NAIP', axis:'Recall of top 3 NAIP models', initial:'Arthrocnemum subterminale'},
-  b: {title:'GeoFMs vs. expert maps', label:'Expert map', axis:'Expert map recall', initial:'Adenostoma sparsifolium'}
+  a: {title:'Annualized GeoFMs vs. NAIP models', label:'NAIP', axis:'NAIP image model recall (top 3 models)', initial:'Arthrocnemum subterminale'},
+  b: {title:'Annualized GeoFMs vs. expert maps', label:'Expert map', axis:'Expert map recall', initial:'Adenostoma sparsifolium'}
 };
 
 function el(tag, cls, text) {
@@ -109,7 +109,7 @@ function surveyMap(data) {
   canvas.setAttribute('role','img');
   const note = el('div','rc-map-note'), name = el('div','rc-focus-name');
   map.append(boundary, canvas);
-  panel.append(el('h3',null,'California test surveys'), name, note, map);
+  panel.append(el('h3',null,'VegBench test surveys'), name, map);
   let key, selection;
   function draw() {
     if (!map.clientWidth || !selection) return;
@@ -293,7 +293,7 @@ function render(data) {
     p.menu.title = row.name;
     p.menu.style.borderLeftColor = data.formations[row.formation][1];
     p.stats.replaceChildren();
-    for (const [name, value, range] of [['GeoFMs',row.y,row.yRange],[config[key].label,row.x,row.xRange]]) {
+    for (const [name, value, range] of [['Annualized GeoFMs',row.y,row.yRange],[config[key].label,row.x,row.xRange]]) {
       const item = el('span',null,name+' ');
       item.append(el('strong',null,percent(value)));
       if (range) item.title = 'Model range ' + range.map(percent).join(' – ');
@@ -347,7 +347,7 @@ function render(data) {
     legend.append(item);
   }
   const caption = el('figcaption','rc-notes');
-  caption.append(el('div',null,'Each point represents one alliance with at least five test surveys. Larger points indicate more surveys. Above the diagonal, GeoFMs have higher recall.'));
+  caption.append(el('div',null,'Each point represents one alliance with at least five test surveys. Larger points indicate more surveys. Above the diagonal, GeoFMs have higher recall. Example surveys are marked on the map.'));
   const details = el('details');
   details.append(el('summary',null,'How to read the ranges, map and imagery'),
     el('p',null,'Dots show mean recall. Bars span the lowest to highest seed-averaged recall across three models. The annualized GeoFMs are AlphaEarth, OlmoEarth v1.3 and TESSERA. The top three NAIP models are DINOv3-Sat, ResNet50 and CRISP, ranked on the stratified test split. This comparison is descriptive because that split also contributes to panel A. Expert maps provide a single recall value.'),
@@ -355,7 +355,7 @@ function render(data) {
     el('p',null,'NAIP and expert maps span 135 m. Sentinel-2 spans 2.24 km around the same center, with target months in 2018. Hatching marks masked pixels. A tile with 0% visible still has an acquisition date. “Unavailable” means the image could not be loaded. On expert maps the center dot marks the survey, the color key identifies the selected alliance when present, and correctness refers to the survey point.'));
   caption.append(details);
   grid.append(panels.a.node, map.panel, panels.b.node);
-  map.panel.append(el('div','rc-explain','Lettered markers show the pictured sites.'));
+  // map.panel.append(el('div','rc-explain','Example surveys are marked on the map.'));
   root.replaceChildren(toolbar, switches, grid, legend, caption, dialog);
   function restore() {
     active = null;
