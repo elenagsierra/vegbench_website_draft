@@ -57,6 +57,15 @@
 
       <figure class="paper-figure" data-paper-figure="overview">
          <h2 id="explore-title">Explore the data</h2>
+         <p>The VegBench vegetation hierarchy donut displays the relative number of surveys for every vegetation type in the dataset. 
+          Colors groups are assigned to the 6 broad formation classes, then randomly assigned at finer vegetation hierarchy levels. 
+          Due to the significant number of vegtation classes, some colors may repeat within a group. 
+          Each wedge of a ring represents the relative proportion of the coarser vegetation type that corresponds to that vegetation type.</p>  
+        <p>At the top, the selected vegetation type is named, and the full hierarchy from formation class to the selected type is shown. 
+          The smaller donut legend shows which level of the vegetation hierarchy is being shown. 
+          The map of California visualizes all surveys for the selected vegetation type, with the colors corresponding to the alliance-level color palette for that vegetation type. 
+          Finally, the representative examples show a NAIP and Sentinel-2 image chip for a randomly-selected survey of that vegetation type. 
+          Click the full hierachy dropdown to see the full vegetation hierarchy for the given example.</p>
         <div id="vegetation-figure" aria-label="Interactive vegetation hierarchy, survey map, and imagery">
           <p>Loading the vegetation figure…</p>
         </div>
@@ -100,16 +109,23 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Paper Results</h2>
+      <p>Across the 33 model and data combinations we evaluated, we observe a large decrease in performance as we move to 
+        finer levels of the vegetation hierarchy. 
+        The  uniformly low accuracies across models at the alliance and association levels indicate that current 
+        geospatial models are not yet able to capture the fine-grained distinctions required for categorizing ecosystems at 
+        the granularity most useful for ecologists and conservation biologists. 
+        In contrast, the expert maps which are also generated using remote sensing data achieve
+       <strong>81.4%</strong> hierarchical accuracy, compared with <strong>44.3%</strong> for annualized GeoFMs, 
+        showing a wide gap between current geoFM capabilities and existing expert vegetation mapping processes.</p>
       <figure class="results-headline" id="recall-figure" aria-label="Alliance recall by model and survey location">
         <picture>
           <source media="(max-width: 700px)" srcset="./media/website_fig_vert.svg" width="614" height="978">
           <img src="./media/website_fig_land.svg" width="1228" height="496" alt="Vegetation classification accuracy across hierarchy levels and hierarchical accuracy by model family. Expert maps achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs.">
         </picture>
       </figure>
-      <p>Across the evaluated models, we observe a large decrease in performance as we move to finer levels of the vegetation hierarchy (as expected).
-        As many conservation decisions depend on predictions at the group, alliance, and association level, the evaluated models are not yet suitable for these conservation decisions given their low accuracies at these levels.
-        In contrast, the expert maps, which also use remote sensing data for photo interpretation, achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs, showing a wide gap between model capabilities and the current expert mapping process.
-      </p>
+      <p>Here you can explore how model performance changes along vegetation hierarchy. 
+        Expand a row to see how models perform on more fine-grained vegetation types. 
+        You can compare accuracy or F1 scores across all models and baselines evaluated in the original paper using the righthand dropdown menu.</p>
       <figure class="paper-figure" data-paper-figure="results">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
       </figure>
