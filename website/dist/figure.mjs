@@ -66,8 +66,8 @@ export function renderFigure(container,data){
     selectedPaths.set(segment.id,path);donut.append(path);
   }
   donut.append(centerCount,centerLabel);
-  donutPanel.append(html('h3',null,'Vegetation hierarchy'),donut);
-  const mapTitle=html('h3',null,'California survey locations');
+  donutPanel.append(html('h3',null,'VegBench Vegetation hierarchy'),donut);
+  const mapTitle=html('h3',null,'VegBench survey locations');
   const mapWrap=html('div','figure-map');mapWrap.style.aspectRatio=`${data.map.width} / ${data.map.height}`;
   const boundary=html('img');boundary.src=new URL('./data/figure/california.svg',import.meta.url).href;boundary.alt='California boundary';boundary.width=Math.ceil(data.map.width);boundary.height=Math.ceil(data.map.height);
   const canvas=html('canvas');canvas.setAttribute('role','img');
@@ -92,7 +92,7 @@ export function renderFigure(container,data){
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
   const galleryTitle=html('h3','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
   galleryPanel.append(galleryTitle,gallery,overflow);
-  container.replaceChildren(...[notice,selection,panels,intro,controls].filter(Boolean));
+  container.replaceChildren(...[notice,intro,selection,panels,controls].filter(Boolean));
   function drawMap(){
     const width=mapWrap.clientWidth||data.map.width,ratio=window.devicePixelRatio||1;
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(width*data.map.height/data.map.width*ratio);

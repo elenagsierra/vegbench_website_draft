@@ -35,6 +35,8 @@ class Resources(HTMLParser):
 def check():
     Resources().feed((DIST / 'index.html').read_text())
     for module in DIST.glob('*.mjs'):
+        if module.name.startswith('._'):  # macOS AppleDouble metadata
+            continue
         source = module.read_text()
         for reference in re.findall(r"(?:from\s*|import\s*)['\"]([^'\"]+)['\"]", source):
             local_asset(reference, module.parent)

@@ -4,3 +4,6 @@ __pycache__/
 
 # Temporary rebuild and verification artifacts.
 .figure-rebuild/
+
+# macOS AppleDouble metadata on external drives
+._*

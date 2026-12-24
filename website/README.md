@@ -21,11 +21,48 @@ on image hover and remain available to screen readers. Narrow screens stack the
 figure panels while preserving the two-column gallery. The large header uses a
 native SVG conversion of the original artwork, without a PDF viewer.
 The results figure and table use measured fixed-imagery, full-budget predictions from models trained separately at each hierarchy rank.
-The results section opens with the supplied summary figure, using
-`dist/media/website_fig_land.svg` on desktop and `website_fig_vert.svg` at widths
-up to 700px. These vector previews were converted from the corresponding PDFs
-with PyMuPDF (`page.get_svg_image(text_as_path=True)`); regenerate them when
-replacing the PDFs. Both original PDFs are available to download below the figure.
+## Figure 5 · Alliance recall
+
+The results section opens with two linked scatterplots, a California map and
+imagery from the pictured test surveys. The previous responsive summary remains
+as a fallback if the module or data cannot load. Hover previews an alliance.
+Click, tap or choose a name to pin it. Use the arrow keys on a plot to browse,
+Enter to pin, or Escape to reset. The menu groups alliances with identical
+scores. On small screens the A/B controls switch panels.
+
+The builder reads PNGs directly from the two panel folders. It converts the
+default galleries to lossless WebP at the original resolution.
+
+- Panel A uses `panel_a_imagery/1023DH03_c7b5e266/` for Arthrocnemum subterminale.
+  This site differs from the geographic medoid in the examples CSV. Include
+  `naip.png`, `sentinel_feb15.png`, `sentinel_jun15.png` and `sentinel_oct15.png`.
+  The gallery shows month labels alone if the manifest lacks this site's dates.
+- Panel B uses `WRAA.075_f5f658fa/` and `WRAA.139_6680b429/` under
+  `panel_b_imagery/` for Adenostoma sparsifolium. Each contains `naip.png`,
+  `expert.png` and `expert_legend.json`.
+
+Rebuild from the website repository root using Python and Pillow with WebP support.
+
+```bash
+python3 website/build_recall.py /path/to/VegBench_camera_ready
+```
+
+The camera-ready directory should contain the following inputs.
+
+- `figure5_top3/case_*.csv` and `figure5_top3/imagery/panel_{a,b}_examples.csv`
+- `make_figures/` with the California boundary, formation palette, and
+  `recreated_figures/tables/{benchmark,map_cohort}.csv`
+- `panel_{a,b}_imagery/` with manifests, PNG crops and expert legends
+
+The builder checks projected locations against the existing overview, joins
+examples by survey ID and saves only display positions, summary statistics,
+tile metadata and WebP thumbnails in `dist/data/recall/`. The 234 NAIP and 135
+expert-map alliances have 14,322 and 4,294 test surveys respectively. Of the 135,
+44 have a second site with contrasting patch purity. The 21 fully masked Sentinel
+crops retain their acquisition dates and show 0% visible. The failed June download
+for Acer negundo is stored as null and shown as unavailable. A partially masked
+tile retains its transparency. Available dates and visible fractions appear on
+hover or enlargement. Both panels use the min–max values from the top-three CSVs.
 
 ## Figure data and imagery
 
@@ -67,7 +104,7 @@ The map stores SVG display positions, without survey IDs or raw coordinate field
 `verification.json` records input/preview checksums, coverage, map exclusions and
 rendering settings. Private reproducibility details (selected survey IDs and tile
 checksums) go to ignored `figure-selections.local.json`, outside published `dist/`.
-The overview publishes individual survey locations as requested; measured results publish only aggregate scores and support counts.
+The overview and Figure 5 include survey locations. Figure 5 also shows expert-map labels and correctness for the pictured examples.
 
 ## Build and validate
 

@@ -151,7 +151,13 @@ async function boot(){
 }
 
 initializeQuickstart();
-initializeFigure($('vegetation-figure'));
+// The overview grows after the browser's initial jump to the Results section.
+const initialAnchor = location.hash;
+initializeFigure($('vegetation-figure')).then(() => {
+  if (initialAnchor === location.hash && ['#results', '#recall-figure'].includes(initialAnchor)) {
+    document.querySelector(initialAnchor).scrollIntoView({behavior:'instant'});
+  }
+});
 initializeResultsTree($('hierarchy-results'));
 if($('results-body'))boot().catch(error=>{
   $('load-error').hidden=false;
