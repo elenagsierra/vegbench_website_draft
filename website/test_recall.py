@@ -19,9 +19,21 @@ class RecallFigure(unittest.TestCase):
             self.assertEqual(len(tiles), 4)
             for tile in tiles:
                 self.assertTrue(tile['paper'])
-                if key == 'a':
-                    self.assertNotIn('dates', tile)
-                    self.assertNotIn('coverage', tile)
+            if key == 'a':
+                self.assertNotIn('dates', tiles[0])
+                self.assertNotIn('coverage', tiles[0])
+                for tile, month in zip(tiles[1:], ('02', '06', '10')):
+                    self.assertEqual(tile['dates'], [f'2018-{month}-14'])
+                    self.assertEqual(tile['coverage'], 100)
+                    self.assertTrue(tile['imputed'])
+                self.assertEqual(row['examples'][0]['hits']['AlphaEarth'], 3)
+                self.assertEqual(row['examples'][0]['hits']['CRISP'], 0)
+            else:
+                first, second = row['examples']
+                self.assertEqual([e['hits']['AlphaEarth'] for e in (first, second)], [0, 3])
+                self.assertEqual([e['hits']['CRISP'] for e in (first, second)], [3, 0])
+                self.assertEqual(second['hits']['ResNet50'], 2)
+                self.assertEqual([e['tiles'][1]['correct'] for e in (first, second)], [True, False])
 
     def test_sentinel_visibility(self):
         data = json.loads((ROOT / 'recall.json').read_text())
@@ -37,6 +49,11 @@ class RecallFigure(unittest.TestCase):
     def test_bundle(self):
         data = json.loads((ROOT / 'recall.json').read_text())
         width, height = data['size']
+        self.assertEqual(data['models'], {
+            'global': ['AlphaEarth', 'OlmoEarth v1.3', 'TESSERA'],
+            'naip': ['CRISP', 'DINOv3-Sat', 'ResNet50'],
+        })
+        labels = set(data['models']['global'] + data['models']['naip'])
         files = set()
         for key, counts in [('a', (234, 14322, 234, 1)), ('b', (135, 4294, 179, 0))]:
             rows = data[key]
@@ -57,6 +74,10 @@ class RecallFigure(unittest.TestCase):
                     self.assertEqual([e['tiles'][1]['pure'] for e in row['examples']], [True, False])
                 for site in row['examples']:
                     examples += 1
+                    self.assertEqual(set(site['hits']), labels)
+                    for count in site['hits'].values():
+                        self.assertIs(type(count), int)
+                        self.assertIn(count, range(4))
                     self.assertIn(site['point'], row['points'])
                     self.assertEqual(len(site['tiles']), 4 if key == 'a' else 2)
                     for i, tile in enumerate(site['tiles']):

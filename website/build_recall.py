@@ -18,6 +18,13 @@ FORMATIONS = [
 ]
 SOURCES = {'a': ['naip', 'sentinel_feb15', 'sentinel_jun15', 'sentinel_oct15'],
            'b': ['naip', 'expert']}
+MODELS = {
+    'global': {'alphaearth': 'AlphaEarth', 'olmoearth_v1_3': 'OlmoEarth v1.3',
+               'tessera_v1': 'TESSERA'},
+    'naip': {'crisp': 'CRISP', 'dinov3_sat': 'DINOv3-Sat', 'ResNet50': 'ResNet50'},
+}
+IMPUTED_DATES = {'sentinel_feb15': '2018-02-14', 'sentinel_jun15': '2018-06-14',
+                 'sentinel_oct15': '2018-10-14'}
 
 # These Figure 5 sites are shown on load and reset. Folder names are relative
 # to the corresponding panel_*_imagery directory, in gallery order.
@@ -72,9 +79,27 @@ def surveys(root, plotted):
     return by_name, size
 
 
-def example(directory, crops, record, panel, prefix, survey, featured_folder=None):
+def seed_hits(root):
+    """Recover counts of correct seeds from the mean for each model and survey."""
+    hits = defaultdict(dict)
+    for row in rows(root / 'make_figures/recreated_figures/tables/point_correctness.csv'):
+        label = MODELS.get(row['source'], {}).get(row['model'])
+        if label is None:
+            continue
+        sid = row['survey_point_id']
+        value = float(row['correct'])
+        count = round(value * 3)
+        if label in hits[sid] or not 0 <= count <= 3 or not math.isclose(value, count / 3, abs_tol=1e-7):
+            raise ValueError(f'Invalid or duplicate three-seed result for {sid}, {label}')
+        hits[sid][label] = count
+    return hits
+
+
+def example(directory, crops, record, panel, prefix, survey, hits, featured_folder=None):
     pos, _, x, y = survey
-    site = dict(point=pos, tiles=[])
+    sid = record['survey_point_id']
+    site = dict(point=pos, tiles=[], hits={label: hits[sid][label]
+                                          for group in MODELS.values() for label in group.values()})
     for source in SOURCES[panel]:
         key = record['survey_point_id'], source
         path = f'{prefix}-{source}.webp'
@@ -83,8 +108,10 @@ def example(directory, crops, record, panel, prefix, survey, featured_folder=Non
             # correct survey center and never copy dates from the CSV medoid.
             with Image.open(directory / featured_folder / f'{source}.png') as image:
                 image.save(OUTPUT / path, lossless=True, exact=True)
-            site['tiles'].append(dict(file=path, paper=True,
-                                      meters=2240 if source.startswith('sentinel') else 135))
+            tile = dict(file=path, paper=True, meters=2240 if source.startswith('sentinel') else 135)
+            if sid == '1023DH03' and source in IMPUTED_DATES:
+                tile.update(dates=[IMPUTED_DATES[source]], coverage=100, imputed=True)
+            site['tiles'].append(tile)
             continue
         crop = crops[key]
         assert crop['alliance'] == record['alliance']
@@ -135,7 +162,9 @@ def build(root):
     palette = json.loads((root / 'make_figures/formation_hierarchy_palette.json').read_text())
     colors = {k: v.upper() for k, v in palette['formation_classes'].items()}
     colors['Unclassified'] = '#888888'
-    bundle = dict(size=size, formations=FORMATIONS)
+    hits = seed_hits(root)
+    bundle = dict(size=size, formations=FORMATIONS,
+                  models={source: list(group.values()) for source, group in MODELS.items()})
     for panel, table in tables.items():
         folder = root / f'panel_{panel}_imagery'
         manifest = json.loads((folder / 'manifest.json').read_text())
@@ -168,7 +197,7 @@ def build(root):
                     assert [r['survey_point_id'] for r in records] == ids
             assert 1 <= len(records) <= (1 if panel == 'a' else 2)
             result['examples'] = [example(folder, crops, r, panel, f'{panel}{index}-{i}',
-                                          sites[r['survey_point_id']], featured[i] if featured else None)
+                                          sites[r['survey_point_id']], hits, featured[i] if featured else None)
                                   for i, r in enumerate(records)]
             bundle[panel].append(result)
         tiles = [tile for r in bundle[panel] for e in r['examples'] for tile in e['tiles']]

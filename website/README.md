@@ -36,10 +36,16 @@ default galleries to lossless WebP at the original resolution.
 - Panel A uses `panel_a_imagery/1023DH03_c7b5e266/` for Arthrocnemum subterminale.
   This site differs from the geographic medoid in the examples CSV. Include
   `naip.png`, `sentinel_feb15.png`, `sentinel_jun15.png` and `sentinel_oct15.png`.
-  The gallery shows month labels alone if the manifest lacks this site's dates.
+  The gallery shows Sentinel-2 first, then NAIP. 
 - Panel B uses `WRAA.075_f5f658fa/` and `WRAA.139_6680b429/` under
   `panel_b_imagery/` for Adenostoma sparsifolium. Each contains `naip.png`,
   `expert.png` and `expert_legend.json`.
+
+The two model menus control the pictured surveys in both panels. A model is
+shown as correct if it predicted the surveyed alliance in at least two of
+three seeds. The builder recovers counts from the per-survey means in
+`point_correctness.csv` using both model and imagery source. Expert maps use
+the label at the survey center. Model choices leave alliance recall unchanged.
 
 Rebuild from the website repository root using Python and Pillow with WebP support.
 
@@ -51,7 +57,7 @@ The camera-ready directory should contain the following inputs.
 
 - `figure5_top3/case_*.csv` and `figure5_top3/imagery/panel_{a,b}_examples.csv`
 - `make_figures/` with the California boundary, formation palette, and
-  `recreated_figures/tables/{benchmark,map_cohort}.csv`
+  `recreated_figures/tables/{benchmark,map_cohort,point_correctness}.csv`
 - `panel_{a,b}_imagery/` with manifests, PNG crops and expert legends
 
 The builder checks projected locations against the existing overview, joins

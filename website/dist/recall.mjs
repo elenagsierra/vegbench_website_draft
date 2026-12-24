@@ -172,29 +172,48 @@ function surveyMap(data) {
   }};
 }
 
-function gallery(key, row, enlarge) {
+function predictions(key, example, models, site) {
+  const report = el('div','rc-predictions');
+  report.setAttribute('role','group');
+  report.setAttribute('aria-label','Survey ' + site + ' predictions');
+  function result(label, correct, detail) {
+    const line = el('div','rc-result');
+    const status = el('strong',correct ? 'rc-yes' : 'rc-no',correct ? 'Correct' : 'Incorrect');
+    line.title = detail;
+    line.append(el('span',null,label), status);
+    if (key === 'a') line.append(el('small',null,detail));
+    else line.append(el('span','sr-only',' ' + detail));
+    report.append(line);
+  }
+  for (const model of models) {
+    const count = example.hits[model];
+    result(model, count >= 2, count + ' of 3 seeds correct');
+  }
+  if (key === 'b') {
+    const map = example.tiles[1];
+    result('Expert map',map.correct,'Mapped as ' + map.mapped);
+  }
+  return report;
+}
+
+function gallery(key, row, enlarge, models) {
   const strip = el('div','rc-strip');
+  // The saved tiles are NAIP-first. Keep their original indices for metadata.
+  const order = key === 'a' ? [1,2,3,0] : [0,1];
   const labels = key === 'a' ? ['NAIP', 'February', 'June', 'October'] : ['NAIP','Expert map'];
-  if (key === 'a') strip.append(el('span','rc-source','135 m'), el('span','rc-series','Sentinel-2 · 2.24 km'));
-  row.examples.forEach(({tiles}, i) => {
+  row.examples.forEach((example, i) => {
     const group = el('div','rc-set');
-    const site = 'B' + (row.examples.length > 1 ? i+1 : '');
-    if (key === 'b') {
-      const map = tiles[1];
-      const line = el('div','rc-source',site + (map.pure ? ' · Pure' : ' · Mixed'));
-      const status = el('span',map.correct ? 'rc-yes' : 'rc-no',map.correct ? 'Correct' : 'Incorrect');
-      status.title = 'Mapped as ' + map.mapped;
-      line.append(status);
-      group.append(line);
-    }
-    tiles.forEach((tile,j) => {
+    const site = key.toUpperCase() + (row.examples.length > 1 ? i+1 : '');
+    group.append(predictions(key,example,models,site));
+    for (const j of order) {
+      const tile = example.tiles[j];
       const cell = el('div','rc-cell');
       const label = labels[j];
       if (!tile) cell.append(el('span','rc-missing','Unavailable'));
       else {
         const isMap = tile.correct !== undefined;
         const info = [key==='a' && j ? 'Sentinel-2' : '', label];
-        if (tile.paper) info.push('Figure 5');
+        if (tile.paper && key === 'b') info.push('Figure 5');
         if (isMap) info.push('Mapped as ' + tile.mapped);
         if (tile.dates) {
           const visible = tile.coverage > 0 && tile.coverage < .1 ? '<0.1' : tile.coverage;
@@ -215,6 +234,7 @@ function gallery(key, row, enlarge) {
         thumb.onclick = () => enlarge(row.name, description, thumb, tile);
         cell.append(thumb);
       }
+      if (key === 'b' && j === 0) cell.append(el('span','rc-site',site));
       const caption = el('div','rc-caption', label);
       if (tile?.color) {
         const swatch = el('i','rc-swatch');
@@ -224,7 +244,7 @@ function gallery(key, row, enlarge) {
       }
       cell.append(caption);
       group.append(cell);
-    });
+    }
     strip.append(group);
   });
   return strip;
@@ -258,6 +278,24 @@ function render(data) {
   const reset = button('rc-action','Reset figure');
   const hint = el('span','rc-hint');
   toolbar.append(hint, unpin, reset);
+  const controls = el('div','rc-models');
+  const pickers = [];
+  for (const [source, label] of [['global','Annualized GeoFM'],['naip','NAIP image model']]) {
+    const field = el('label',null,label);
+    const picker = el('select','rc-model');
+    for (const model of data.models[source]) picker.add(new Option(model,model));
+    picker.onchange = () => {
+      for (const [key,p] of Object.entries(panels)) refreshGallery(key,p);
+    };
+    pickers.push(picker);
+    field.append(picker);
+    controls.append(field);
+  }
+  controls.append(el('span',null,''));
+  function refreshGallery(key,p) {
+    clearTimeout(p.timer);
+    p.images.replaceChildren(gallery(key,selected[key],enlarge,pickers.map(picker => picker.value)));
+  }
   let active, pinned;
   function update() {
     const focus = active || (mobile.matches ? 'a' : null);
@@ -292,18 +330,21 @@ function render(data) {
     p.menu.title = row.name;
     p.menu.style.borderLeftColor = data.formations[row.formation][1];
     p.stats.replaceChildren();
-    for (const [name, value, range] of [['Annualized GeoFMs',row.y,row.yRange],[config[key].label,row.x,row.xRange]]) {
+    const [yLabel,xLabel] = key === 'a' ? ['Annualized GeoFM avg.', 'NAIP image model avg.']
+                                       : ['Annualized GeoFMs', 'Expert map'];
+    for (const [name, value, range] of [[yLabel,row.y,row.yRange],[xLabel,row.x,row.xRange]]) {
       const item = el('span',null,name+' ');
       item.append(el('strong',null,percent(value)));
       if (range) item.title = 'Model range ' + range.map(percent).join(' – ');
       p.stats.append(item);
     }
-    const count = el('span','rc-count',row.points.length+' test surveys');
+    const count = el('span','rc-count','Test surveys ');
+    count.append(el('strong',null,row.points.length));
     count.title = row.training + ' training surveys';
     p.stats.append(count);
     p.status.textContent = [row.name,...Array.from(p.stats.children, item => item.textContent)].join(', ');
     clearTimeout(p.timer);
-    const refresh = () => p.images.replaceChildren(gallery(key,row,enlarge));
+    const refresh = () => refreshGallery(key,p);
     if (immediate) refresh();
     else p.timer = setTimeout(refresh, 70);
   }
@@ -348,16 +389,16 @@ function render(data) {
   const caption = el('figcaption','rc-notes');
   const details = el('details');
   details.append(el('summary',null,'How to read the plots, map and imagery'),
-
-
-el('p',null,'For the plots, each point represents one vegetation alliance with at least five test surveys, and larger points indicate more surveys. The three annualized GeoFMs reported here are AlphaEarth, OlmoEarth v1.3 and TESSERA. The top three NAIP models reported here are DINOv3-Sat, ResNet50 and CRISP, ranked on the stratified test split. Each point plots mean recall across the three chosen models while the bars show the lowest to highest recall across the three chosen models, where recall is averaged across the 3 seeds per-model. Above the diagonal, annualized GeoFMs have higher recall.'),
-    el('p',null,'Panel A shows alliances present in the combined test set, while Panel B shows only alliances with enough accuracy assessment surveys to evaluate against expert maps. The map highlights test surveys for the selected alliance, with the letters indicating which panel the chosen example is from. Alliance examples were chosen to show a random survey from the geographic center of the region the alliance covers. When possible, Panel B shows two examples when possible, one where the survey is pure (only that alliance is present in a 135m radius), and one where the survey is mixed (multiple alliances present within 135m buffer of survey). All NAIP and Sentinel-2 imagery is taken from 2018, with cloud-masked pixels hatched out. For the expert map examples, the center dot indicates where the vegetation survey was taken, and the color key identifies the selected alliance.'));
-    // el('p',null,'All NAIP and Sentinel-2 imagery is taken from 2018, with cloud-masked pixels hatched out. For the expert map examples, the center dot indicates where the vegetation survey was taken, and the color key identifies the selected alliance.'));
+    el('p',null,'Each point represents an alliance with at least five test surveys. Larger points indicate more surveys. Panel A uses the combined test set. Panel B uses accuracy assessment surveys with expert maps. Above the diagonal, annualized GeoFMs have higher recall.'),
+    el('p',null,'Recall is averaged over three seeds per model, then over the three models in each family. Bars show the lowest and highest model recalls. Expert map recall comes directly from the mapped labels. Changing the model menus only changes the predictions for the pictured surveys.'),
+    el('p',null,'The letters on the California map mark the pictured surveys. Where available, Panel B shows a survey with only one mapped alliance present in the 135 m NAIP image data (B1), plus a survey with several mapped alliances present in the NAIP image data (B2). For each deep model, "Correct" means at least two of three training runs predicted the correct alliance for that survey. The expert map is correct when the label at the center dot matches that alliance. The color swatch identifies the alliance on the expert map.'),
+    el('p',null,'Panel A shows February, June and October Sentinel-2 imagery followed by NAIP imageery. Hatching indicates pixels masked by clouds. Click on an image to enlarge it and reveal additional data details.'));
   caption.append(details);
   grid.append(panels.a.node, map.panel, panels.b.node);
-  // map.panel.append(el('div','rc-explain','Example surveys are marked on the map.'));
-  root.replaceChildren(toolbar, switches, grid, legend, caption, dialog);
+  map.panel.append(legend);
+  root.replaceChildren(toolbar, controls, switches, grid, caption, dialog);
   function restore() {
+    for (const picker of pickers) picker.selectedIndex = 0;
     active = null;
     pinned = false;
     for (const key of ['a','b']) show(key,data[key].find(r => r.name === config[key].initial),true);
