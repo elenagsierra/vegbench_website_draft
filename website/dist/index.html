@@ -96,12 +96,20 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
       <header class="figure-intro">
         <h3 id="surveys-title">Where do California’s vegetation alliances occur?</h3>
-        <p>Here you can interactively explore the highly diverse, long-tailed <span class="benchmark-name">VegBench</span> vegetation survey. Follow the rings from broad vegetation classes at the center to individual alliances at the edge. Select a segment to see survey locations for that vegetation type, alongside aerial and satellite image examples.</p>
+        <p>Here you can interactively explore the highly diverse, long-tailed <span class="benchmark-name">VegBench</span> vegetation surveys. Follow the rings from broad vegetation classes at the center to individual alliances at the edge. Select a segment to see survey locations for that vegetation type, alongside aerial and satellite image examples.</p>
       </header>
       <figure class="paper-figure" data-paper-figure="overview" aria-labelledby="surveys-title">
         <div id="vegetation-figure" aria-label="Interactive vegetation hierarchy, survey map, and imagery">
           <p>Loading the vegetation figure…</p>
         </div>
+        <figcaption class="rc-notes">
+          <details>
+            <summary>How to read the vegetation hierarchy, map and imagery</summary>
+            <p>The VegBench vegetation hierarchy donut displays the relative number of surveys for every vegetation type in the dataset. Colors groups are assigned to the 6 broad formation classes, then randomly assigned at finer vegetation hierarchy levels. Due to the significant number of vegtation classes, some colors may repeat within a group. Each wedge of a ring represents the relative proportion of the coarser vegetation type that corresponds to that vegetation type.</p>
+              
+              <p>At the top, the selected vegetation type is named, and the full hierarchy from formation class to the selected type is shown. The smaller donut legend shows which level of the vegetation hierarchy is being shown. The map of California visualizes all surveys for the selected vegetation type, with the colors corresponding to the alliance-level color palette for that vegetation type. Finally, the representative examples show a NAIP and Sentinel-2 image chip for a randomly-selected survey of that vegetation type. Click the full hierachy dropdown to see the full vegetation hierarchy for the given example.</p>
+          </details>
+        </figcaption>
       </figure>
       <!-- <h2 id="results-title">Paper Results</h2> -->
       <!-- <p>On <span class="benchmark-name">VegBench</span>, we see that as label granularity increases, model performance drops no matter the remote sensing training data used. Current representations capture broad ecological structure but fall far short of the fine-grained distinctions required for operational vegetation mapping, with large gaps remaining for rare, structurally, and phenologically distinctive communities. By making ecological resolution measurable, \VegBench provides a testbed for developing geospatial models that can support the vegetation mapping conservationists and land managers need. </p> -->
@@ -123,6 +131,12 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
       </header>
       <figure class="paper-figure" data-paper-figure="results" aria-labelledby="hierarchy-title">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
+        <figcaption class="rc-notes">
+          <details>
+            <summary>How to read the model comparison table</summary>
+            <p>Reported numbers are the average accuracy for that vegetation type, for that model, with mean and std. deviation across the 3 seeds reported. The number of surveys of that type are annotated next to the vegetation name as well. You can toggle which test partition and which accuracy metric to report using the controls at the top of the table. The annotated numbers next to the vegetation type indicates how deep in the hierarchy that particular vegetation type sits.</p>
+          </details>
+        </figcaption>
       </figure>
       <!-- <div id="load-error" class="load-error" role="alert" hidden></div>
       <div class="cohort-tabs" role="group" aria-label="Test cohort">
@@ -165,7 +179,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
     <section id="data-citation" aria-labelledby="data-title">
       <h2 id="data-title">How to cite <span class="benchmark-name">VegBench</span> and its datasets</h2>
       <div id="citations" class="citations" aria-labelledby="citations-title">
-        <p>There are countless volunteers, field staff, and researchers who have collected data for and contributed to the VegCAMP data underpinning <span class="benchmark-name">VegBench</span>. As such, when you use and cite <span class="benchmark-name">VegBench</span> in your own work, please cite both our benchmark paper and also these original data sources. Along with the bibtex for our benchmark paper, we provide various options for citing these primary data below.</p>
+        <p>There are countless volunteers, field staff, and researchers who have contributed to the creation of the <a href="https://wildlife.ca.gov/Data/VegCAMP">VegCAMP</a> data underpinning <span class="benchmark-name">VegBench</span>. When you use and cite our benchmark, please be sure to also cite these original data sources. Below, we provide easy drop-in ways to cite these primary data in your own work.</p>
 
          <div class="bibtex-container">
     <button class="copy-btn" onclick="copyBibtex(this)">

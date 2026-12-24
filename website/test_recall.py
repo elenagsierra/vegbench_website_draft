@@ -35,6 +35,23 @@ class RecallFigure(unittest.TestCase):
                 self.assertEqual(second['hits']['ResNet50'], 2)
                 self.assertEqual([e['tiles'][1]['correct'] for e in (first, second)], [True, False])
 
+    def test_expert_map_swatches(self):
+        data = json.loads((ROOT / 'recall.json').read_text())
+        for row in data['b']:
+            for site in row['examples']:
+                tile = site['tiles'][1]
+                self.assertRegex(tile['mappedColor'], r'^#[0-9a-fA-F]{6}$')
+                self.assertEqual(tile['correct'], tile['mapped'] == row['name'])
+                if tile['correct']:
+                    self.assertEqual(tile['mappedColor'], tile['color'])
+        by_name = {row['name']: row['examples'] for row in data['b']}
+        mixed = by_name['Adenostoma sparsifolium'][1]['tiles'][1]
+        self.assertEqual((mixed['mapped'], mixed['mappedColor']), ('Quercus berberidifolia', '#1787f0'))
+        self.assertEqual(mixed['color'], '#2ab3f1')
+        absent = by_name['Alnus rhombifolia'][0]['tiles'][1]
+        self.assertIsNone(absent['color'])
+        self.assertEqual(absent['mappedColor'], '#e94024')
+
     def test_sentinel_visibility(self):
         data = json.loads((ROOT / 'recall.json').read_text())
         scenes = {(row['name'], month): tile for row in data['a']

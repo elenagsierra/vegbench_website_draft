@@ -1,3 +1,5 @@
+import {createScaleBar} from './figure.mjs';
+
 // Figure 5. Only the current examples are requested, even on a fast pointer sweep.
 const root = document.querySelector('#recall-figure');
 const dataURL = new URL('./data/recall/recall.json', import.meta.url);
@@ -209,10 +211,11 @@ function gallery(key, row, enlarge, models) {
       const tile = example.tiles[j];
       const cell = el('div','rc-cell');
       const label = labels[j];
+      const isSentinel = key === 'a' && j > 0;
       if (!tile) cell.append(el('span','rc-missing','Unavailable'));
       else {
         const isMap = tile.correct !== undefined;
-        const info = [key==='a' && j ? 'Sentinel-2' : '', label];
+        const info = isSentinel ? ['Sentinel-2', label] : [label];
         if (tile.paper && key === 'b') info.push('Figure 5');
         if (isMap) info.push('Mapped as ' + tile.mapped);
         if (tile.dates) {
@@ -231,11 +234,15 @@ function gallery(key, row, enlarge, models) {
         img.addEventListener('error', () => thumb.replaceWith(el('span','rc-missing','Unavailable')));
         thumb.append(img);
         if (isMap) thumb.classList.add('rc-expert');
-        thumb.onclick = () => enlarge(row.name, description, thumb, tile);
+        thumb.onclick = () => enlarge(row.name, thumb, tile);
         cell.append(thumb);
       }
       if (key === 'b' && j === 0) cell.append(el('span','rc-site',site));
-      const caption = el('div','rc-caption', label);
+      const caption = el('div','rc-caption');
+      if (isSentinel) {
+        caption.append(el('span','rc-sensor-full','Sentinel-2 ' + label.slice(0,3)),
+                       el('span','rc-sensor-short','S2 ' + label));
+      } else caption.textContent = label;
       if (tile?.color) {
         const swatch = el('i','rc-swatch');
         swatch.style.background = tile.color;
@@ -250,6 +257,26 @@ function gallery(key, row, enlarge, models) {
   return strip;
 }
 
+function zoomTitle(name, tile) {
+  if (tile.correct === undefined) return el('h4',null,name);
+
+  const title = el('h4','rc-map-key');
+  function entry(label, alliance, color) {
+    const item = el('span','rc-map-entry');
+    const swatch = el('i','rc-swatch');
+    if (color) swatch.style.background = color;
+    else swatch.classList.add('rc-absent');
+    item.append(el('span','rc-map-source',label), swatch, el('span',null,alliance));
+    title.append(item);
+  }
+  if (tile.correct) entry('Expert map and field survey', name, tile.mappedColor);
+  else {
+    entry('Expert map alliance at survey point', tile.mapped, tile.mappedColor);
+    entry('Field recorded alliance at survey point', name, tile.color);
+  }
+  return title;
+}
+
 function render(data) {
   const mobile = matchMedia('(max-width: 940px)');
   const grid = el('div','rc-grid-layout');
@@ -257,18 +284,12 @@ function render(data) {
   const map = surveyMap(data), panels = {}, selected = {};
   const dialog = el('dialog','rc-dialog');
   dialog.setAttribute('aria-label','Survey imagery');
-  function enlarge(name, description, thumb, tile) {
+  function enlarge(name, thumb, tile) {
     const close = button('rc-action','Close');
     close.onclick = () => dialog.close();
     const image = el('div',thumb.className);
-    image.append(thumb.firstChild.cloneNode());
-    const title = el('h4',null,name);
-    if (tile.color) {
-      const swatch = el('i','rc-swatch');
-      swatch.style.background = tile.color;
-      title.prepend(swatch);
-    }
-    dialog.replaceChildren(close, title, image, el('div',null,description+' · '+tile.meters+' m across'));
+    image.append(thumb.firstChild.cloneNode(), createScaleBar(tile.meters));
+    dialog.replaceChildren(close, zoomTitle(name,tile), image);
     dialog.showModal();
   }
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
@@ -276,8 +297,7 @@ function render(data) {
   const unpin = button('rc-action','Unpin');
   unpin.onclick = () => { pinned = false; update(); };
   const reset = button('rc-action','Reset figure');
-  const hint = el('span','rc-hint');
-  toolbar.append(hint, unpin, reset);
+  toolbar.append(unpin, reset);
   const controls = el('div','rc-models');
   const pickers = [];
   for (const [source, label] of [['global','Annualized GeoFM'],['naip','NAIP image model']]) {
@@ -291,7 +311,7 @@ function render(data) {
     field.append(picker);
     controls.append(field);
   }
-  controls.append(el('span',null,''));
+  controls.append(toolbar);
   function refreshGallery(key,p) {
     clearTimeout(p.timer);
     p.images.replaceChildren(gallery(key,selected[key],enlarge,pickers.map(picker => picker.value)));
@@ -306,9 +326,6 @@ function render(data) {
       p.chart.update(data[key].indexOf(row), active === key);
     }
     unpin.hidden = !pinned;
-    hint.textContent = pinned ? (mobile.matches ? 'Selection pinned.' : 'Selection pinned. Click another point to change it.')
-      : mobile.matches ? 'Tap a point or choose an alliance. Tap an image to enlarge it.'
-      : 'Hover over a point to explore an alliance. Click to pin it, or choose a name from either menu.';
     map.update(focus, selected);
   }
   function show(key, row, immediate) {
@@ -389,14 +406,15 @@ function render(data) {
   const caption = el('figcaption','rc-notes');
   const details = el('details');
   details.append(el('summary',null,'How to read the plots, map and imagery'),
+    el('p',null,'Hover over a point to explore an alliance. Click or tap a point to pin it, or choose an alliance from either menu. Select another point to change the selection or choose Unpin to resume hovering. Click or tap an image to enlarge it. Clicking reset figure resets the figure to the original default alliances and models.'),
     el('p',null,'Each point represents an alliance with at least five test surveys. Larger points indicate more surveys. Panel A uses the combined test set. Panel B uses accuracy assessment surveys with expert maps. Above the diagonal, annualized GeoFMs have higher recall. Recall is averaged over three seeds per model, then over the three models in each grouping. Bars show the lowest and highest model recalls for that alliance. Expert map recall comes directly from the mapped labels. The model dropdown menus change which models are being compared for the pictured surveys. For each deep model, "Correct" means at least two of three training runs predicted the correct alliance for that survey.'),
     // el('p',null,''),
-    el('p',null,'The letters on the California map mark the pictured surveys. Where available, Panel B shows a survey with only one mapped alliance present in the 135 m NAIP image data (B1), plus a survey with several mapped alliances present in the NAIP image data (B2). The expert map is correct when the label at the center dot matches that alliance. Clicking on the expert map will enlarge it and show the label of the expert-mapped alliance for that example survey.'),
-    el('p',null,'Panel A shows February, June and October Sentinel-2 imagery followed by NAIP imagery. Panel B shows only NAIP imagery to enable easier visual comparison to the fine-scale expert maps. Hatching indicates pixels masked by clouds. Click on an image to enlarge it and reveal additional data details.'));
+    el('p',null,'The letters on the California map mark the pictured surveys. Where available, Panel B shows a survey with only one mapped alliance present in the 135 m NAIP image data (B1), plus a survey with several mapped alliances present in the NAIP image data (B2). The expert map is correct when the label at the center dot matches that alliance. Enlarge an expert map to compare the alliance at the center dot with the field survey. A striped gray swatch means no polygon in the image shows the surveyed alliance.'),
+    el('p',null,'Panel A shows February, June and October Sentinel-2 imagery followed by NAIP imagery. Panel B shows only NAIP imagery to enable easier visual comparison to the fine-scale expert maps. Hatching in the remote sensing imagery indicates pixels masked by clouds.'));
   caption.append(details);
   grid.append(panels.a.node, map.panel, panels.b.node);
   map.panel.append(legend);
-  root.replaceChildren(toolbar, controls, switches, grid, caption, dialog);
+  root.replaceChildren(controls, switches, grid, caption, dialog);
   function restore() {
     for (const picker of pickers) picker.selectedIndex = 0;
     active = null;

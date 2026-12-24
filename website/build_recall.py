@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageColor
 
 DIST = Path(__file__).resolve().parent / 'dist'
 OUTPUT = DIST / 'data/recall'
@@ -132,6 +132,9 @@ def example(directory, crops, record, panel, prefix, survey, hits, featured_fold
                 assert image.getchannel('A').getextrema() == (0, 0)
             else:
                 assert image.getbbox()
+            if source == 'expert':
+                pixels = image.convert('RGBA').getcolors(image.width * image.height)
+                visible = {pixel[:3] for _, pixel in pixels if pixel[3]}
             if featured_folder:
                 image.save(OUTPUT / path, lossless=True, exact=True)
             else:
@@ -142,9 +145,15 @@ def example(directory, crops, record, panel, prefix, survey, hits, featured_fold
         if source == 'expert':
             assert crop['patch_purity'] == record['map_purity_135m']
             legend = json.loads((folder / 'expert_legend.json').read_text())
-            tile.update(correct=bool(float(record['map_correct'])), mapped=record['map_alliance'],
+            mapped = record['map_alliance']
+            mapped_color = legend[mapped]['color']
+            assert ImageColor.getrgb(mapped_color) in visible, (folder, mapped)
+            survey_color = legend.get(record['alliance'], {}).get('color')
+            if survey_color and ImageColor.getrgb(survey_color) not in visible:
+                survey_color = None
+            tile.update(correct=bool(float(record['map_correct'])), mapped=mapped,
                         pure=crop['patch_purity'] == 'pure',
-                        color=legend.get(record['alliance'], {}).get('color'))
+                        color=survey_color, mappedColor=mapped_color)
         else:
             percent = 100 * crop['valid_pixel_fraction']
             tile.update(dates=sorted({d[:10] for d in crop['acquisition_dates']}),

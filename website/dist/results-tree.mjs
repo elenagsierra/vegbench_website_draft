@@ -1,5 +1,10 @@
 import {classifiedHierarchy,treeIndex,visibleTree,scoreColor} from './results-tree-model.mjs';
 const text=(tag,className,value)=>{const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;};
+const familyLabels = {
+  'Time Series GeoFMs': 'Annualized GeoFM',
+  'NAIP images': 'NAIP image model',
+  'Feature baselines': 'Feature baseline',
+};
 const shortName=node=>node.depth===0?(node.name.match(/\(([^)]+)\)/)?.[1]||node.name):node.name;
 export async function initializeResultsTree(container){
   try{
@@ -35,9 +40,7 @@ export function renderResultsTree(container,data){
     cohorts.append(button);cohortButtons.set(id,button);
   }
   document.addEventListener('vegbench:cohort',event=>{cohort=event.detail;render();});
-  const metricControls=text('div','tree-metric-controls');
-  metricControls.append(metrics,text('p','tree-seed-note','Mean ± sample SD over 3 seeds · %'));
-  toolbar.append(cohorts,metricControls,searchLabel,modelMenu);
+  toolbar.append(cohorts,metrics,searchLabel,modelMenu);
   const wrap=text('div','tree-table-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Expandable vegetation results. Scroll for more rows and model columns.');
   const table=text('table','tree-table'),caption=text('caption','sr-only','Models as columns and vegetation hierarchy as expandable rows. Scores are percentages.'),head=text('thead'),body=text('tbody');
   table.append(caption,head,body);wrap.append(table);
@@ -53,7 +56,7 @@ export function renderResultsTree(container,data){
     modelSummary.textContent=`Models (${models.length})`;
     for(const input of modelInputs)input.disabled=input.checked&&selected.size===1;
     const header=text('tr'),corner=text('th','tree-corner','Vegetation hierarchy');corner.scope='col';header.append(corner);
-    for(const model of models){const cell=text('th');cell.scope='col';cell.append(text('span','tree-model-name',model.name),text('span','tree-model-family',model.family));header.append(cell);}
+    for(const model of models){const cell=text('th');cell.scope='col';cell.append(text('span','tree-model-name',model.name),text('span','tree-model-family',familyLabels[model.family] ?? model.family));header.append(cell);}
     head.replaceChildren(header);body.replaceChildren();
     for(const node of rows){
       const row=text('tr');row.dataset.resultNode=node.id;row.dataset.depth=node.depth;

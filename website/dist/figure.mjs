@@ -5,6 +5,16 @@ function html(tag,className,text){const node=document.createElement(tag);if(clas
 function svg(tag,attributes){const node=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);return node;}
 const dateRange=dates=>{const days=[...new Set(dates.map(date=>date.slice(0,10)))].sort();return days.length>1?`${days[0]} – ${days.at(-1)} composite`:days[0]||'Date unavailable';};
 
+export function createScaleBar(footprintMetres){
+  const scale=imageScale(footprintMetres);
+  const bar=html('span','image-scale');
+  bar.style.width=scale.percent+'%';
+  bar.setAttribute('role','img');
+  bar.setAttribute('aria-label','Scale bar: '+scale.label);
+  bar.append(html('span','image-scale-label',scale.label),html('span','image-scale-line'));
+  return bar;
+}
+
 export async function initializeFigure(container){
   try{
     const response=await fetch(new URL('./data/figure/figure.json',import.meta.url));
@@ -134,11 +144,8 @@ export function renderFigure(container,data){
           const image=html('img');image.src=new URL(metadata.url,import.meta.url).href;image.alt=`${source==='naip'?'NAIP':'Sentinel-2'} RGB example of ${alliance.name}`;
           image.width=224;image.height=224;image.loading='lazy';image.decoding='async';
           image.addEventListener('error',()=>image.replaceWith(html('p','image-unavailable','Image could not be loaded.')),{once:true});
-          const thumbnail=html('div','image-thumbnail'),scale=imageScale(metadata.footprint_m);
-          const bar=html('span','image-scale');bar.style.width=`${scale.percent}%`;
-          bar.setAttribute('role','img');bar.setAttribute('aria-label',`Scale bar: ${scale.label}`);
-          bar.append(html('span','image-scale-label',scale.label),html('span','image-scale-line'));
-          thumbnail.append(image,bar);
+          const thumbnail=html('div','image-thumbnail');
+          thumbnail.append(image,createScaleBar(metadata.footprint_m));
           const dates=dateRange(metadata.dates);image.title=dates;
           imageFigure.append(thumbnail,html('figcaption','sr-only',dates));
         }else imageFigure.append(html('p','image-unavailable','Required imagery pair unavailable. Publication blocked.'));
