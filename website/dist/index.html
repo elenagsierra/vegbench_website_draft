@@ -18,9 +18,9 @@
     <a class="wordmark" href="#overview"><img src="./VegBenchLogo.svg" alt="" width="28" height="31"><span>VEGBENCH</span></a>
     <nav aria-label="Main navigation">
       <a href="#overview">Overview</a>
-      <a href="#explore-title">Explore the data</a>
       <a href="#quickstart">Use the benchmark</a>
-      <a href="#results">Results</a>
+      <a href="#explore-results">Explore the data & results</a>
+      <!-- <a href="#results">Results</a> -->
       <a href="#data-citation">Data &amp; citation</a>
     </nav>
   </header>
@@ -30,9 +30,9 @@
       <h1 class="brand-heading"><img class="brand-logo" src="./VegBenchLogo.svg" alt="" width="193" height="211"><span class="brand-name"><span class="brand-veg">Veg</span>Bench</span></h1>
       <!-- EDIT: paper subtitle, authors and affiliations. -->
       <p class="subtitle placeholder">Evaluating the Ecological Resolution of Geospatial Models with Expert Field Surveys</p>
-      <p class="authors placeholder">Lauren E. Gillespie*, Elena Sierra*, Kevin Valencia, Sherrie Wang, Sara Beery</p>
-      <p class="authors placeholder tiny">MIT · University of Michigan Ann Arbor</p>
-      <p class="authors placeholder tiny">*Equal contribution</p>
+      <p class="authors placeholder">Lauren E. Gillespie*<sup>1,2</sup>, Elena Sierra*<sup>1</sup>, Kevin Valencia<sup>2</sup>, Sherrie Wang†<sup>1</sup>, Sara Beery†<sup>1</sup></p>
+      <p class="authors placeholder tiny"><sup>1</sup> MIT · <sup>2</sup> University of Michigan Ann Arbor</p>
+      <p class="authors placeholder tiny">*Equal contribution, †equal supervision.</p>
       <div class="resource-links">
         <span class="resource-link">Paper Coming Soon</span>
         <a class="resource-link" href="https://github.com/elenagsierra/VegBench" target="_blank" rel="noopener">GitHub</a>
@@ -52,14 +52,8 @@
           <span class="benchmark-name">VegBench</span> offers the geospatial AI community a much needed testbed to assess whether and when models capture <em>ecologically-meaningful</em> variation.
         </p>
       </div>
-
-      <figure class="paper-figure" data-paper-figure="overview">
-         <h2 id="explore-title">Explore the data</h2>
-        <div id="vegetation-figure" aria-label="Interactive vegetation hierarchy, survey map, and imagery">
-          <p>Loading the vegetation figure…</p>
-        </div>
-      </figure>
     </section>
+
 
     <section id="quickstart" aria-labelledby="quickstart-title">
       <h2 id="quickstart-title">Use the benchmark</h2>
@@ -96,15 +90,37 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
       <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">More inference details on GitHub</a>
     </section>
 
-    <section id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Paper Results</h2>
-      <figure class="results-headline" id="recall-figure" aria-label="Alliance recall by model and survey location">
+    <section id="explore-results" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the data and results</h2>
+
+      <header class="figure-intro">
+        <h3 id="surveys-title">Where do California’s vegetation alliances occur?</h3>
+        <p>Here you can interactively explore the highly diverse, long-tailed <span class="benchmark-name">VegBench</span> vegetation survey. Follow the rings from broad vegetation classes at the center to individual alliances at the edge. Select a segment to see survey locations for that vegetation type, alongside aerial and satellite image examples.</p>
+      </header>
+      <figure class="paper-figure" data-paper-figure="overview" aria-labelledby="surveys-title">
+        <div id="vegetation-figure" aria-label="Interactive vegetation hierarchy, survey map, and imagery">
+          <p>Loading the vegetation figure…</p>
+        </div>
+      </figure>
+      <!-- <h2 id="results-title">Paper Results</h2> -->
+      <!-- <p>On <span class="benchmark-name">VegBench</span>, we see that as label granularity increases, model performance drops no matter the remote sensing training data used. Current representations capture broad ecological structure but fall far short of the fine-grained distinctions required for operational vegetation mapping, with large gaps remaining for rare, structurally, and phenologically distinctive communities. By making ecological resolution measurable, \VegBench provides a testbed for developing geospatial models that can support the vegetation mapping conservationists and land managers need. </p> -->
+
+      <header class="figure-intro" id="results">
+        <h3 id="recall-title">Which alliances do models recognize most often?</h3>
+        <p>Recall measures how often a model or map correctly identifies a surveyed alliance. Each point compares annualized GeoFMs with models that use a single NAIP image or with expert maps. Click on a point to start exploring which models predict what alliances better or worse.</p>
+      </header>
+      <figure class="results-headline" id="recall-figure" aria-labelledby="recall-title">
         <picture>
           <source media="(max-width: 700px)" srcset="./media/website_fig_vert.svg" width="614" height="978">
           <img src="./media/website_fig_land.svg" width="1228" height="496" alt="Vegetation classification accuracy across hierarchy levels and hierarchical accuracy by model family. Expert maps achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs.">
         </picture>
       </figure>
-      <figure class="paper-figure" data-paper-figure="results">
+
+      <header class="figure-intro">
+        <h3 id="hierarchy-title">How does performance change with ecological resolution?</h3>
+        <p>Here you can explore how model performance changes along vegetation hierarchy. Expand a row to see how models perform on more fine-grained vegetation types. You can compare accuracy or F1 scores across all models and baselines evaluated in the original paper using the righthand dropdown menu.</p>
+      </header>
+      <figure class="paper-figure" data-paper-figure="results" aria-labelledby="hierarchy-title">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
       </figure>
       <!-- <div id="load-error" class="load-error" role="alert" hidden></div>
@@ -143,10 +159,12 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
       <div class="table-foot"><span id="result-count"></span><span>Mean ± SD · 3 seeds · scores in %</span></div> -->
     </section>
 
+
+
     <section id="data-citation" aria-labelledby="data-title">
-      <h2 id="data-title">Data &amp; citation</h2>
+      <h2 id="data-title">How to cite <span class="benchmark-name">VegBench</span> and its datasets</h2>
       <div id="citations" class="citations" aria-labelledby="citations-title">
-        <p>There are countless volunteers, field staff, and researchers who have collected data for and contributed to the VegCAMP data underpinning VegBench. As such, when you use and cite <span class="benchmark-name">VegBench</span> in your own work, please cite both our benchmark paper and also these original data sources. Along with the bibtex for our benchmark paper, we provide various options for citing these primary data below.</p>
+        <p>There are countless volunteers, field staff, and researchers who have collected data for and contributed to the VegCAMP data underpinning <span class="benchmark-name">VegBench</span>. As such, when you use and cite <span class="benchmark-name">VegBench</span> in your own work, please cite both our benchmark paper and also these original data sources. Along with the bibtex for our benchmark paper, we provide various options for citing these primary data below.</p>
 
          <div class="bibtex-container">
     <button class="copy-btn" onclick="copyBibtex(this)">
@@ -176,7 +194,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
         </article> -->
 
         <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
-          <h4 id="citation-files-title">VegBench primary data source citation files</h4>
+          <h4 id="citation-files-title"><span class="benchmark-name">VegBench</span> primary sources citation files</h4>
           <ul class="citation-files">
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX <span class="citation-format">.bib</span></a></strong><p>Original BIOS vegetation data sources. Please also cite these when you cite <span class="benchmark-name">VegBench</span>.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.txt" download>Reference list <span class="citation-format">.txt</span></a></strong><p>Chicago-style citations for vegetation survey sources used in VegBench.</p></div></li>

@@ -66,8 +66,8 @@ export function renderFigure(container,data){
     selectedPaths.set(segment.id,path);donut.append(path);
   }
   donut.append(centerCount,centerLabel);
-  donutPanel.append(html('h3',null,'VegBench Vegetation hierarchy'),donut);
-  const mapTitle=html('h3',null,'VegBench survey locations');
+  donutPanel.append(html('h4',null,'VegBench Vegetation hierarchy'),donut);
+  const mapTitle=html('h4',null,'VegBench survey locations');
   const mapWrap=html('div','figure-map');mapWrap.style.aspectRatio=`${data.map.width} / ${data.map.height}`;
   const boundary=html('img');boundary.src=new URL('./data/figure/california.svg',import.meta.url).href;boundary.alt='California boundary';boundary.width=Math.ceil(data.map.width);boundary.height=Math.ceil(data.map.height);
   const canvas=html('canvas');canvas.setAttribute('role','img');
@@ -90,9 +90,9 @@ export function renderFigure(container,data){
   const galleryPanel=html('div','gallery-panel');
   panels.append(donutPanel,mapPanel,galleryPanel);
   const selection=html('p','figure-selection');selection.setAttribute('aria-live','polite');
-  const galleryTitle=html('h3','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
+  const galleryTitle=html('h4','gallery-title'),gallery=html('div','imagery-gallery'),overflow=html('p','gallery-overflow');
   galleryPanel.append(galleryTitle,gallery,overflow);
-  container.replaceChildren(...[notice,intro,selection,panels,controls].filter(Boolean));
+  container.replaceChildren(...[notice,selection,panels, intro, controls].filter(Boolean));
   function drawMap(){
     const width=mapWrap.clientWidth||data.map.width,ratio=window.devicePixelRatio||1;
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(width*data.map.height/data.map.width*ratio);
@@ -119,7 +119,7 @@ export function renderFigure(container,data){
     gallery.replaceChildren();
     for(const alliance of result.items){
       const example=data.examples[alliance.name],card=html('article','alliance-card');
-      const heading=html('h4',null,alliance.name);heading.title=alliance.name;heading.style.borderLeftColor=alliance.representative.color;
+      const heading=html('h5',null,alliance.name);heading.title=alliance.name;heading.style.borderLeftColor=alliance.representative.color;
       card.append(heading);
       const hierarchy=html('ol','image-hierarchy');
       const path=example?.hierarchy||alliance.representative.path;
@@ -129,7 +129,7 @@ export function renderFigure(container,data){
       const pair=html('div','image-pair');
       for(const source of ['naip','sentinel']){
         const imageFigure=html('figure'),metadata=example?.[source];
-        imageFigure.append(html('h5',null,source==='naip'?'NAIP':'Sentinel-2'));
+        imageFigure.append(html('h6',null,source==='naip'?'NAIP':'Sentinel-2'));
         if(metadata){
           const image=html('img');image.src=new URL(metadata.url,import.meta.url).href;image.alt=`${source==='naip'?'NAIP':'Sentinel-2'} RGB example of ${alliance.name}`;
           image.width=224;image.height=224;image.loading='lazy';image.decoding='async';

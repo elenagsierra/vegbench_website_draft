@@ -109,7 +109,7 @@ function surveyMap(data) {
   canvas.setAttribute('role','img');
   const name = el('div','rc-focus-name');
   map.append(boundary, canvas);
-  panel.append(el('h3',null,'VegBench test surveys'), name, map);
+  panel.append(el('h4',null,'VegBench test surveys'), name, map);
   let key, selection;
   function draw() {
     if (!map.clientWidth || !selection) return;
@@ -262,7 +262,7 @@ function render(data) {
     close.onclick = () => dialog.close();
     const image = el('div',thumb.className);
     image.append(thumb.firstChild.cloneNode());
-    const title = el('h3',null,name);
+    const title = el('h4',null,name);
     if (tile.color) {
       const swatch = el('i','rc-swatch');
       swatch.style.background = tile.color;
@@ -361,7 +361,7 @@ function render(data) {
   for (const key of ['a','b']) {
     const cfg = config[key], rows = data[key], letter = key.toUpperCase();
     const node = el('div','rc-side rc-'+key);
-    const title = el('h3',null,cfg.title);
+    const title = el('h4',null,cfg.title);
     title.prepend(el('span','rc-letter',letter));
     title.append(el('span','rc-total',rows.length+' alliances'));
     const menu = el('select','rc-alliance');
@@ -389,10 +389,10 @@ function render(data) {
   const caption = el('figcaption','rc-notes');
   const details = el('details');
   details.append(el('summary',null,'How to read the plots, map and imagery'),
-    el('p',null,'Each point represents an alliance with at least five test surveys. Larger points indicate more surveys. Panel A uses the combined test set. Panel B uses accuracy assessment surveys with expert maps. Above the diagonal, annualized GeoFMs have higher recall.'),
-    el('p',null,'Recall is averaged over three seeds per model, then over the three models in each family. Bars show the lowest and highest model recalls. Expert map recall comes directly from the mapped labels. Changing the model menus only changes the predictions for the pictured surveys.'),
-    el('p',null,'The letters on the California map mark the pictured surveys. Where available, Panel B shows a survey with only one mapped alliance present in the 135 m NAIP image data (B1), plus a survey with several mapped alliances present in the NAIP image data (B2). For each deep model, "Correct" means at least two of three training runs predicted the correct alliance for that survey. The expert map is correct when the label at the center dot matches that alliance. The color swatch identifies the alliance on the expert map.'),
-    el('p',null,'Panel A shows February, June and October Sentinel-2 imagery followed by NAIP imageery. Hatching indicates pixels masked by clouds. Click on an image to enlarge it and reveal additional data details.'));
+    el('p',null,'Each point represents an alliance with at least five test surveys. Larger points indicate more surveys. Panel A uses the combined test set. Panel B uses accuracy assessment surveys with expert maps. Above the diagonal, annualized GeoFMs have higher recall. Recall is averaged over three seeds per model, then over the three models in each grouping. Bars show the lowest and highest model recalls for that alliance. Expert map recall comes directly from the mapped labels. The model dropdown menus change which models are being compared for the pictured surveys. For each deep model, "Correct" means at least two of three training runs predicted the correct alliance for that survey.'),
+    // el('p',null,''),
+    el('p',null,'The letters on the California map mark the pictured surveys. Where available, Panel B shows a survey with only one mapped alliance present in the 135 m NAIP image data (B1), plus a survey with several mapped alliances present in the NAIP image data (B2). The expert map is correct when the label at the center dot matches that alliance. Clicking on the expert map will enlarge it and show the label of the expert-mapped alliance for that example survey.'),
+    el('p',null,'Panel A shows February, June and October Sentinel-2 imagery followed by NAIP imagery. Panel B shows only NAIP imagery to enable easier visual comparison to the fine-scale expert maps. Hatching indicates pixels masked by clouds. Click on an image to enlarge it and reveal additional data details.'));
   caption.append(details);
   grid.append(panels.a.node, map.panel, panels.b.node);
   map.panel.append(legend);
