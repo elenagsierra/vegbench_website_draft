@@ -106,6 +106,10 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
           <img src="./media/website_fig_land.svg" width="1228" height="496" alt="Vegetation classification accuracy across hierarchy levels and hierarchical accuracy by model family. Expert maps achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs.">
         </picture>
       </figure>
+      <p>Across the evaluated models, we observe a large decrease in performance as we move to finer levels of the vegetation hierarchy (as expected).
+        As many conservation decisions depend on predictions at the group, alliance, and association level, the evaluated models are not yet suitable for these conservation decisions given their low accuracies at these levels.
+        In contrast, the expert maps, which also use remote sensing data for photo interpretation, achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs, showing a wide gap between model capabilities and the current expert mapping process.
+      </p>
       <figure class="paper-figure" data-paper-figure="results">
         <div id="hierarchy-results" class="hierarchy-results" aria-label="Interactive hierarchical model comparison"><p>Loading hierarchy explorer…</p></div>
       </figure>
