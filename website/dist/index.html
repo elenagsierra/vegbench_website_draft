@@ -58,7 +58,32 @@
 
     <section id="quickstart" aria-labelledby="quickstart-title">
       <h2 id="quickstart-title">Use the benchmark</h2>
-      <p>To download the benchmark code, run the following snippet.</p>
+
+      <div class="benchmark-resources">
+        <!-- <h3 id="resources-title"><span class="benchmark-name">VegBench</span> inference and data</h3> -->
+        <ul class="resource-cards" aria-labelledby="resources-title">
+          <li>
+            <div>
+              <strong><a href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">Inference guide <span>on GitHub</span></a></strong>
+              <p>See the README for input formats and example commands for evaluating predictions and frozen embeddings.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong><a href="https://huggingface.co/datasets/elenagsierra/VegBench/tree/main/benchmark" target="_blank" rel="noopener">Benchmark CSV <span>on Hugging Face</span></a></strong>
+              <p>Use <code>benchmark.csv</code> to look up survey IDs, vegetation labels, and the training, validation, and test splits for 43,227 surveys.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong><a href="https://huggingface.co/datasets/elenagsierra/VegBench/tree/main/imagery" target="_blank" rel="noopener">Imagery <span>on Hugging Face</span></a></strong>
+              <p>Browse NAIP, Sentinel-2, Landsat, and HLS imagery in the <code>fixed</code> and <code>coregistered</code> folders.</p>
+            </div>
+          </li>
+        </ul>
+        <!-- <p class="resource-note">To download the CSV or imagery, sign in to Hugging Face and accept the <a href="https://huggingface.co/datasets/elenagsierra/VegBench">dataset terms</a>.</p> -->
+      </div>
+      <p>Use the following snippet to install the <span class="benchmark-name">VegBench</span> toolkit. Then, follow the prediction workflow to evaluate your model's outputs with the benchmark, or use the frozen embedding workflow to train and evaluate classifiers on existing embeddings.</p>
       <div class="code-block">
         <div class="code-heading"><span>Install</span><button type="button" data-copy-target="install-code">Copy</button></div>
         <pre><code id="install-code">git clone https://github.com/elenagsierra/VegBench.git
@@ -70,17 +95,15 @@ python3 -m pip install .</code></pre>
         <button id="embeddings-tab" type="button" role="tab" aria-selected="false" aria-controls="embeddings-panel" tabindex="-1">Frozen embeddings</button>
       </div>
       <div id="predictions-panel" role="tabpanel" aria-labelledby="predictions-tab">
-        <p>This code snippet trains on the training split and select models using validation macro-F1. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. IDs must match <code>SurveyID</code> and labels must use the benchmark's exact strings.</p>
-        <p>The user is must provide the necessary input data for their model(s). We provide the remote sensing imagery (NAIP, Sentinel-2, Landsat, and HLS) used for the benchmark paper on <href="https://huggingface.co/datasets/elenagsierra/VegBench">HuggingFace</href>.</p>
+        <p>Train on the training split and use validation macro-F1 to select your model. Export a CSV with <code>survey_point_id</code> and <code>predicted_label</code> for every labeled test survey. Match each ID to <code>SurveyID</code> and use the exact vegetation labels in the <a href="https://huggingface.co/datasets/elenagsierra/VegBench/tree/main/benchmark">benchmark CSV</a>. Then run <code>vegbench evaluate</code> to score your predictions.</p>
         <div class="code-block">
           <div class="code-heading"><span>Evaluate predictions</span><button type="button" data-copy-target="predictions-code">Copy</button></div>
           <pre><code id="predictions-code">vegbench evaluate --benchmark reproducibility/a_make_benchmark/ii_split/benchmark.csv \
   --predictions predictions.csv --target alliance</code></pre>
         </div>
-        <p></p>
       </div>
       <div id="embeddings-panel" role="tabpanel" aria-labelledby="embeddings-tab" hidden>
-        <p>This code snippet first generates one frozen embedding per VegBench survey across train, validation, and test, then <code>vegbench embeddings</code> fits a linear probe, selects hyperparameters using validation macro-F1, and evaluates test prediction accuracy.</p>
+        <p>If you provide one frozen embedding per survey across train, validation, and test, <code>vegbench embeddings</code> will fit standard linear probes, select hyperparameters using validation macro-F1, and evaluate the test predictions.</p>
         <div class="code-block">
           <div class="code-heading"><span>Train and evaluate probes</span><button type="button" data-copy-target="embeddings-code">Copy</button></div>
           <pre><code id="embeddings-code">python3 -m pip install '.[embeddings]'
@@ -88,7 +111,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
   --embeddings my_embeddings.npz</code></pre>
         </div>
       </div>
-      <a class="small-link" href="https://github.com/elenagsierra/VegBench/blob/main/inference/README.md" target="_blank" rel="noopener">More inference details on GitHub</a>
+
     </section>
 
     <section id="explore-results" aria-labelledby="explore-title">
@@ -115,14 +138,22 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
       <!-- <p>On <span class="benchmark-name">VegBench</span>, we see that as label granularity increases, model performance drops no matter the remote sensing training data used. Current representations capture broad ecological structure but fall far short of the fine-grained distinctions required for operational vegetation mapping, with large gaps remaining for rare, structurally, and phenologically distinctive communities. By making ecological resolution measurable, \VegBench provides a testbed for developing geospatial models that can support the vegetation mapping conservationists and land managers need. </p> -->
 
       <header class="figure-intro" id="results">
-        <h3 id="recall-title">Which alliances do models recognize most often?</h3>
-        <p>Recall measures how often a model or map correctly identifies a surveyed alliance. Each point compares annualized GeoFMs with models that use a single NAIP image or with expert maps. Click on a point to start exploring which models predict what alliances better or worse.</p>
+        <h3 id="paper-results-title">How do geospatial models compare with expert maps?</h3>
+        <p>Across the 33 model and data combinations we evaluated, we observe a large decrease in performance as we move to finer levels of the vegetation hierarchy. The  uniformly low accuracies across models at the alliance and association levels indicate that current geoFMs are not yet able to capture the fine-grained distinctions required for categorizing ecosystems at the granularity most useful for ecologists and conservation biologists. In contrast, the expert maps which are also generated using remote sensing data achieve <strong>81.4%</strong> hierarchical accuracy, compared with <strong>44.3%</strong> for annualized GeoFMs, showing a wide gap between current geoFM capabilities and existing expert vegetation mapping processes.</p>
       </header>
-      <figure class="results-headline" id="recall-figure" aria-labelledby="recall-title">
+      <figure class="results-headline" data-paper-figure="summary" aria-labelledby="paper-results-title">
         <picture>
           <source media="(max-width: 700px)" srcset="./media/website_fig_vert.svg" width="614" height="978">
           <img src="./media/website_fig_land.svg" width="1228" height="496" alt="Vegetation classification accuracy across hierarchy levels and hierarchical accuracy by model family. Expert maps achieve 81.4% hierarchical accuracy, compared with 44.3% for annualized GeoFMs.">
         </picture>
+      </figure>
+
+      <header class="figure-intro">
+        <h3 id="recall-title">Which alliances do models recognize most often?</h3>
+        <p>Recall measures how often a model or map correctly identifies a surveyed alliance. Each point compares annualized GeoFMs with models that use a single NAIP image or with expert maps. Click on a point to start exploring which models predict what alliances better or worse.</p>
+      </header>
+      <figure class="results-headline" id="recall-figure" aria-labelledby="recall-title">
+        <noscript>Enable JavaScript to explore alliance recall by survey location.</noscript>
       </figure>
 
       <header class="figure-intro">
@@ -177,7 +208,7 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
 
     <section id="data-citation" aria-labelledby="data-title">
-      <h2 id="data-title">How to cite <span class="benchmark-name">VegBench</span> and its datasets</h2>
+      <h2 id="data-title">How to cite <span class="benchmark-name">VegBench</span> and its primary data sources</h2>
       <div id="citations" class="citations" aria-labelledby="citations-title">
         <p>There are countless volunteers, field staff, and researchers who have contributed to the creation of the <a href="https://wildlife.ca.gov/Data/VegCAMP">VegCAMP</a> data underpinning <span class="benchmark-name">VegBench</span>. When you use and cite our benchmark, please be sure to also cite these original data sources. Below, we provide easy drop-in ways to cite these primary data in your own work.</p>
 
@@ -209,35 +240,33 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
         </article> -->
 
         <article id="citation-files" class="citation-part" aria-labelledby="citation-files-title">
-          <h4 id="citation-files-title"><span class="benchmark-name">VegBench</span> primary sources citation files</h4>
-          <ul class="citation-files">
+          <h4 id="citation-files-title"><span class="benchmark-name">VegBench</span> primary data source citation files</h4>
+          <ul class="citation-files resource-cards">
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX <span class="citation-format">.bib</span></a></strong><p>Original BIOS vegetation data sources. Please also cite these when you cite <span class="benchmark-name">VegBench</span>.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.txt" download>Reference list <span class="citation-format">.txt</span></a></strong><p>Chicago-style citations for vegetation survey sources used in VegBench.</p></div></li>
             <li><div><strong><a href="./ref/cdfw_bios_vegetation_datasets.ris" download>Reference manager <span class="citation-format">.ris</span></a></strong><p>Directly import vegetation survey sources used in VegBench into your citation manager of choice.</p></div></li>
           </ul>
         </article>
 
-     
-
-        <!-- <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
-          <h4 id="source-credit-title">Crediting the original vegetation data sources</h4>
+        <article id="source-credit" class="citation-part" aria-labelledby="source-credit-title">
+          <h4 id="source-credit-title">Crediting <span class="benchmark-name">VegBench</span> and the primary data sources in your work</h4>
           <h5>Suggested wording</h5>
-          <p>Numerical citation:</p>
-          <blockquote>We used VegBench [1], which uses vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects [2-#].</blockquote>
-          <p>Author-year citations:</p>
-          <blockquote>We used VegBench (Gillepie and Sierra et al., 2027), which uses on vegetation survey and map data produced by The Vegetation Classification and Mapping Program (VegCAMP) projects listed in the references.</blockquote>
-        </article> -->
+          <p>Numerical citation (adjust the numbers to match your bibliography)</p>
+          <blockquote>We used VegBench [1], which draws on vegetation surveys and maps from the Vegetation Classification and Mapping Program (VegCAMP) projects [2–110].</blockquote>
+          <p>Author–year citation</p>
+          <blockquote>We used VegBench (Gillespie and Sierra et al., 2027), which draws on vegetation surveys and maps from the Vegetation Classification and Mapping Program (VegCAMP) projects listed in the references.</blockquote>
+        </article>
 
-        <!-- <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
-          <h4 id="citation-tools-title">Using LaTeX</h4>
-          <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and <a href="./ref/cdfw_bios_vegetation_datasets_nums.tex" download>LaTeX citation sentence for numerical citations</a> or <a href="./ref/cdfw_bios_vegetation_datasets_names.tex" download>LaTeX citation sentence for author-year citations</a> into the same folder in your project. The sentence cites all BIOS vegetation data sources. Cite the benchmark paper separately.</p>
+        <article id="citation-tools" class="citation-part" aria-labelledby="citation-tools-title">
+          <h4 id="citation-tools-title">Using LaTeX to manage the primary data sources</h4>
+          <p>Download the <a href="./ref/cdfw_bios_vegetation_datasets.bib" download>BibTeX bibliography</a> and the LaTeX citation sentence for <a href="./ref/cdfw_bios_vegetation_datasets_nums.tex" download>numerical citations</a> or <a href="./ref/cdfw_bios_vegetation_datasets_names.tex" download>author–year citations</a>. Save both files in your project folder and add the <a href="#bibtex">VegBench paper entry</a> above to the <code>.bib</code> file. Both LaTeX files include the 109 BIOS vegetation datasets. The example below uses numerical citations. For author–year citations, replace <code>numbers,sort&amp;compress</code> with <code>authoryear,round</code> and use the file ending in <code>_names.tex</code>.</p>
           <details class="citation-example">
-            <summary>LaTeX setup template</summary>
-            <pre><code>\documentclass{article} -->
-<!-- \usepackage[numbers,sort&amp;compress]{natbib} -->
-<!-- \usepackage{url} -->
+            <summary>LaTeX setup example</summary>
+            <pre><code>\documentclass{article}
+\usepackage[numbers,sort&amp;compress]{natbib}
+\usepackage{url}
 
-<!-- \begin{document}
+\begin{document}
 
 \input{cdfw_bios_vegetation_datasets_nums.tex}
 
@@ -246,10 +275,13 @@ vegbench embeddings --benchmark reproducibility/a_make_benchmark/ii_split/benchm
 
 \end{document}</code></pre>
           </details>
-          <p class="citation-note">For an existing LaTeX project, merge the supplied entries into your bibliography.</p>
-          <h4>Using a reference manager</h4>
-          <p>Import the <a href="./ref/cdfw_bios_vegetation_datasets.ris" download>RIS file</a> into your reference manager and insert citations for the VegCAMP sources you use. Cite the benchmark paper separately. Use the <a href="./ref/cdfw_bios_vegetation_datasets.txt" download>plain-text reference list</a> to review the entries.</p>
-        </article> -->
+          <p class="citation-note">If your project already has a bibliography, merge the entries into it and keep your existing bibliography filename.</p>
+        </article>
+
+        <article id="reference-manager" class="citation-part" aria-labelledby="reference-manager-title">
+          <h4 id="reference-manager-title">Using a reference manager  to manage the primary data sources</h4>
+          <p>When using a reference manager like Zotero, first import the <a href="./ref/cdfw_bios_vegetation_datasets.ris" download>RIS file</a> into your reference manager and cite the whole collection, along with the <a href="#bibtex"><span class="benchmark-name">VegBench</span> citation</a>. To cite the benchmark paper in <a href="https://www.zotero.org">Zotero</a>, copy the VegBench citation above and select File → Import from Clipboard in Zotero. You can use the <a href="./ref/cdfw_bios_vegetation_datasets.txt" download>plain-text reference list</a> to compare that all primary data source references were included.</p>
+        </article>
 
         <article id="acknowledgments" class="citation-part acknowledgments" aria-labelledby="acknowledgments-title">
           <h4 id="acknowledgments-title">Acknowledgments</h4>

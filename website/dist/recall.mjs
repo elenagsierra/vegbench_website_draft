@@ -435,4 +435,7 @@ async function initialize() {
   if (!response.ok) throw new Error('Figure 5 data unavailable');
   render(await response.json());
 }
-if (root) initialize().catch(error => console.error(error));
+if (root) initialize().catch(error => {
+  root.replaceChildren(el('p','load-error','The interactive recall plots could not load. Reload the page to try again.'));
+  console.error(error);
+});

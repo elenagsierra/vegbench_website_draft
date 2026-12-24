@@ -1,8 +1,26 @@
 import {classifiedHierarchy,treeIndex,visibleTree,scoreColor} from './results-tree-model.mjs';
 const text=(tag,className,value)=>{const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;};
+const modelLabels = {
+  'copernicus_glo30:global': 'Copernicus GLO-30',
+  'lat_lon:global': 'Lat + Lon',
+  'lat_lon_copernicus:global': 'Lat + Lon + Copernicus',
+  'polaris:global': 'POLARIS',
+  'crisp:naip': 'CRISP',
+  'deepbiosphere:naip': 'Deepbiosphere',
+  'mosaiks:naip': 'MOSAIKS',
+  'landsat_center_pixel:landsat': 'Landsat center pixel',
+  'naip_center_pixel:naip': 'NAIP center pixel',
+  'satclip:global': 'SatCLIP',
+  'sentinel_center_pixel:sentinel': 'Sentinel-2 center pixel',
+  'werk_lidar:global': 'WERK LiDAR',
+  'prom3e_sat:sentinel': 'ProM3E',
+  'taxabind_sat:sentinel': 'Taxabind',
+};
 const familyLabels = {
   'Time Series GeoFMs': 'Annualized GeoFM',
   'NAIP images': 'NAIP image model',
+  'Landsat images': 'Landsat image model',
+  'Sentinel-2 images': 'Sentinel-2 image model',
   'Feature baselines': 'Feature baseline',
 };
 const shortName=node=>node.depth===0?(node.name.match(/\(([^)]+)\)/)?.[1]||node.name):node.name;
@@ -26,8 +44,9 @@ export function renderResultsTree(container,data){
   const searchLabel=text('label','tree-search'),search=text('input');search.type='search';search.placeholder='Find vegetation…';search.setAttribute('aria-label','Search vegetation hierarchy');searchLabel.append(search);
   const modelMenu=text('details','tree-model-menu'),modelSummary=text('summary'),choices=text('div','tree-model-choices');
   modelMenu.append(modelSummary,choices);
+  const allModels=data.models.map(model=>({...model,name:modelLabels[model.id] ?? model.name}));
   const modelInputs=[];
-  for(const model of data.models){
+  for(const model of allModels){
     const label=text('label'),input=text('input');input.type='checkbox';input.value=model.id;input.checked=selected.has(model.id);
     label.append(input,text('span',null,model.name));choices.append(label);modelInputs.push(input);
     input.addEventListener('change',()=>{if(input.checked)selected.add(model.id);else selected.delete(model.id);render();});
@@ -50,7 +69,7 @@ export function renderResultsTree(container,data){
   container.replaceChildren(toolbar,wrap,empty,foot);
   search.addEventListener('input',()=>{query=search.value;render();});
   function render(focusId){
-    const models=data.models.filter(model=>selected.has(model.id)),rows=visibleTree(nodes,expanded,query);
+    const models=allModels.filter(model=>selected.has(model.id)),rows=visibleTree(nodes,expanded,query);
     for(const [id,button] of cohortButtons)button.setAttribute('aria-pressed',String(id===cohort));
     for(const [id,button] of metricButtons)button.setAttribute('aria-pressed',String(id===metric));
     modelSummary.textContent=`Models (${models.length})`;

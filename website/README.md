@@ -23,9 +23,10 @@ native SVG conversion of the original artwork, without a PDF viewer.
 The results figure and table use measured fixed-imagery, full-budget predictions from models trained separately at each hierarchy rank.
 ## Figure 5 · Alliance recall
 
-The results section opens with two linked scatterplots, a California map and
-imagery from the pictured test surveys. The previous responsive summary remains
-as a fallback if the module or data cannot load. Hover previews an alliance.
+The responsive paper summary (`#results`) follows the vegetation explorer and
+stays visible even if JavaScript is disabled. The separate alliance recall figure
+(`#recall-figure`) links two scatterplots, a California map and imagery from the
+pictured test surveys. Hover previews an alliance.
 Click, tap or choose a name to pin it. Use the arrow keys on a plot to browse,
 Enter to pin, or Escape to reset. The menu groups alliances with identical
 scores. On small screens the A/B controls switch panels.
